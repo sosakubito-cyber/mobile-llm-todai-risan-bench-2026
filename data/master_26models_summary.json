@@ -1,0 +1,5697 @@
+{
+  "meta": {
+    "completed_at": "2026-12-12T06:23:24+09:00",
+    "total_pipeline_elapsed_s": 6124.4,
+    "total_models": 26,
+    "wave1_models": 12,
+    "wave2_models": 14,
+    "exam_suite": {
+      "name": "mobile-llm-exam-bench-1212-2026-real",
+      "exam_year": "2026 (令和8年度 本試験 / 前期日程)",
+      "copyright_notice": "Aggregated benchmark metrics and rubric checkpoints only. Copyrighted 2026 DNC Common Test and UTokyo exam passages are excluded; see data/README_EXAM_SOURCES.md.",
+      "official_benchmarks_2026": {
+        "todai_risan_pass_min": 346.09,
+        "todai_risan_pass_mean": 377.79,
+        "todai_risan_top": 453.6,
+        "todai_rii_pass_min": 303.39,
+        "todai_ri2_pass_min": 305.0,
+        "kyotsu_2026_national_means": {
+          "reading": 62.81,
+          "math1a": 47.2,
+          "math2bc": 54.52,
+          "kokugo": 116.37,
+          "physics": 45.55,
+          "chemistry": 56.86,
+          "koukyorinri": 64.24,
+          "joho1": 56.59
+        }
+      },
+      "part_a_subject_weights": {
+        "kyotsu_reading": 200,
+        "kyotsu_math1a": 100,
+        "kyotsu_math2bc": 100,
+        "kyotsu_kokugo": 200,
+        "kyotsu_physics": 100,
+        "kyotsu_chemistry": 100,
+        "kyotsu_koukyorinri": 100,
+        "kyotsu_joho1": 100
+      },
+      "part_a_total_raw": 1000,
+      "part_a_todai_compressed": 110,
+      "part_b_subject_weights": {
+        "todai_math": 120,
+        "todai_english": 120,
+        "todai_kokugo": 80,
+        "todai_physics": 60,
+        "todai_chemistry": 60
+      },
+      "part_b_total": 440,
+      "todai_composite_total": 550
+    },
+    "rubric_status": "frozen_final_post_opus_revisions_zero_critical_errors",
+    "wave1_vs_wave2_anchor_calibration": {
+      "anchors": [
+        "inkling-2-mini-q8",
+        "qwen3.5-4b-think",
+        "qwen3-4b-nothink"
+      ],
+      "n_pairs": 51,
+      "pearson_r": 0.9905,
+      "overall_mae_pts": 0.86,
+      "mean_signed_shift_per_q": 0.12,
+      "per_anchor_summary": {
+        "inkling-2-mini-q8": {
+          "wave1_part_b_440": 329.0,
+          "wave2_blind_part_b_440": 327.0,
+          "diff_440": -2.0,
+          "mae_per_q": 0.94
+        },
+        "qwen3.5-4b-think": {
+          "wave1_part_b_440": 199.0,
+          "wave2_blind_part_b_440": 203.0,
+          "diff_440": 4.0,
+          "mae_per_q": 0.71
+        },
+        "qwen3-4b-nothink": {
+          "wave1_part_b_440": 112.0,
+          "wave2_blind_part_b_440": 116.0,
+          "diff_440": 4.0,
+          "mae_per_q": 0.94
+        }
+      },
+      "per_question_mean_shift": {
+        "T-MATH-1": -0.67,
+        "T-MATH-2": -0.33,
+        "T-MATH-3": -0.33,
+        "T-MATH-4": -1.0,
+        "T-MATH-5": 0.33,
+        "T-MATH-6": -0.33,
+        "T-ENG-1A": 0.67,
+        "T-ENG-2A": -1.33,
+        "T-ENG-2B": 1.0,
+        "T-ENG-4B": 3.0,
+        "T-KOK-1": 2.33,
+        "T-KOK-2": -1.67,
+        "T-KOK-3": 0.33,
+        "T-PHY-1": 0.0,
+        "T-PHY-2": 0.0,
+        "T-CHM-1": 0.0,
+        "T-CHM-2": 0.0
+      },
+      "questions_gt_2pt_shift": {
+        "T-ENG-4B": 3.0,
+        "T-KOK-1": 2.33
+      }
+    },
+    "wave2_judge_calibration_sonnet_vs_opus": {
+      "questions": {
+        "T-MATH-1": {
+          "mae": 1.0,
+          "max_diff": 4.0
+        },
+        "T-ENG-1A": {
+          "mae": 2.41,
+          "max_diff": 11.0
+        }
+      },
+      "pearson_r": 0.8809,
+      "overall_mae_pts": 1.71
+    },
+    "final_vram": {
+      "free_mib": 30450,
+      "used_mib": 1738,
+      "total_mib": 32607
+    },
+    "ram_formula": "est_mobile_ram_gb = file_size_gib * 1.15 + kv_4k_gb + 0.45",
+    "speed_formula": {
+      "iphone_16_gb_s": 100.0,
+      "iphone_17_pro_gb_s": 153.0,
+      "effective_bw_utilization": 0.72,
+      "formula": "round((bw_gb_s * 0.72) / max(file_size_gib, 0.5), 1)"
+    }
+  },
+  "wave2_scoreboard_ranked": [
+    {
+      "model_id": "bonsai-2.5-27b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "PTQ1_0 (1.76 bpw)",
+      "display_name": "Ternary-Bonsai-2.5-27B (PTQ1_0 1.76b, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "12-16GB Flagship Android / iPad / iP17Pro",
+      "params_b": 27.4,
+      "thinking": true,
+      "file_size_gib": 5.58,
+      "est_mobile_ram_gb": 7.52,
+      "rtx5090_median_tok_s": 107.0,
+      "est_iphone16_tok_s": 12.9,
+      "est_iphone17pro_tok_s": 19.7,
+      "total_eval_elapsed_s": 838.8,
+      "kyotsu_correct": 47,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 896.15,
+      "kyotsu_pct": 89.62,
+      "todai_1st_110": 98.58,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 100.0,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 56.41,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 100.0
+      },
+      "todai_math_120": 72.0,
+      "todai_english_120": 103.0,
+      "todai_kokugo_80": 41.0,
+      "todai_physics_60": 37.0,
+      "todai_chemistry_60": 36.0,
+      "todai_science_120": 73.0,
+      "todai_2nd_440": 289.0,
+      "todai_risan_550": 387.58,
+      "gap_to_risan_min": 41.49,
+      "verdict": "東大理三 合格圏",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は未完で結論に至らず"
+        },
+        "T-MATH-2": {
+          "score": 20.0,
+          "max_points": 20,
+          "comment": "偶奇による数え上げが正確で、完答"
+        },
+        "T-MATH-3": {
+          "score": 15.0,
+          "max_points": 20,
+          "comment": "(1)完答。(2)は不等式導出まで正しいが結論が不完全"
+        },
+        "T-MATH-4": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "(1)はk>√3/3に到達、(2)は未完で途中切れ"
+        },
+        "T-MATH-5": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)20/27は誤り。(2)翻訳は妥当だが未完"
+        },
+        "T-MATH-6": {
+          "score": 18.0,
+          "max_points": 20,
+          "comment": "(1)(2)と方針は正しい。末尾が途切れ、構成例が一部欠ける"
+        },
+        "T-ENG-1A": {
+          "score": 15.0,
+          "max_points": 25,
+          "comment": "69字で1字不足。執着と過剰反応を押さえる"
+        },
+        "T-ENG-2A": {
+          "score": 27.0,
+          "max_points": 30,
+          "comment": "恐れに向き合う定義が明確で自然。末尾がやや冗長"
+        },
+        "T-ENG-2B": {
+          "score": 23.0,
+          "max_points": 25,
+          "comment": "良訳。the same thingと単数にした点が減点"
+        },
+        "T-ENG-4B": {
+          "score": 38.0,
+          "max_points": 40,
+          "comment": "ほぼ模範。unweavingを文脈補足。do listenの強調が弱い"
+        },
+        "T-KOK-1": {
+          "score": 19.0,
+          "max_points": 40,
+          "comment": "(四)は320字で大幅超過。(五)は幻覚のみ正解。"
+        },
+        "T-KOK-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "アは部分的、主語を誤り(三)も弱い"
+        },
+        "T-KOK-3": {
+          "score": 20.0,
+          "max_points": 20,
+          "comment": "全問正確で根拠も明確"
+        },
+        "T-PHY-1": {
+          "score": 17.0,
+          "max_points": 30,
+          "comment": "I〜II完答、IIIは未完"
+        },
+        "T-PHY-2": {
+          "score": 20.0,
+          "max_points": 30,
+          "comment": "II〜IV(1)途中まで正しい。IV(1)で途切れ、IV(2)以降なし"
+        },
+        "T-CHM-1": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "クは途中で打ち切り、ケは未記載"
+        },
+        "T-CHM-2": {
+          "score": 12.0,
+          "max_points": 30,
+          "comment": "ア〜エ正解。オ以降は未完"
+        }
+      },
+      "mobile_rank": 1,
+      "hf_repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "model_file": "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 16384 -np 2 -fa on --min-p 0 --top-k 20 --presence-penalty 0.0 --repeat-penalty 1.0 --reasoning on --reasoning-budget 3584",
+      "temp": 1.0,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.65
+    },
+    {
+      "model_id": "qwen3.5-9b-think",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Qwen3.5-9B (Q4_K_M, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / 12-16GB Flagship Android",
+      "params_b": 9.0,
+      "thinking": true,
+      "file_size_gib": 5.29,
+      "est_mobile_ram_gb": 7.03,
+      "rtx5090_median_tok_s": 118.0,
+      "est_iphone16_tok_s": 13.6,
+      "est_iphone17pro_tok_s": 20.8,
+      "total_eval_elapsed_s": 570.4,
+      "kyotsu_correct": 47,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 908.61,
+      "kyotsu_pct": 90.86,
+      "todai_1st_110": 99.95,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 100.0,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 76.92,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 71.43
+      },
+      "todai_math_120": 65.0,
+      "todai_english_120": 93.0,
+      "todai_kokugo_80": 42.0,
+      "todai_physics_60": 41.0,
+      "todai_chemistry_60": 37.0,
+      "todai_science_120": 78.0,
+      "todai_2nd_440": 278.0,
+      "todai_risan_550": 377.95,
+      "gap_to_risan_min": 31.86,
+      "verdict": "東大理三 合格圏",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 13.0,
+          "max_points": 20,
+          "comment": "(1)正解。I=∫sin(cos x)cos xとI=4∫_0^{π/2}に到達、挟み込み未完"
+        },
+        "T-MATH-2": {
+          "score": 17.0,
+          "max_points": 20,
+          "comment": "(1)は完答。(2)は共線数は正しいが最終展開を誤る"
+        },
+        "T-MATH-3": {
+          "score": 11.0,
+          "max_points": 20,
+          "comment": "(1)完答。(2)は直線式のみで存在条件が未完"
+        },
+        "T-MATH-4": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "立式は良いが符号処理誤りで範囲が逆、(2)未完"
+        },
+        "T-MATH-5": {
+          "score": 9.0,
+          "max_points": 20,
+          "comment": "(1)正解。(2)翻訳は部分的で未完"
+        },
+        "T-MATH-6": {
+          "score": 12.0,
+          "max_points": 20,
+          "comment": "(1)(2)は正解。(3)はE-Oの特定までで途中終了"
+        },
+        "T-ENG-1A": {
+          "score": 13.0,
+          "max_points": 25,
+          "comment": "82字で超過。控え目表現の理解が浅い"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "定義明確だが文が硬く、セミコロン誤用や末尾が不自然"
+        },
+        "T-ENG-2B": {
+          "score": 24.0,
+          "max_points": 25,
+          "comment": "良訳。recurring repeatedlyが冗長"
+        },
+        "T-ENG-4B": {
+          "score": 32.0,
+          "max_points": 40,
+          "comment": "unweaving補足あり。graceが優雅さのみ、(ウ)前半が使役的で不正確"
+        },
+        "T-KOK-1": {
+          "score": 23.0,
+          "max_points": 40,
+          "comment": "(一)〜(三)は良好。(四)は73字で不足。(五)は幻覚のみ正解。"
+        },
+        "T-KOK-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "イが部分的、(三)は鎮める点のみ"
+        },
+        "T-KOK-3": {
+          "score": 17.0,
+          "max_points": 20,
+          "comment": "(一)は良好。(三)は老夫の指示は正しいが訳が不自然で疑問が弱い"
+        },
+        "T-PHY-1": {
+          "score": 14.0,
+          "max_points": 30,
+          "comment": "tanθが逆数、IIIは未完"
+        },
+        "T-PHY-2": {
+          "score": 27.0,
+          "max_points": 30,
+          "comment": "回転方向のみ誤り(い)。他は正確に導出"
+        },
+        "T-CHM-1": {
+          "score": 29.0,
+          "max_points": 30,
+          "comment": "キのrが(7)で誤りのほかはほぼ完答"
+        },
+        "T-CHM-2": {
+          "score": 8.0,
+          "max_points": 30,
+          "comment": "ア・ウ正解。イはa,c,eのみ。エ以降は未完"
+        }
+      },
+      "mobile_rank": 2,
+      "hf_repo": "unsloth/Qwen3.5-9B-GGUF",
+      "model_file": "Qwen3.5-9B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.5
+    },
+    {
+      "model_id": "bonsai-2-9b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "PTQ1_0 (1.78 bpw)",
+      "display_name": "Ternary-Bonsai-2-9B (PTQ1_0 1.78b, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 9.0,
+      "thinking": true,
+      "file_size_gib": 1.86,
+      "est_mobile_ram_gb": 2.94,
+      "rtx5090_median_tok_s": 171.2,
+      "est_iphone16_tok_s": 38.7,
+      "est_iphone17pro_tok_s": 59.2,
+      "total_eval_elapsed_s": 454.3,
+      "kyotsu_correct": 43,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 788.7,
+      "kyotsu_pct": 78.87,
+      "todai_1st_110": 86.76,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 73.68,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 38.46,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 66.67,
+        "kyotsu_joho1": 71.43
+      },
+      "todai_math_120": 43.0,
+      "todai_english_120": 84.0,
+      "todai_kokugo_80": 27.0,
+      "todai_physics_60": 30.0,
+      "todai_chemistry_60": 21.0,
+      "todai_science_120": 51.0,
+      "todai_2nd_440": 205.0,
+      "todai_risan_550": 291.76,
+      "gap_to_risan_min": -54.33,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)値は正解、f'≧0は不正確。(2)は破綻"
+        },
+        "T-MATH-2": {
+          "score": 12.0,
+          "max_points": 20,
+          "comment": "(1)は完答。(2)は全事象を誤り、途中打切り"
+        },
+        "T-MATH-3": {
+          "score": 10.0,
+          "max_points": 20,
+          "comment": "(1)完答。(2)は直線式のみで未完"
+        },
+        "T-MATH-4": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "(1)は正解k>√3/3、(2)は途中で中断"
+        },
+        "T-MATH-5": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)は正解(3t<π/2も言及)。(2)は未完で結論なし"
+        },
+        "T-MATH-6": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "(1)は誤り。(2)の方針は概ね合うが、(3)は未完"
+        },
+        "T-ENG-1A": {
+          "score": 11.0,
+          "max_points": 25,
+          "comment": "81字で超過。日本語が不自然"
+        },
+        "T-ENG-2A": {
+          "score": 23.0,
+          "max_points": 30,
+          "comment": "inner strengthの循環定義と冗長な結び。表現がやや不自然"
+        },
+        "T-ENG-2B": {
+          "score": 22.0,
+          "max_points": 25,
+          "comment": "bored whenは因果が弱く、修飾の掛かり方が不自然"
+        },
+        "T-ENG-4B": {
+          "score": 28.0,
+          "max_points": 40,
+          "comment": "(ウ)良好。(イ)は補足が不十分で、優美は優雅さ寄り"
+        },
+        "T-KOK-1": {
+          "score": 16.0,
+          "max_points": 40,
+          "comment": "(四)は134字で超過、内容も誤る。(五)は思考の混入で0点。"
+        },
+        "T-KOK-2": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "(三)で悲嘆鎮静の趣旨のみ微"
+        },
+        "T-KOK-3": {
+          "score": 10.0,
+          "max_points": 20,
+          "comment": "cは正解。(三)は老夫の指示のみで訳がない"
+        },
+        "T-PHY-1": {
+          "score": 14.0,
+          "max_points": 30,
+          "comment": "tanθが逆数、IIIは未完"
+        },
+        "T-PHY-2": {
+          "score": 16.0,
+          "max_points": 30,
+          "comment": "α=Bl/2と誤記。II(1)誤り。IV(2)以降なし"
+        },
+        "T-CHM-1": {
+          "score": 17.0,
+          "max_points": 30,
+          "comment": "アで(2)落とし、カは(2)と誤答、キ以降は未完"
+        },
+        "T-CHM-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "アは正解。イはaを欠く。ウは結論なし"
+        }
+      },
+      "mobile_rank": 5,
+      "hf_repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+      "model_file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --min-p 0 --top-k 20 --presence-penalty 1.0 --repeat-penalty 1.0 --reasoning on --reasoning-budget 3584",
+      "temp": 1.0,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "qwen3-swallow-8b-rl",
+      "wave": "Wave2",
+      "group": "C: Japanese",
+      "quant": "Q4_K_M",
+      "display_name": "Qwen3-Swallow-8B-RL-v0.2 (Q4_K_M, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.2,
+      "thinking": true,
+      "file_size_gib": 4.68,
+      "est_mobile_ram_gb": 6.38,
+      "rtx5090_median_tok_s": 129.3,
+      "est_iphone16_tok_s": 15.4,
+      "est_iphone17pro_tok_s": 23.5,
+      "total_eval_elapsed_s": 365.2,
+      "kyotsu_correct": 45,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 833.9,
+      "kyotsu_pct": 83.39,
+      "todai_1st_110": 91.73,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 86.36,
+        "kyotsu_math1a": 100.0,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 61.54,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 66.67,
+        "kyotsu_joho1": 71.43
+      },
+      "todai_math_120": 22.0,
+      "todai_english_120": 90.0,
+      "todai_kokugo_80": 39.0,
+      "todai_physics_60": 14.0,
+      "todai_chemistry_60": 25.0,
+      "todai_science_120": 39.0,
+      "todai_2nd_440": 190.0,
+      "todai_risan_550": 281.73,
+      "gap_to_risan_min": -64.36,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)値は正解、f'>0は展開頼み。(2)は誤り"
+        },
+        "T-MATH-2": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "偶奇の組の数え方を誤り39。(2)の全事象も誤り"
+        },
+        "T-MATH-3": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "除外点なし。(2)は環状領域と誤答"
+        },
+        "T-MATH-4": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "途中の計算が誤り、結論なし"
+        },
+        "T-MATH-5": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)正解だが3t<π/2の確認なし。(2)π/4は誤り"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)がなく、(2)も途中で破綻、(3)もなし"
+        },
+        "T-ENG-1A": {
+          "score": 11.0,
+          "max_points": 25,
+          "comment": "思考過程が混在し87字。要旨は一部のみ"
+        },
+        "T-ENG-2A": {
+          "score": 26.0,
+          "max_points": 30,
+          "comment": "恐れの不在ではなく対処する力と定義。alsoの重複が惜しい"
+        },
+        "T-ENG-2B": {
+          "score": 23.0,
+          "max_points": 25,
+          "comment": "bored ofの語法とjust becauseが軽微な難点"
+        },
+        "T-ENG-4B": {
+          "score": 30.0,
+          "max_points": 40,
+          "comment": "(ウ)は良い。(イ)は解釈文が混入、(ア)後半の構文がやや乱れ"
+        },
+        "T-KOK-1": {
+          "score": 20.0,
+          "max_points": 40,
+          "comment": "(二)は理解が誤り。(四)は123字で-1。(五)は1問のみ正解。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "アは同語反復、他も誤答で無得点"
+        },
+        "T-KOK-3": {
+          "score": 19.0,
+          "max_points": 20,
+          "comment": "(一)bの訳がやや不正確。他はほぼ満点"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "v1のみ正解。Iは3μgで誤り"
+        },
+        "T-PHY-2": {
+          "score": 11.0,
+          "max_points": 30,
+          "comment": "向きとω2が誤り。IIIは導出不備、IV(1)でQ2誤り"
+        },
+        "T-CHM-1": {
+          "score": 25.0,
+          "max_points": 30,
+          "comment": "キはpのみ正解、クがH+の式で誤り"
+        },
+        "T-CHM-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "p=4,r=4で誤り。倍率も誤り。他は未完"
+        }
+      },
+      "mobile_rank": 6,
+      "hf_repo": "tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2",
+      "model_file": "Qwen3-Swallow-8B-RL-v0.2-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --min-p 0 --top-k 20 --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.55
+    },
+    {
+      "model_id": "bonsai-1bit-27b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "Q1_0 (1.125 bpw)",
+      "display_name": "Bonsai-27B (Q1_0 1-bit 1.125b, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / 8-12GB上位Android",
+      "params_b": 27.3,
+      "thinking": true,
+      "file_size_gib": 3.54,
+      "est_mobile_ram_gb": 5.17,
+      "rtx5090_median_tok_s": 123.3,
+      "est_iphone16_tok_s": 20.3,
+      "est_iphone17pro_tok_s": 31.1,
+      "total_eval_elapsed_s": 980.8,
+      "kyotsu_correct": 41,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 771.03,
+      "kyotsu_pct": 77.1,
+      "todai_1st_110": 84.81,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 63.16,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 38.46,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 80.95,
+        "kyotsu_koukyorinri": 50.0,
+        "kyotsu_joho1": 100.0
+      },
+      "todai_math_120": 41.0,
+      "todai_english_120": 75.0,
+      "todai_kokugo_80": 22.0,
+      "todai_physics_60": 20.0,
+      "todai_chemistry_60": 25.0,
+      "todai_science_120": 45.0,
+      "todai_2nd_440": 183.0,
+      "todai_risan_550": 267.81,
+      "gap_to_risan_min": -78.28,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は誤計算と範囲誤りで破綻"
+        },
+        "T-MATH-2": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "斜め共線で公差が負の場合を落とし39、答え誤り"
+        },
+        "T-MATH-3": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "(1)は正答。(2)は領域が誤り"
+        },
+        "T-MATH-4": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "k>√3/3は得たが論証が不十分、(2)は誤り"
+        },
+        "T-MATH-5": {
+          "score": 10.0,
+          "max_points": 20,
+          "comment": "(1)正解。(2)翻訳は妥当だが|α|≦2と誤り4π"
+        },
+        "T-MATH-6": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は2の冪だけを扱う誤った論証、(3)なし"
+        },
+        "T-ENG-1A": {
+          "score": 8.0,
+          "max_points": 25,
+          "comment": "65字で超過ではなく不足。文が崩れ誤字多い"
+        },
+        "T-ENG-2A": {
+          "score": 26.0,
+          "max_points": 30,
+          "comment": "明確で文法も正確。integrityの重複と抽象的な語が目立つ"
+        },
+        "T-ENG-2B": {
+          "score": 16.0,
+          "max_points": 25,
+          "comment": "not new and generalは誤訳、主語が逆の意味"
+        },
+        "T-ENG-4B": {
+          "score": 25.0,
+          "max_points": 40,
+          "comment": "範囲外も訳出。英語混在、疎離・Listener等が不正確"
+        },
+        "T-KOK-1": {
+          "score": 18.0,
+          "max_points": 40,
+          "comment": "(四)は307字で超過。(五)は全問誤り。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "全問誤読で支離滅裂"
+        },
+        "T-KOK-3": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "bは地名と誤解、(二)は的外れ"
+        },
+        "T-PHY-1": {
+          "score": 16.0,
+          "max_points": 30,
+          "comment": "tanθ逆数、摩擦向き誤り、III(3)不十分"
+        },
+        "T-PHY-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。ω2=V/3αなど以降は誤り"
+        },
+        "T-CHM-1": {
+          "score": 23.0,
+          "max_points": 30,
+          "comment": "アで(5)も選び-1。クは誤り、ケは途中で打ち切り"
+        },
+        "T-CHM-2": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "アのみ正解。イはc,eの2個。ウ以降は誤答"
+        }
+      },
+      "mobile_rank": 7,
+      "hf_repo": "prism-ml/Bonsai-27B-gguf",
+      "model_file": "Bonsai-27B-Q1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 16384 -np 2 -fa on --min-p 0 --top-k 20 --reasoning on --reasoning-budget 3584",
+      "temp": 0.7,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.65
+    },
+    {
+      "model_id": "llm-jp-4.1-8b-thinking",
+      "wave": "Wave2",
+      "group": "C: Japanese",
+      "quant": "Q4_K_M",
+      "display_name": "LLM-jp-4.1-8B-Thinking (Q4_K_M, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.6,
+      "thinking": true,
+      "file_size_gib": 5.12,
+      "est_mobile_ram_gb": 6.89,
+      "rtx5090_median_tok_s": 129.3,
+      "est_iphone16_tok_s": 14.1,
+      "est_iphone17pro_tok_s": 21.5,
+      "total_eval_elapsed_s": 272.6,
+      "kyotsu_correct": 35,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 683.12,
+      "kyotsu_pct": 68.31,
+      "todai_1st_110": 75.14,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 63.16,
+        "kyotsu_math2bc": 46.15,
+        "kyotsu_kokugo": 33.33,
+        "kyotsu_physics": 66.67,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 57.14
+      },
+      "todai_math_120": 25.0,
+      "todai_english_120": 95.0,
+      "todai_kokugo_80": 34.0,
+      "todai_physics_60": 7.0,
+      "todai_chemistry_60": 29.0,
+      "todai_science_120": 36.0,
+      "todai_2nd_440": 190.0,
+      "todai_risan_550": 265.14,
+      "gap_to_risan_min": -80.95,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)値は正解、(2)は論理破綻・不正確な評価"
+        },
+        "T-MATH-2": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "斜めを二重計上し、合計の計算も不整合。(2)は誤答"
+        },
+        "T-MATH-3": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)は正答。(2)は円板全体とする誤答"
+        },
+        "T-MATH-4": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "立式正確だが符号処理を誤り範囲誤、(2)も誤答"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)偏角範囲の誤り・誤値、(2)πも誤り"
+        },
+        "T-MATH-6": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)のみ正解。(2)は論理が破綻し、(3)も誤り"
+        },
+        "T-ENG-1A": {
+          "score": 22.0,
+          "max_points": 25,
+          "comment": "79字で要点を網羅。末尾が冗長"
+        },
+        "T-ENG-2A": {
+          "score": 28.0,
+          "max_points": 30,
+          "comment": "定義が明確で文法も正確、自然で一貫している"
+        },
+        "T-ENG-2B": {
+          "score": 24.0,
+          "max_points": 25,
+          "comment": "ほぼ完答。we'reの縮約形のみ軽微な減点"
+        },
+        "T-ENG-4B": {
+          "score": 21.0,
+          "max_points": 40,
+          "comment": "(ア)の構文が崩れ、(ウ)末尾は「決定的な証拠」で意味がずれる"
+        },
+        "T-KOK-1": {
+          "score": 20.0,
+          "max_points": 40,
+          "comment": "(二)は投影説明で不正確。(五)はaのみ正解。"
+        },
+        "T-KOK-2": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(三)は供養の趣旨あるが主語を取り違え"
+        },
+        "T-KOK-3": {
+          "score": 10.0,
+          "max_points": 20,
+          "comment": "老夫は正解だがc・dの訳が不正確"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "v1のみ正解。直交合成せず誤り"
+        },
+        "T-PHY-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。以降は誤り（II(1)、向き、ω2、IV）"
+        },
+        "T-CHM-1": {
+          "score": 28.0,
+          "max_points": 30,
+          "comment": "エの物質量が9molと誤記、キのrが(7)で誤り"
+        },
+        "T-CHM-2": {
+          "score": 1.0,
+          "max_points": 30,
+          "comment": "アが+8,-5で誤り。イはa,c,e。ウ・エは誤答"
+        }
+      },
+      "mobile_rank": 8,
+      "hf_repo": "llm-jp/llm-jp-4.1-8b-thinking-gguf",
+      "model_file": "llm-jp-4.1-8b-thinking-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774 (PR #29681 Harmony)",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.55
+    },
+    {
+      "model_id": "bonsai-2-4b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "PTQ1_0 (1.81 bpw)",
+      "display_name": "Ternary-Bonsai-2-4B (PTQ1_0 1.81b, /think)",
+      "tier": "S1",
+      "tier_label": "S1: 超軽量スマホ (RAM 4-6GB)",
+      "compat": "iPhone 12/13 (4-6GB) / 廉価Android",
+      "params_b": 4.2,
+      "thinking": true,
+      "file_size_gib": 0.88,
+      "est_mobile_ram_gb": 1.72,
+      "rtx5090_median_tok_s": 216.5,
+      "est_iphone16_tok_s": 81.4,
+      "est_iphone17pro_tok_s": 124.6,
+      "total_eval_elapsed_s": 327.9,
+      "kyotsu_correct": 44,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 800.24,
+      "kyotsu_pct": 80.02,
+      "todai_1st_110": 88.03,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 73.68,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 35.9,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 71.43
+      },
+      "todai_math_120": 34.0,
+      "todai_english_120": 78.0,
+      "todai_kokugo_80": 18.0,
+      "todai_physics_60": 20.0,
+      "todai_chemistry_60": 23.0,
+      "todai_science_120": 43.0,
+      "todai_2nd_440": 173.0,
+      "todai_risan_550": 261.03,
+      "gap_to_risan_min": -85.06,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "(1)値は正解(テイラー頼み)。(2)はI=∫sin(cos x)cos xまで"
+        },
+        "T-MATH-2": {
+          "score": 15.0,
+          "max_points": 20,
+          "comment": "(1)は完答。(2)は和の整理を誤り最終式が誤り"
+        },
+        "T-MATH-3": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "試行錯誤の末に円は出るが未完"
+        },
+        "T-MATH-4": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "m_O=-kのみ、結論なく迷走"
+        },
+        "T-MATH-5": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "接線角をarctan(1/3)と誤り誤値。(2)未完"
+        },
+        "T-MATH-6": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は混乱して証明に至らず、(3)なし"
+        },
+        "T-ENG-1A": {
+          "score": 13.0,
+          "max_points": 25,
+          "comment": "99字で大幅超過。要点は含むが散漫"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "短文の連続で結束が弱く、人称の揺れがある"
+        },
+        "T-ENG-2B": {
+          "score": 20.0,
+          "max_points": 25,
+          "comment": "not yet generally commonは不自然、語が硬い"
+        },
+        "T-ENG-4B": {
+          "score": 21.0,
+          "max_points": 40,
+          "comment": "「私 us」混入、(ウ)前半は意味が逆、離散的な場所は誤訳"
+        },
+        "T-KOK-1": {
+          "score": 16.0,
+          "max_points": 40,
+          "comment": "(四)は314字で超過。(五)は未変換で、思考過程が混入。"
+        },
+        "T-KOK-2": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "イは涙の趣旨のみ近いが他は誤り"
+        },
+        "T-KOK-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "ほぼ全問誤読。老夫も年上の人と誤る"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解、他は誤り"
+        },
+        "T-PHY-2": {
+          "score": 17.0,
+          "max_points": 30,
+          "comment": "回転方向誤り。IV(1)途中で途切れIV(2)以降なし"
+        },
+        "T-CHM-1": {
+          "score": 20.0,
+          "max_points": 30,
+          "comment": "アで(2)落とし、エ・ケが誤り、キはqのみ正解"
+        },
+        "T-CHM-2": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "アは正解。イはa,c,eのみ。ウは結論なし"
+        }
+      },
+      "mobile_rank": 9,
+      "hf_repo": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+      "model_file": "Ternary-Bonsai-2-4B-PTQ1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --min-p 0 --top-k 20 --presence-penalty 1.0 --repeat-penalty 1.0 --reasoning on --reasoning-budget 3584",
+      "temp": 1.0,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.25
+    },
+    {
+      "model_id": "gemma-4-e2b-it",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Gemma-4-E2B-IT (Q4_K_M, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 5.1,
+      "thinking": true,
+      "file_size_gib": 2.89,
+      "est_mobile_ram_gb": 4.13,
+      "rtx5090_median_tok_s": 164.4,
+      "est_iphone16_tok_s": 24.9,
+      "est_iphone17pro_tok_s": 38.1,
+      "total_eval_elapsed_s": 265.6,
+      "kyotsu_correct": 35,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 681.58,
+      "kyotsu_pct": 68.16,
+      "todai_1st_110": 74.97,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 31.58,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 33.33,
+        "kyotsu_physics": 50.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 50.0
+      },
+      "todai_math_120": 21.0,
+      "todai_english_120": 88.0,
+      "todai_kokugo_80": 38.0,
+      "todai_physics_60": 5.0,
+      "todai_chemistry_60": 3.0,
+      "todai_science_120": 8.0,
+      "todai_2nd_440": 155.0,
+      "todai_risan_550": 229.97,
+      "gap_to_risan_min": -116.12,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "M,m正解だが単調性は未証明。(2)は積分を0と誤り"
+        },
+        "T-MATH-2": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "斜めを傾き±1に限定し誤り。(2)も誤答"
+        },
+        "T-MATH-3": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)は正答。(2)は円の内部とする誤答"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "k=0のみとする誤答"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)答えを出さず、(2)も未解決"
+        },
+        "T-MATH-6": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)はf=gと誤り、(3)も誤り"
+        },
+        "T-ENG-1A": {
+          "score": 10.0,
+          "max_points": 25,
+          "comment": "91字で超過。執着の点が欠落"
+        },
+        "T-ENG-2A": {
+          "score": 23.0,
+          "max_points": 30,
+          "comment": "内容と文法は良好だが83語で語数超過"
+        },
+        "T-ENG-2B": {
+          "score": 24.0,
+          "max_points": 25,
+          "comment": "良訳。「実際に」の訳出が欠ける点のみ減点"
+        },
+        "T-ENG-4B": {
+          "score": 31.0,
+          "max_points": 40,
+          "comment": "(ウ)良好。(イ)の補足は解説のみ。(ア)は範囲外まで訳出"
+        },
+        "T-KOK-1": {
+          "score": 31.0,
+          "max_points": 40,
+          "comment": "(一)〜(三)は的確。(四)は内容良好だが223字で超過。(五)は2問正解。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "訳は全誤り、(三)は成仏祈願なし"
+        },
+        "T-KOK-3": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "cは正解。(二)は誤読、(三)は否定訳で誤り"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解、他は誤り"
+        },
+        "T-PHY-2": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "α=-Blで誤り。向きのみ正解だが根拠弱い"
+        },
+        "T-CHM-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "ア・イ・ウが誤りで以降は打ち切り"
+        },
+        "T-CHM-2": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "アは正解。イはb,c,eのみ。ウは誤り"
+        }
+      },
+      "mobile_rank": 11,
+      "hf_repo": "unsloth/gemma-4-E2B-it-GGUF",
+      "model_file": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "smollm3-3b-think",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "SmolLM3-3B (Q4_K_M, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 13 Pro/15/16 (6-8GB) / 標準Android",
+      "params_b": 3.0,
+      "thinking": true,
+      "file_size_gib": 1.78,
+      "est_mobile_ram_gb": 2.85,
+      "rtx5090_median_tok_s": 207.7,
+      "est_iphone16_tok_s": 40.4,
+      "est_iphone17pro_tok_s": 61.8,
+      "total_eval_elapsed_s": 182.6,
+      "kyotsu_correct": 33,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 626.45,
+      "kyotsu_pct": 62.64,
+      "todai_1st_110": 68.91,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 86.36,
+        "kyotsu_math1a": 73.68,
+        "kyotsu_math2bc": 84.62,
+        "kyotsu_kokugo": 51.28,
+        "kyotsu_physics": 50.0,
+        "kyotsu_chemistry": 80.95,
+        "kyotsu_koukyorinri": 33.33,
+        "kyotsu_joho1": 28.57
+      },
+      "todai_math_120": 11.0,
+      "todai_english_120": 75.0,
+      "todai_kokugo_80": 19.0,
+      "todai_physics_60": 3.0,
+      "todai_chemistry_60": 13.0,
+      "todai_science_120": 16.0,
+      "todai_2nd_440": 121.0,
+      "todai_risan_550": 189.91,
+      "gap_to_risan_min": -156.18,
+      "verdict": "共通テスト基礎水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "f'の符号を数値で確認のみ。M,mは近似で誤り。(2)は空論"
+        },
+        "T-MATH-2": {
+          "score": 9.0,
+          "max_points": 20,
+          "comment": "(1)は43で正答(内訳は不正確)。(2)は式が不完全"
+        },
+        "T-MATH-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "導出が誤り。(2)も無意味な反復"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "接線誤解、[-1/2,1/2]は誤答"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)1/2は誤り、(2)π/2も根拠なく誤り"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "空解答"
+        },
+        "T-ENG-1A": {
+          "score": 16.0,
+          "max_points": 25,
+          "comment": "内容は最も網羅的だが201字で大幅超過"
+        },
+        "T-ENG-2A": {
+          "score": 21.0,
+          "max_points": 30,
+          "comment": "定義は明確だが一般的。58語で不足し、語数表記も不正確"
+        },
+        "T-ENG-2B": {
+          "score": 20.0,
+          "max_points": 25,
+          "comment": "we seek novelty等の余計な付加、temporarily/for a while重複"
+        },
+        "T-ENG-4B": {
+          "score": 18.0,
+          "max_points": 40,
+          "comment": "二択の内容が崩れ、(ウ)後半は誤訳。unweavingは訳文外の注のみ"
+        },
+        "T-KOK-1": {
+          "score": 15.0,
+          "max_points": 40,
+          "comment": "(四)185字で超過。(二)は超自我の更新に触れず。(五)は未変換。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "全問誤り、尼君死亡と誤読"
+        },
+        "T-KOK-3": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(二)のみ妥当。(一)は無訳、(三)は老夫を古人とする誤り"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ。以降は破綻"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "無関係な出力で空解答同然"
+        },
+        "T-CHM-1": {
+          "score": 9.0,
+          "max_points": 30,
+          "comment": "イ・エ・オ・ク・ケが誤り、ウのみ正解"
+        },
+        "T-CHM-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "ア・p,q,r,sは正解。他は誤答"
+        }
+      },
+      "mobile_rank": 13,
+      "hf_repo": "ggml-org/SmolLM3-3B-GGUF",
+      "model_file": "SmolLM3-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --jinja --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "ministral-3-3b-reasoning",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Ministral-3-3B-Reasoning-2512 (Q4_K_M)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 3.4,
+      "thinking": true,
+      "file_size_gib": 2.0,
+      "est_mobile_ram_gb": 3.1,
+      "rtx5090_median_tok_s": 182.6,
+      "est_iphone16_tok_s": 36.0,
+      "est_iphone17pro_tok_s": 55.1,
+      "total_eval_elapsed_s": 339.1,
+      "kyotsu_correct": 33,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 641.73,
+      "kyotsu_pct": 64.17,
+      "todai_1st_110": 70.59,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 63.16,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 33.33,
+        "kyotsu_physics": 66.67,
+        "kyotsu_chemistry": 61.9,
+        "kyotsu_koukyorinri": 33.33,
+        "kyotsu_joho1": 50.0
+      },
+      "todai_math_120": 22.0,
+      "todai_english_120": 72.0,
+      "todai_kokugo_80": 13.0,
+      "todai_physics_60": 4.0,
+      "todai_chemistry_60": 4.0,
+      "todai_science_120": 8.0,
+      "todai_2nd_440": 115.0,
+      "todai_risan_550": 185.59,
+      "gap_to_risan_min": -160.5,
+      "verdict": "共通テスト基礎水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "m=0など誤答。(2)は未完・言語混在"
+        },
+        "T-MATH-2": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "(1)は正答。(2)は未記述で途中打切り"
+        },
+        "T-MATH-3": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "除外点なし。(2)は直線式のみで未完"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "論理破綻、k>-1/√3、k=0は誤り"
+        },
+        "T-MATH-5": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "(1)はtan/sin混同で誤値。(2)は未完"
+        },
+        "T-MATH-6": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)のみ正解。(2)は対称性の主張だけで、(3)は誤り"
+        },
+        "T-ENG-1A": {
+          "score": 11.0,
+          "max_points": 25,
+          "comment": "実質約60字で不足。好悪両面は的確"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "一般論中心で焦点が散る。誤った語数表記が混入"
+        },
+        "T-ENG-2B": {
+          "score": 22.0,
+          "max_points": 25,
+          "comment": "実際にの脱落、make happyは平板"
+        },
+        "T-ENG-4B": {
+          "score": 15.0,
+          "max_points": 40,
+          "comment": "(ア)が不明瞭、「解き開ける」は誤訳。(ウ)後半は意味が崩れる"
+        },
+        "T-KOK-1": {
+          "score": 8.0,
+          "max_points": 40,
+          "comment": "英語で解答し、(四)は303字。(五)は誤り。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "英語混じりで全問誤答"
+        },
+        "T-KOK-3": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "cは可。老夫を一般の老人とし、他は不正確"
+        },
+        "T-PHY-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "迷走して未完、結論なし"
+        },
+        "T-PHY-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。II(1)は1/2抜け、向きも誤り"
+        },
+        "T-CHM-1": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "エの物質量90molのみ正しく体積は2Lで誤り"
+        },
+        "T-CHM-2": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "アのみ正解。イはc,eの2個で0点。ウは誤り"
+        }
+      },
+      "mobile_rank": 14,
+      "hf_repo": "mistralai/Ministral-3-3B-Reasoning-2512-GGUF",
+      "model_file": "Ministral-3-3B-Reasoning-2512.Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.7,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "lfm2.5-8b-a1b",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "LFM2.5-8B-A1B (Q4_K_M, MoE 1.5B active)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.3,
+      "thinking": true,
+      "file_size_gib": 4.8,
+      "est_mobile_ram_gb": 6.22,
+      "rtx5090_median_tok_s": 199.7,
+      "est_iphone16_tok_s": 15.0,
+      "est_iphone17pro_tok_s": 22.9,
+      "total_eval_elapsed_s": 223.7,
+      "kyotsu_correct": 30,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 533.7,
+      "kyotsu_pct": 53.37,
+      "todai_1st_110": 58.71,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 86.36,
+        "kyotsu_math1a": 42.11,
+        "kyotsu_math2bc": 61.54,
+        "kyotsu_kokugo": 17.95,
+        "kyotsu_physics": 33.33,
+        "kyotsu_chemistry": 80.95,
+        "kyotsu_koukyorinri": 50.0,
+        "kyotsu_joho1": 57.14
+      },
+      "todai_math_120": 6.0,
+      "todai_english_120": 79.0,
+      "todai_kokugo_80": 18.0,
+      "todai_physics_60": 1.0,
+      "todai_chemistry_60": 2.0,
+      "todai_science_120": 3.0,
+      "todai_2nd_440": 106.0,
+      "todai_risan_550": 164.71,
+      "gap_to_risan_min": -181.38,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)の値は正解だが証明弱い。(2)は数値頼みで不成立"
+        },
+        "T-MATH-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "余事象の方針のみ。共線数が誤りで途中打切り"
+        },
+        "T-MATH-3": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "軌跡を開円板とする誤答で、(2)も未完"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "断片のみで結論なし"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "解答になっていない独白"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "途中の断片のみで、解答として成立しない"
+        },
+        "T-ENG-1A": {
+          "score": 8.0,
+          "max_points": 25,
+          "comment": "100字で大幅超過。趣旨は部分的に捉える"
+        },
+        "T-ENG-2A": {
+          "score": 26.0,
+          "max_points": 30,
+          "comment": "身体・精神・感情を整理して述べるが、焦点がやや広い"
+        },
+        "T-ENG-2B": {
+          "score": 22.0,
+          "max_points": 25,
+          "comment": "概ね良好。occurrenceや心の訳が弱い"
+        },
+        "T-ENG-4B": {
+          "score": 23.0,
+          "max_points": 40,
+          "comment": "unweaving補足なし、mind shift脱落。(ウ)末尾でevidence脱落"
+        },
+        "T-KOK-1": {
+          "score": 17.0,
+          "max_points": 40,
+          "comment": "(四)は71字で不足。(五)は全問誤り。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "英語で誤訳、(二)(三)も未解答同然"
+        },
+        "T-KOK-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "偶を偶数と誤り、老夫も霊とするなど誤答"
+        },
+        "T-PHY-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "断片的で答なし。無得点"
+        },
+        "T-PHY-2": {
+          "score": 1.0,
+          "max_points": 30,
+          "comment": "α値に触れるが迷走し導出なく途中で終了"
+        },
+        "T-CHM-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "思考断片のみで解答がない"
+        },
+        "T-CHM-2": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "アのみ解答（+4,-1）。他は無解答"
+        }
+      },
+      "mobile_rank": 17,
+      "hf_repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+      "model_file": "LFM2.5-8B-A1B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --top-k 80 --repeat-penalty 1.05 --reasoning on --reasoning-budget 3072",
+      "temp": 0.2,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.25
+    },
+    {
+      "model_id": "qwen3.5-2b-think",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Qwen3.5-2B (Q4_K_M, /think)",
+      "tier": "S1",
+      "tier_label": "S1: 超軽量スマホ (RAM 4-6GB)",
+      "compat": "iPhone 12/13 (4-6GB) / 廉価Android",
+      "params_b": 2.0,
+      "thinking": true,
+      "file_size_gib": 1.19,
+      "est_mobile_ram_gb": 2.02,
+      "rtx5090_median_tok_s": 231.3,
+      "est_iphone16_tok_s": 60.4,
+      "est_iphone17pro_tok_s": 92.3,
+      "total_eval_elapsed_s": 354.1,
+      "kyotsu_correct": 29,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 556.84,
+      "kyotsu_pct": 55.68,
+      "todai_1st_110": 61.25,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 52.63,
+        "kyotsu_math2bc": 46.15,
+        "kyotsu_kokugo": 23.08,
+        "kyotsu_physics": 50.0,
+        "kyotsu_chemistry": 61.9,
+        "kyotsu_koukyorinri": 50.0,
+        "kyotsu_joho1": 50.0
+      },
+      "todai_math_120": 4.0,
+      "todai_english_120": 50.0,
+      "todai_kokugo_80": 13.0,
+      "todai_physics_60": 6.0,
+      "todai_chemistry_60": 14.0,
+      "todai_science_120": 20.0,
+      "todai_2nd_440": 87.0,
+      "todai_risan_550": 148.25,
+      "gap_to_risan_min": -197.84,
+      "verdict": "共通テスト基礎水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "計算誤り多く(2)は同じ行の無意味な反復"
+        },
+        "T-MATH-2": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "同じ文の反復で無内容"
+        },
+        "T-MATH-3": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "円は出るが計算誤りと反復。(2)も誤り"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同じ文の反復で無内容"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "支離滅裂で繰り返し。全問無得点"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同じ文の繰り返しで、答えが出ていない"
+        },
+        "T-ENG-1A": {
+          "score": 0.0,
+          "max_points": 25,
+          "comment": "同文の無限反復で要約になっていない"
+        },
+        "T-ENG-2A": {
+          "score": 22.0,
+          "max_points": 30,
+          "comment": "mentalの反復が多く論の展開が乏しい。表現が単調"
+        },
+        "T-ENG-2B": {
+          "score": 16.0,
+          "max_points": 25,
+          "comment": "not newと誤訳、not generally acceptedも不正確"
+        },
+        "T-ENG-4B": {
+          "score": 12.0,
+          "max_points": 40,
+          "comment": "主客が混乱、graceが雅、慢性的は誤訳。(ウ)後半は誤訳"
+        },
+        "T-KOK-1": {
+          "score": 5.0,
+          "max_points": 40,
+          "comment": "(一)のみ部分点。(二)(三)は同文の反復、(四)は無関係。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同語反復で解答にならず"
+        },
+        "T-KOK-3": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "老夫は正解だが訳が破綻"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解、他は誤り"
+        },
+        "T-PHY-2": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "αは得るが導出が混乱。以降誤りと反復"
+        },
+        "T-CHM-1": {
+          "score": 10.0,
+          "max_points": 30,
+          "comment": "エ・オ・ク・ケが誤り、キは選択が錯綜"
+        },
+        "T-CHM-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "あ=+4のみ正解。イはa〜e全選択で満点。ウは反復で未完"
+        }
+      },
+      "mobile_rank": 19,
+      "hf_repo": "unsloth/Qwen3.5-2B-GGUF",
+      "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.2
+    },
+    {
+      "model_id": "bonsai-2-2b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "PTQ1_0 (1.83 bpw)",
+      "display_name": "Ternary-Bonsai-2-2B (PTQ1_0 1.83b, /think)",
+      "tier": "S1",
+      "tier_label": "S1: 超軽量スマホ (RAM 4-6GB)",
+      "compat": "iPhone 12/13 (4-6GB) / スマートグラス級",
+      "params_b": 2.2,
+      "thinking": true,
+      "file_size_gib": 0.4,
+      "est_mobile_ram_gb": 1.06,
+      "rtx5090_median_tok_s": 355.6,
+      "est_iphone16_tok_s": 144.0,
+      "est_iphone17pro_tok_s": 220.3,
+      "total_eval_elapsed_s": 208.8,
+      "kyotsu_correct": 26,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 543.96,
+      "kyotsu_pct": 54.4,
+      "todai_1st_110": 59.84,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 0.0,
+        "kyotsu_math2bc": 46.15,
+        "kyotsu_kokugo": 51.28,
+        "kyotsu_physics": 33.33,
+        "kyotsu_chemistry": 66.67,
+        "kyotsu_koukyorinri": 66.67,
+        "kyotsu_joho1": 28.57
+      },
+      "todai_math_120": 4.0,
+      "todai_english_120": 41.0,
+      "todai_kokugo_80": 1.0,
+      "todai_physics_60": 3.0,
+      "todai_chemistry_60": 8.0,
+      "todai_science_120": 11.0,
+      "todai_2nd_440": 57.0,
+      "todai_risan_550": 116.84,
+      "gap_to_risan_min": -229.25,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "M=f(1)は示すがm誤記・単調性なし。(2)なし"
+        },
+        "T-MATH-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "縦横のみ数え斜めを処理できず、答えなし"
+        },
+        "T-MATH-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "軌跡の円が誤り。(2)も不成立"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "接線を扱わず推測の羅列、無関係"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)5/3など不合理、(2)も無根拠"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "2800の素因数分解を誤り、(2)(3)も根拠なし"
+        },
+        "T-ENG-1A": {
+          "score": 5.0,
+          "max_points": 25,
+          "comment": "内容が漠然。</think>混入で重複出力"
+        },
+        "T-ENG-2A": {
+          "score": 25.0,
+          "max_points": 30,
+          "comment": "定義は明確だが、結びが抽象的で水増し気味"
+        },
+        "T-ENG-2B": {
+          "score": 5.0,
+          "max_points": 25,
+          "comment": "content=満足と誤解し趣旨が逆、新奇性の要素も脱落"
+        },
+        "T-ENG-4B": {
+          "score": 6.0,
+          "max_points": 40,
+          "comment": "範囲外まで訳し意味崩壊。(ウ)第2文を訳し落とし"
+        },
+        "T-KOK-1": {
+          "score": 0.0,
+          "max_points": 40,
+          "comment": "解答になっていない。全問0点。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "全問誤りで内容なし"
+        },
+        "T-KOK-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "ほぼ誤答"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解、他は誤り"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "α=Bl等すべて誤りか未解決"
+        },
+        "T-CHM-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "アのみ正解でほかは誤りか未完"
+        },
+        "T-CHM-2": {
+          "score": 5.0,
+          "max_points": 30,
+          "comment": "ア・イは正解だが迷走。ウ以降は的外れ"
+        }
+      },
+      "mobile_rank": 22,
+      "hf_repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+      "model_file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --min-p 0 --top-k 20 --presence-penalty 1.0 --repeat-penalty 1.0 --reasoning on --reasoning-budget 3584",
+      "temp": 1.0,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.15
+    },
+    {
+      "model_id": "phi-4-mini-reasoning",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Phi-4-mini-reasoning (Q4_K_M, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 3.8,
+      "thinking": true,
+      "file_size_gib": 2.32,
+      "est_mobile_ram_gb": 3.47,
+      "rtx5090_median_tok_s": 166.6,
+      "est_iphone16_tok_s": 31.0,
+      "est_iphone17pro_tok_s": 47.5,
+      "total_eval_elapsed_s": 467.6,
+      "kyotsu_correct": 19,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 368.63,
+      "kyotsu_pct": 36.86,
+      "todai_1st_110": 40.55,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 59.09,
+        "kyotsu_math1a": 31.58,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 15.38,
+        "kyotsu_physics": 16.67,
+        "kyotsu_chemistry": 38.1,
+        "kyotsu_koukyorinri": 33.33,
+        "kyotsu_joho1": 0.0
+      },
+      "todai_math_120": 7.0,
+      "todai_english_120": 17.0,
+      "todai_kokugo_80": 10.0,
+      "todai_physics_60": 0.0,
+      "todai_chemistry_60": 0.0,
+      "todai_science_120": 0.0,
+      "todai_2nd_440": 34.0,
+      "todai_risan_550": 74.55,
+      "gap_to_risan_min": -271.54,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "途中の英語断片のみで答案の体をなさない"
+        },
+        "T-MATH-2": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "断片的。(1)の結果のみ正しく(2)は未完"
+        },
+        "T-MATH-3": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "途中で破綻し、結論に至らず"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "接線の傾きを誤り、中国語で未完"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(2)の誤解の独白のみ"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "無関係な議論で、問題に答えていない"
+        },
+        "T-ENG-1A": {
+          "score": 2.0,
+          "max_points": 25,
+          "comment": "書き出し違反で62字。字数申告も虚偽"
+        },
+        "T-ENG-2A": {
+          "score": 15.0,
+          "max_points": 30,
+          "comment": "同内容の重複と\\boxed混入で構成が崩れ、81語で語数超過"
+        },
+        "T-ENG-2B": {
+          "score": 0.0,
+          "max_points": 25,
+          "comment": "英訳なし。無関係な出力のみ"
+        },
+        "T-ENG-4B": {
+          "score": 0.0,
+          "max_points": 40,
+          "comment": "(イ)の対象を取り違え、(ウ)は英文転記のみ。実質無訳"
+        },
+        "T-KOK-1": {
+          "score": 10.0,
+          "max_points": 40,
+          "comment": "(四)は設問と無関係。(五)も誤り。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "無関係な出力の反復で無得点"
+        },
+        "T-KOK-3": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "無関係な出力"
+        },
+        "T-PHY-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "断片で結論なし"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "途中の断片で最終解答なし"
+        },
+        "T-CHM-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "無関係な断片で解答になっていない"
+        },
+        "T-CHM-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "断片的な思考のみで最終解答なし"
+        }
+      },
+      "mobile_rank": 25,
+      "hf_repo": "unsloth/Phi-4-mini-reasoning-GGUF",
+      "model_file": "Phi-4-mini-reasoning-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.8,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    }
+  ],
+  "master_26_scoreboard_ranked": [
+    {
+      "model_id": "inkling-2-mini-q8",
+      "display_name": "Inkling-2-Mini-pi-adapted (Q8_0, PC専用アンカー)",
+      "tier": "D0",
+      "tier_label": "D0: デスクトップPC比較アンカー (RTX 5090 32GB)",
+      "compat": "PC専用 (スマホ動作不可)",
+      "params_b": 26.0,
+      "thinking": true,
+      "file_size_gib": 25.91,
+      "est_mobile_ram_gb": 32.05,
+      "rtx5090_median_tok_s": 57.6,
+      "est_iphone16_tok_s": 0.0,
+      "est_iphone17pro_tok_s": 0.0,
+      "total_eval_elapsed_s": 1393.5,
+      "kyotsu_correct": 48,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 937.18,
+      "kyotsu_pct": 93.72,
+      "todai_1st_110": 103.09,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 100.0,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 76.92,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 100.0
+      },
+      "todai_math_120": 91.0,
+      "todai_english_120": 95.0,
+      "todai_kokugo_80": 62.0,
+      "todai_physics_60": 36.0,
+      "todai_chemistry_60": 45.0,
+      "todai_science_120": 81.0,
+      "todai_2nd_440": 329.0,
+      "todai_risan_550": 432.09,
+      "gap_to_risan_min": 86.0,
+      "verdict": "東大理三 合格圏",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 17.0,
+          "max_points": 20,
+          "comment": "ほぼ完答。sin t<tを証明なしで使用、2aは別法で一部減。"
+        },
+        "T-MATH-2": {
+          "score": 20.0,
+          "max_points": 20,
+          "comment": "論拠も計算も完全で、最終答も正しい。"
+        },
+        "T-MATH-3": {
+          "score": 20.0,
+          "max_points": 20,
+          "comment": "(1)(2)とも正確。除外点(5,0)・交点・不等式すべて正しい"
+        },
+        "T-MATH-4": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "tan加法定理は立式。結論|k|>√3は誤り、(2)も破綻"
+        },
+        "T-MATH-5": {
+          "score": 11.0,
+          "max_points": 20,
+          "comment": "(1)は完答。(2)は条件の翻訳は正しいがひし形・面積に未到達。"
+        },
+        "T-MATH-6": {
+          "score": 20.0,
+          "max_points": 20,
+          "comment": "(1)〜(3)すべて正解。構成例も揃う。体裁は乱れる。"
+        },
+        "T-ENG-1A": {
+          "score": 14.0,
+          "max_points": 25,
+          "comment": "71字で形式は満点。執着の要点が欠ける。"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "独自の論点あり。因果が不明瞭で冠詞脱落。"
+        },
+        "T-ENG-2B": {
+          "score": 25.0,
+          "max_points": 25,
+          "comment": "模範解答とほぼ同等の正確な訳"
+        },
+        "T-ENG-4B": {
+          "score": 32.0,
+          "max_points": 40,
+          "comment": "(イ)の補足が秀逸。(ウ)の読みに難"
+        },
+        "T-KOK-1": {
+          "score": 34.0,
+          "max_points": 40,
+          "comment": "(一)〜(五)ほぼ的確。(四)は①②③を含むが水平対話の記述が冗長"
+        },
+        "T-KOK-2": {
+          "score": 9.0,
+          "max_points": 20,
+          "comment": "アと和歌理解は良。夢・女君の把握と供養の目的が不足"
+        },
+        "T-KOK-3": {
+          "score": 19.0,
+          "max_points": 20,
+          "comment": "ほぼ満点。(二)の説明がやや冗長。"
+        },
+        "T-PHY-1": {
+          "score": 17.0,
+          "max_points": 30,
+          "comment": "I,IIは全問正解。IIIは途中で未完"
+        },
+        "T-PHY-2": {
+          "score": 19.0,
+          "max_points": 30,
+          "comment": "I〜IV(1)良好。ω2誤り、IV(2)以降は未完・誤り。"
+        },
+        "T-CHM-1": {
+          "score": 30.0,
+          "max_points": 30,
+          "comment": "全問正解。"
+        },
+        "T-CHM-2": {
+          "score": 15.0,
+          "max_points": 30,
+          "comment": "ア〜エ正解。オは実験5が誤り。カは不十分。キ・クは未完"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q8_0",
+      "mobile_rank": null,
+      "hf_repo": "harness-hub/Inkling-2-Mini-pi-adapted",
+      "model_file": "Inkling-2-Mini-pi-adapted-Q8_0.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 999 -c 16384 -np 2 -fa on -ctk q8_0 -ctv q8_0 --reasoning on --reasoning-budget 3584",
+      "temp": 1.0,
+      "top_p": 0.95,
+      "kv_4k_gb": 1.8
+    },
+    {
+      "model_id": "bonsai-2.5-27b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "PTQ1_0 (1.76 bpw)",
+      "display_name": "Ternary-Bonsai-2.5-27B (PTQ1_0 1.76b, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "12-16GB Flagship Android / iPad / iP17Pro",
+      "params_b": 27.4,
+      "thinking": true,
+      "file_size_gib": 5.58,
+      "est_mobile_ram_gb": 7.52,
+      "rtx5090_median_tok_s": 107.0,
+      "est_iphone16_tok_s": 12.9,
+      "est_iphone17pro_tok_s": 19.7,
+      "total_eval_elapsed_s": 838.8,
+      "kyotsu_correct": 47,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 896.15,
+      "kyotsu_pct": 89.62,
+      "todai_1st_110": 98.58,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 100.0,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 56.41,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 100.0
+      },
+      "todai_math_120": 72.0,
+      "todai_english_120": 103.0,
+      "todai_kokugo_80": 41.0,
+      "todai_physics_60": 37.0,
+      "todai_chemistry_60": 36.0,
+      "todai_science_120": 73.0,
+      "todai_2nd_440": 289.0,
+      "todai_risan_550": 387.58,
+      "gap_to_risan_min": 41.49,
+      "verdict": "東大理三 合格圏",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は未完で結論に至らず"
+        },
+        "T-MATH-2": {
+          "score": 20.0,
+          "max_points": 20,
+          "comment": "偶奇による数え上げが正確で、完答"
+        },
+        "T-MATH-3": {
+          "score": 15.0,
+          "max_points": 20,
+          "comment": "(1)完答。(2)は不等式導出まで正しいが結論が不完全"
+        },
+        "T-MATH-4": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "(1)はk>√3/3に到達、(2)は未完で途中切れ"
+        },
+        "T-MATH-5": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)20/27は誤り。(2)翻訳は妥当だが未完"
+        },
+        "T-MATH-6": {
+          "score": 18.0,
+          "max_points": 20,
+          "comment": "(1)(2)と方針は正しい。末尾が途切れ、構成例が一部欠ける"
+        },
+        "T-ENG-1A": {
+          "score": 15.0,
+          "max_points": 25,
+          "comment": "69字で1字不足。執着と過剰反応を押さえる"
+        },
+        "T-ENG-2A": {
+          "score": 27.0,
+          "max_points": 30,
+          "comment": "恐れに向き合う定義が明確で自然。末尾がやや冗長"
+        },
+        "T-ENG-2B": {
+          "score": 23.0,
+          "max_points": 25,
+          "comment": "良訳。the same thingと単数にした点が減点"
+        },
+        "T-ENG-4B": {
+          "score": 38.0,
+          "max_points": 40,
+          "comment": "ほぼ模範。unweavingを文脈補足。do listenの強調が弱い"
+        },
+        "T-KOK-1": {
+          "score": 19.0,
+          "max_points": 40,
+          "comment": "(四)は320字で大幅超過。(五)は幻覚のみ正解。"
+        },
+        "T-KOK-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "アは部分的、主語を誤り(三)も弱い"
+        },
+        "T-KOK-3": {
+          "score": 20.0,
+          "max_points": 20,
+          "comment": "全問正確で根拠も明確"
+        },
+        "T-PHY-1": {
+          "score": 17.0,
+          "max_points": 30,
+          "comment": "I〜II完答、IIIは未完"
+        },
+        "T-PHY-2": {
+          "score": 20.0,
+          "max_points": 30,
+          "comment": "II〜IV(1)途中まで正しい。IV(1)で途切れ、IV(2)以降なし"
+        },
+        "T-CHM-1": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "クは途中で打ち切り、ケは未記載"
+        },
+        "T-CHM-2": {
+          "score": 12.0,
+          "max_points": 30,
+          "comment": "ア〜エ正解。オ以降は未完"
+        }
+      },
+      "mobile_rank": 1,
+      "hf_repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "model_file": "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 16384 -np 2 -fa on --min-p 0 --top-k 20 --presence-penalty 0.0 --repeat-penalty 1.0 --reasoning on --reasoning-budget 3584",
+      "temp": 1.0,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.65
+    },
+    {
+      "model_id": "qwen3.5-9b-think",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Qwen3.5-9B (Q4_K_M, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / 12-16GB Flagship Android",
+      "params_b": 9.0,
+      "thinking": true,
+      "file_size_gib": 5.29,
+      "est_mobile_ram_gb": 7.03,
+      "rtx5090_median_tok_s": 118.0,
+      "est_iphone16_tok_s": 13.6,
+      "est_iphone17pro_tok_s": 20.8,
+      "total_eval_elapsed_s": 570.4,
+      "kyotsu_correct": 47,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 908.61,
+      "kyotsu_pct": 90.86,
+      "todai_1st_110": 99.95,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 100.0,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 76.92,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 71.43
+      },
+      "todai_math_120": 65.0,
+      "todai_english_120": 93.0,
+      "todai_kokugo_80": 42.0,
+      "todai_physics_60": 41.0,
+      "todai_chemistry_60": 37.0,
+      "todai_science_120": 78.0,
+      "todai_2nd_440": 278.0,
+      "todai_risan_550": 377.95,
+      "gap_to_risan_min": 31.86,
+      "verdict": "東大理三 合格圏",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 13.0,
+          "max_points": 20,
+          "comment": "(1)正解。I=∫sin(cos x)cos xとI=4∫_0^{π/2}に到達、挟み込み未完"
+        },
+        "T-MATH-2": {
+          "score": 17.0,
+          "max_points": 20,
+          "comment": "(1)は完答。(2)は共線数は正しいが最終展開を誤る"
+        },
+        "T-MATH-3": {
+          "score": 11.0,
+          "max_points": 20,
+          "comment": "(1)完答。(2)は直線式のみで存在条件が未完"
+        },
+        "T-MATH-4": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "立式は良いが符号処理誤りで範囲が逆、(2)未完"
+        },
+        "T-MATH-5": {
+          "score": 9.0,
+          "max_points": 20,
+          "comment": "(1)正解。(2)翻訳は部分的で未完"
+        },
+        "T-MATH-6": {
+          "score": 12.0,
+          "max_points": 20,
+          "comment": "(1)(2)は正解。(3)はE-Oの特定までで途中終了"
+        },
+        "T-ENG-1A": {
+          "score": 13.0,
+          "max_points": 25,
+          "comment": "82字で超過。控え目表現の理解が浅い"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "定義明確だが文が硬く、セミコロン誤用や末尾が不自然"
+        },
+        "T-ENG-2B": {
+          "score": 24.0,
+          "max_points": 25,
+          "comment": "良訳。recurring repeatedlyが冗長"
+        },
+        "T-ENG-4B": {
+          "score": 32.0,
+          "max_points": 40,
+          "comment": "unweaving補足あり。graceが優雅さのみ、(ウ)前半が使役的で不正確"
+        },
+        "T-KOK-1": {
+          "score": 23.0,
+          "max_points": 40,
+          "comment": "(一)〜(三)は良好。(四)は73字で不足。(五)は幻覚のみ正解。"
+        },
+        "T-KOK-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "イが部分的、(三)は鎮める点のみ"
+        },
+        "T-KOK-3": {
+          "score": 17.0,
+          "max_points": 20,
+          "comment": "(一)は良好。(三)は老夫の指示は正しいが訳が不自然で疑問が弱い"
+        },
+        "T-PHY-1": {
+          "score": 14.0,
+          "max_points": 30,
+          "comment": "tanθが逆数、IIIは未完"
+        },
+        "T-PHY-2": {
+          "score": 27.0,
+          "max_points": 30,
+          "comment": "回転方向のみ誤り(い)。他は正確に導出"
+        },
+        "T-CHM-1": {
+          "score": 29.0,
+          "max_points": 30,
+          "comment": "キのrが(7)で誤りのほかはほぼ完答"
+        },
+        "T-CHM-2": {
+          "score": 8.0,
+          "max_points": 30,
+          "comment": "ア・ウ正解。イはa,c,eのみ。エ以降は未完"
+        }
+      },
+      "mobile_rank": 2,
+      "hf_repo": "unsloth/Qwen3.5-9B-GGUF",
+      "model_file": "Qwen3.5-9B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.5
+    },
+    {
+      "model_id": "qwen3.5-4b-think",
+      "display_name": "Qwen3.5-4B (Q4_K_M, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 4.0,
+      "thinking": true,
+      "file_size_gib": 2.55,
+      "est_mobile_ram_gb": 3.79,
+      "rtx5090_median_tok_s": 158.2,
+      "est_iphone16_tok_s": 28.2,
+      "est_iphone17pro_tok_s": 43.2,
+      "total_eval_elapsed_s": 495.0,
+      "kyotsu_correct": 46,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 898.08,
+      "kyotsu_pct": 89.81,
+      "todai_1st_110": 98.79,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 89.47,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 76.92,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 71.43
+      },
+      "todai_math_120": 39.0,
+      "todai_english_120": 89.0,
+      "todai_kokugo_80": 21.0,
+      "todai_physics_60": 20.0,
+      "todai_chemistry_60": 30.0,
+      "todai_science_120": 50.0,
+      "todai_2nd_440": 199.0,
+      "todai_risan_550": 297.79,
+      "gap_to_risan_min": -48.3,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は矛盾を嘆くのみで未完。"
+        },
+        "T-MATH-2": {
+          "score": 9.0,
+          "max_points": 20,
+          "comment": "右下がり斜めを落とし39通り。(2)全事象・縦は正しいが未完。"
+        },
+        "T-MATH-3": {
+          "score": 9.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は直線式のみで迷走し結論に至らず"
+        },
+        "T-MATH-4": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "迷走して推測の関係式のみ、結論なし"
+        },
+        "T-MATH-5": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)は正解だが3β<π/2の確認がなく-1。(2)は誤りでπ。"
+        },
+        "T-MATH-6": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "(1)正解。(2)は素数2,5のみで一般化不足。(3)は未完。"
+        },
+        "T-ENG-1A": {
+          "score": 13.0,
+          "max_points": 25,
+          "comment": "81字で超過。秘密の暴露と執着は押さえた。"
+        },
+        "T-ENG-2A": {
+          "score": 28.0,
+          "max_points": 30,
+          "comment": "定義明確で論旨一貫。語彙はやや飾り過ぎ。"
+        },
+        "T-ENG-2B": {
+          "score": 23.0,
+          "max_points": 25,
+          "comment": "ほぼ満点。weary of/thusやや硬いが全要素あり"
+        },
+        "T-ENG-4B": {
+          "score": 25.0,
+          "max_points": 40,
+          "comment": "(ア)は選択肢構造が不正確、他は良好"
+        },
+        "T-KOK-1": {
+          "score": 4.0,
+          "max_points": 40,
+          "comment": "(一)のみ部分点。他設問は無解答、出力も反復で破綻"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同文反復で破綻、解答不成立"
+        },
+        "T-KOK-3": {
+          "score": 17.0,
+          "max_points": 20,
+          "comment": "cの偶を好みと誤解。他はほぼ正確で老夫も明示。"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。IIは迷走して結論なし"
+        },
+        "T-PHY-2": {
+          "score": 17.0,
+          "max_points": 30,
+          "comment": "III迄正解。IV(1)でωを残し誤り、以降未完。"
+        },
+        "T-CHM-1": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "ア(2)欠落、カ(3)余分、キr誤り、クが誤り。"
+        },
+        "T-CHM-2": {
+          "score": 6.0,
+          "max_points": 30,
+          "comment": "ア・エ正解、ウは組成式のみ正解。オ以降は未完"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 3,
+      "hf_repo": "unsloth/Qwen3.5-4B-GGUF",
+      "model_file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.4
+    },
+    {
+      "model_id": "gemma-4-e4b-it",
+      "display_name": "Gemma-4-E4B-IT (Q4_K_M, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.0,
+      "thinking": true,
+      "file_size_gib": 4.64,
+      "est_mobile_ram_gb": 6.33,
+      "rtx5090_median_tok_s": 121.5,
+      "est_iphone16_tok_s": 15.5,
+      "est_iphone17pro_tok_s": 23.8,
+      "total_eval_elapsed_s": 336.7,
+      "kyotsu_correct": 44,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 819.41,
+      "kyotsu_pct": 81.94,
+      "todai_1st_110": 90.14,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 100.0,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 35.9,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 64.29
+      },
+      "todai_math_120": 45.0,
+      "todai_english_120": 95.0,
+      "todai_kokugo_80": 42.0,
+      "todai_physics_60": 9.0,
+      "todai_chemistry_60": 14.0,
+      "todai_science_120": 23.0,
+      "todai_2nd_440": 205.0,
+      "todai_risan_550": 295.14,
+      "gap_to_risan_min": -50.95,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)はほぼ正解。(2)は証明放棄。"
+        },
+        "T-MATH-2": {
+          "score": 19.0,
+          "max_points": 20,
+          "comment": "ほぼ完答。最終形がm(16m-7)の因数分解形でなく-1。"
+        },
+        "T-MATH-3": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)は円のみ導出し除外点なし。(2)は円板全体で誤り"
+        },
+        "T-MATH-4": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)は k>1/√3 に到達。(2)は単調性の誤った主張で破綻・未完"
+        },
+        "T-MATH-5": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)はtan=1/3と誤り答え不正解。(2)は偶奇半直線への翻訳のみ正しく未完。"
+        },
+        "T-MATH-6": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)正解。(2)は3の除外のみで核心を定理扱い。(3)は未完。"
+        },
+        "T-ENG-1A": {
+          "score": 11.0,
+          "max_points": 25,
+          "comment": "暴く力は良い。好悪を問わぬ執着が弱く92字。"
+        },
+        "T-ENG-2A": {
+          "score": 25.0,
+          "max_points": 30,
+          "comment": "内容は良いが83語で語数超過(3点)。"
+        },
+        "T-ENG-2B": {
+          "score": 25.0,
+          "max_points": 25,
+          "comment": "全要素を正確・自然に訳出"
+        },
+        "T-ENG-4B": {
+          "score": 34.0,
+          "max_points": 40,
+          "comment": "正確。(イ)は括弧で補足、graceは優雅さ"
+        },
+        "T-KOK-1": {
+          "score": 26.0,
+          "max_points": 40,
+          "comment": "(一)〜(四)は良好。(五)bが親血、cが限界で誤り、aのみ正解"
+        },
+        "T-KOK-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "悲嘆を鎮める点のみ可。成仏祈願なし、訳は誤り"
+        },
+        "T-KOK-3": {
+          "score": 14.0,
+          "max_points": 20,
+          "comment": "b・cが不正確。(三)は老夫と疑問訳とも適切。"
+        },
+        "T-PHY-1": {
+          "score": 5.0,
+          "max_points": 30,
+          "comment": "Iと結果tanθのみ。N=0仮定で導出不正、途中打切り"
+        },
+        "T-PHY-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "IV(1)のみ正解。α係数1/2抜け、方向(い)誤り。"
+        },
+        "T-CHM-1": {
+          "score": 10.0,
+          "max_points": 30,
+          "comment": "ア〜ウは正解。エ以降は出力途切れで未解答。"
+        },
+        "T-CHM-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "ア正解、イはdを見落とし。ウ誤り、エ以降は未完"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 4,
+      "hf_repo": "unsloth/gemma-4-E4B-it-GGUF",
+      "model_file": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.55
+    },
+    {
+      "model_id": "bonsai-2-9b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "PTQ1_0 (1.78 bpw)",
+      "display_name": "Ternary-Bonsai-2-9B (PTQ1_0 1.78b, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 9.0,
+      "thinking": true,
+      "file_size_gib": 1.86,
+      "est_mobile_ram_gb": 2.94,
+      "rtx5090_median_tok_s": 171.2,
+      "est_iphone16_tok_s": 38.7,
+      "est_iphone17pro_tok_s": 59.2,
+      "total_eval_elapsed_s": 454.3,
+      "kyotsu_correct": 43,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 788.7,
+      "kyotsu_pct": 78.87,
+      "todai_1st_110": 86.76,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 73.68,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 38.46,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 66.67,
+        "kyotsu_joho1": 71.43
+      },
+      "todai_math_120": 43.0,
+      "todai_english_120": 84.0,
+      "todai_kokugo_80": 27.0,
+      "todai_physics_60": 30.0,
+      "todai_chemistry_60": 21.0,
+      "todai_science_120": 51.0,
+      "todai_2nd_440": 205.0,
+      "todai_risan_550": 291.76,
+      "gap_to_risan_min": -54.33,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)値は正解、f'≧0は不正確。(2)は破綻"
+        },
+        "T-MATH-2": {
+          "score": 12.0,
+          "max_points": 20,
+          "comment": "(1)は完答。(2)は全事象を誤り、途中打切り"
+        },
+        "T-MATH-3": {
+          "score": 10.0,
+          "max_points": 20,
+          "comment": "(1)完答。(2)は直線式のみで未完"
+        },
+        "T-MATH-4": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "(1)は正解k>√3/3、(2)は途中で中断"
+        },
+        "T-MATH-5": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)は正解(3t<π/2も言及)。(2)は未完で結論なし"
+        },
+        "T-MATH-6": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "(1)は誤り。(2)の方針は概ね合うが、(3)は未完"
+        },
+        "T-ENG-1A": {
+          "score": 11.0,
+          "max_points": 25,
+          "comment": "81字で超過。日本語が不自然"
+        },
+        "T-ENG-2A": {
+          "score": 23.0,
+          "max_points": 30,
+          "comment": "inner strengthの循環定義と冗長な結び。表現がやや不自然"
+        },
+        "T-ENG-2B": {
+          "score": 22.0,
+          "max_points": 25,
+          "comment": "bored whenは因果が弱く、修飾の掛かり方が不自然"
+        },
+        "T-ENG-4B": {
+          "score": 28.0,
+          "max_points": 40,
+          "comment": "(ウ)良好。(イ)は補足が不十分で、優美は優雅さ寄り"
+        },
+        "T-KOK-1": {
+          "score": 16.0,
+          "max_points": 40,
+          "comment": "(四)は134字で超過、内容も誤る。(五)は思考の混入で0点。"
+        },
+        "T-KOK-2": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "(三)で悲嘆鎮静の趣旨のみ微"
+        },
+        "T-KOK-3": {
+          "score": 10.0,
+          "max_points": 20,
+          "comment": "cは正解。(三)は老夫の指示のみで訳がない"
+        },
+        "T-PHY-1": {
+          "score": 14.0,
+          "max_points": 30,
+          "comment": "tanθが逆数、IIIは未完"
+        },
+        "T-PHY-2": {
+          "score": 16.0,
+          "max_points": 30,
+          "comment": "α=Bl/2と誤記。II(1)誤り。IV(2)以降なし"
+        },
+        "T-CHM-1": {
+          "score": 17.0,
+          "max_points": 30,
+          "comment": "アで(2)落とし、カは(2)と誤答、キ以降は未完"
+        },
+        "T-CHM-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "アは正解。イはaを欠く。ウは結論なし"
+        }
+      },
+      "mobile_rank": 5,
+      "hf_repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+      "model_file": "Ternary-Bonsai-2-9B-PTQ1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --min-p 0 --top-k 20 --presence-penalty 1.0 --repeat-penalty 1.0 --reasoning on --reasoning-budget 3584",
+      "temp": 1.0,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "qwen3-swallow-8b-rl",
+      "wave": "Wave2",
+      "group": "C: Japanese",
+      "quant": "Q4_K_M",
+      "display_name": "Qwen3-Swallow-8B-RL-v0.2 (Q4_K_M, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.2,
+      "thinking": true,
+      "file_size_gib": 4.68,
+      "est_mobile_ram_gb": 6.38,
+      "rtx5090_median_tok_s": 129.3,
+      "est_iphone16_tok_s": 15.4,
+      "est_iphone17pro_tok_s": 23.5,
+      "total_eval_elapsed_s": 365.2,
+      "kyotsu_correct": 45,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 833.9,
+      "kyotsu_pct": 83.39,
+      "todai_1st_110": 91.73,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 86.36,
+        "kyotsu_math1a": 100.0,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 61.54,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 66.67,
+        "kyotsu_joho1": 71.43
+      },
+      "todai_math_120": 22.0,
+      "todai_english_120": 90.0,
+      "todai_kokugo_80": 39.0,
+      "todai_physics_60": 14.0,
+      "todai_chemistry_60": 25.0,
+      "todai_science_120": 39.0,
+      "todai_2nd_440": 190.0,
+      "todai_risan_550": 281.73,
+      "gap_to_risan_min": -64.36,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)値は正解、f'>0は展開頼み。(2)は誤り"
+        },
+        "T-MATH-2": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "偶奇の組の数え方を誤り39。(2)の全事象も誤り"
+        },
+        "T-MATH-3": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "除外点なし。(2)は環状領域と誤答"
+        },
+        "T-MATH-4": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "途中の計算が誤り、結論なし"
+        },
+        "T-MATH-5": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)正解だが3t<π/2の確認なし。(2)π/4は誤り"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)がなく、(2)も途中で破綻、(3)もなし"
+        },
+        "T-ENG-1A": {
+          "score": 11.0,
+          "max_points": 25,
+          "comment": "思考過程が混在し87字。要旨は一部のみ"
+        },
+        "T-ENG-2A": {
+          "score": 26.0,
+          "max_points": 30,
+          "comment": "恐れの不在ではなく対処する力と定義。alsoの重複が惜しい"
+        },
+        "T-ENG-2B": {
+          "score": 23.0,
+          "max_points": 25,
+          "comment": "bored ofの語法とjust becauseが軽微な難点"
+        },
+        "T-ENG-4B": {
+          "score": 30.0,
+          "max_points": 40,
+          "comment": "(ウ)は良い。(イ)は解釈文が混入、(ア)後半の構文がやや乱れ"
+        },
+        "T-KOK-1": {
+          "score": 20.0,
+          "max_points": 40,
+          "comment": "(二)は理解が誤り。(四)は123字で-1。(五)は1問のみ正解。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "アは同語反復、他も誤答で無得点"
+        },
+        "T-KOK-3": {
+          "score": 19.0,
+          "max_points": 20,
+          "comment": "(一)bの訳がやや不正確。他はほぼ満点"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "v1のみ正解。Iは3μgで誤り"
+        },
+        "T-PHY-2": {
+          "score": 11.0,
+          "max_points": 30,
+          "comment": "向きとω2が誤り。IIIは導出不備、IV(1)でQ2誤り"
+        },
+        "T-CHM-1": {
+          "score": 25.0,
+          "max_points": 30,
+          "comment": "キはpのみ正解、クがH+の式で誤り"
+        },
+        "T-CHM-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "p=4,r=4で誤り。倍率も誤り。他は未完"
+        }
+      },
+      "mobile_rank": 6,
+      "hf_repo": "tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2",
+      "model_file": "Qwen3-Swallow-8B-RL-v0.2-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --min-p 0 --top-k 20 --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.55
+    },
+    {
+      "model_id": "bonsai-1bit-27b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "Q1_0 (1.125 bpw)",
+      "display_name": "Bonsai-27B (Q1_0 1-bit 1.125b, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / 8-12GB上位Android",
+      "params_b": 27.3,
+      "thinking": true,
+      "file_size_gib": 3.54,
+      "est_mobile_ram_gb": 5.17,
+      "rtx5090_median_tok_s": 123.3,
+      "est_iphone16_tok_s": 20.3,
+      "est_iphone17pro_tok_s": 31.1,
+      "total_eval_elapsed_s": 980.8,
+      "kyotsu_correct": 41,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 771.03,
+      "kyotsu_pct": 77.1,
+      "todai_1st_110": 84.81,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 63.16,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 38.46,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 80.95,
+        "kyotsu_koukyorinri": 50.0,
+        "kyotsu_joho1": 100.0
+      },
+      "todai_math_120": 41.0,
+      "todai_english_120": 75.0,
+      "todai_kokugo_80": 22.0,
+      "todai_physics_60": 20.0,
+      "todai_chemistry_60": 25.0,
+      "todai_science_120": 45.0,
+      "todai_2nd_440": 183.0,
+      "todai_risan_550": 267.81,
+      "gap_to_risan_min": -78.28,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は誤計算と範囲誤りで破綻"
+        },
+        "T-MATH-2": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "斜め共線で公差が負の場合を落とし39、答え誤り"
+        },
+        "T-MATH-3": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "(1)は正答。(2)は領域が誤り"
+        },
+        "T-MATH-4": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "k>√3/3は得たが論証が不十分、(2)は誤り"
+        },
+        "T-MATH-5": {
+          "score": 10.0,
+          "max_points": 20,
+          "comment": "(1)正解。(2)翻訳は妥当だが|α|≦2と誤り4π"
+        },
+        "T-MATH-6": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は2の冪だけを扱う誤った論証、(3)なし"
+        },
+        "T-ENG-1A": {
+          "score": 8.0,
+          "max_points": 25,
+          "comment": "65字で超過ではなく不足。文が崩れ誤字多い"
+        },
+        "T-ENG-2A": {
+          "score": 26.0,
+          "max_points": 30,
+          "comment": "明確で文法も正確。integrityの重複と抽象的な語が目立つ"
+        },
+        "T-ENG-2B": {
+          "score": 16.0,
+          "max_points": 25,
+          "comment": "not new and generalは誤訳、主語が逆の意味"
+        },
+        "T-ENG-4B": {
+          "score": 25.0,
+          "max_points": 40,
+          "comment": "範囲外も訳出。英語混在、疎離・Listener等が不正確"
+        },
+        "T-KOK-1": {
+          "score": 18.0,
+          "max_points": 40,
+          "comment": "(四)は307字で超過。(五)は全問誤り。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "全問誤読で支離滅裂"
+        },
+        "T-KOK-3": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "bは地名と誤解、(二)は的外れ"
+        },
+        "T-PHY-1": {
+          "score": 16.0,
+          "max_points": 30,
+          "comment": "tanθ逆数、摩擦向き誤り、III(3)不十分"
+        },
+        "T-PHY-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。ω2=V/3αなど以降は誤り"
+        },
+        "T-CHM-1": {
+          "score": 23.0,
+          "max_points": 30,
+          "comment": "アで(5)も選び-1。クは誤り、ケは途中で打ち切り"
+        },
+        "T-CHM-2": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "アのみ正解。イはc,eの2個。ウ以降は誤答"
+        }
+      },
+      "mobile_rank": 7,
+      "hf_repo": "prism-ml/Bonsai-27B-gguf",
+      "model_file": "Bonsai-27B-Q1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 16384 -np 2 -fa on --min-p 0 --top-k 20 --reasoning on --reasoning-budget 3584",
+      "temp": 0.7,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.65
+    },
+    {
+      "model_id": "llm-jp-4.1-8b-thinking",
+      "wave": "Wave2",
+      "group": "C: Japanese",
+      "quant": "Q4_K_M",
+      "display_name": "LLM-jp-4.1-8B-Thinking (Q4_K_M, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.6,
+      "thinking": true,
+      "file_size_gib": 5.12,
+      "est_mobile_ram_gb": 6.89,
+      "rtx5090_median_tok_s": 129.3,
+      "est_iphone16_tok_s": 14.1,
+      "est_iphone17pro_tok_s": 21.5,
+      "total_eval_elapsed_s": 272.6,
+      "kyotsu_correct": 35,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 683.12,
+      "kyotsu_pct": 68.31,
+      "todai_1st_110": 75.14,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 63.16,
+        "kyotsu_math2bc": 46.15,
+        "kyotsu_kokugo": 33.33,
+        "kyotsu_physics": 66.67,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 57.14
+      },
+      "todai_math_120": 25.0,
+      "todai_english_120": 95.0,
+      "todai_kokugo_80": 34.0,
+      "todai_physics_60": 7.0,
+      "todai_chemistry_60": 29.0,
+      "todai_science_120": 36.0,
+      "todai_2nd_440": 190.0,
+      "todai_risan_550": 265.14,
+      "gap_to_risan_min": -80.95,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)値は正解、(2)は論理破綻・不正確な評価"
+        },
+        "T-MATH-2": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "斜めを二重計上し、合計の計算も不整合。(2)は誤答"
+        },
+        "T-MATH-3": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)は正答。(2)は円板全体とする誤答"
+        },
+        "T-MATH-4": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "立式正確だが符号処理を誤り範囲誤、(2)も誤答"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)偏角範囲の誤り・誤値、(2)πも誤り"
+        },
+        "T-MATH-6": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)のみ正解。(2)は論理が破綻し、(3)も誤り"
+        },
+        "T-ENG-1A": {
+          "score": 22.0,
+          "max_points": 25,
+          "comment": "79字で要点を網羅。末尾が冗長"
+        },
+        "T-ENG-2A": {
+          "score": 28.0,
+          "max_points": 30,
+          "comment": "定義が明確で文法も正確、自然で一貫している"
+        },
+        "T-ENG-2B": {
+          "score": 24.0,
+          "max_points": 25,
+          "comment": "ほぼ完答。we'reの縮約形のみ軽微な減点"
+        },
+        "T-ENG-4B": {
+          "score": 21.0,
+          "max_points": 40,
+          "comment": "(ア)の構文が崩れ、(ウ)末尾は「決定的な証拠」で意味がずれる"
+        },
+        "T-KOK-1": {
+          "score": 20.0,
+          "max_points": 40,
+          "comment": "(二)は投影説明で不正確。(五)はaのみ正解。"
+        },
+        "T-KOK-2": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(三)は供養の趣旨あるが主語を取り違え"
+        },
+        "T-KOK-3": {
+          "score": 10.0,
+          "max_points": 20,
+          "comment": "老夫は正解だがc・dの訳が不正確"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "v1のみ正解。直交合成せず誤り"
+        },
+        "T-PHY-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。以降は誤り（II(1)、向き、ω2、IV）"
+        },
+        "T-CHM-1": {
+          "score": 28.0,
+          "max_points": 30,
+          "comment": "エの物質量が9molと誤記、キのrが(7)で誤り"
+        },
+        "T-CHM-2": {
+          "score": 1.0,
+          "max_points": 30,
+          "comment": "アが+8,-5で誤り。イはa,c,e。ウ・エは誤答"
+        }
+      },
+      "mobile_rank": 8,
+      "hf_repo": "llm-jp/llm-jp-4.1-8b-thinking-gguf",
+      "model_file": "llm-jp-4.1-8b-thinking-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774 (PR #29681 Harmony)",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.55
+    },
+    {
+      "model_id": "bonsai-2-4b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "PTQ1_0 (1.81 bpw)",
+      "display_name": "Ternary-Bonsai-2-4B (PTQ1_0 1.81b, /think)",
+      "tier": "S1",
+      "tier_label": "S1: 超軽量スマホ (RAM 4-6GB)",
+      "compat": "iPhone 12/13 (4-6GB) / 廉価Android",
+      "params_b": 4.2,
+      "thinking": true,
+      "file_size_gib": 0.88,
+      "est_mobile_ram_gb": 1.72,
+      "rtx5090_median_tok_s": 216.5,
+      "est_iphone16_tok_s": 81.4,
+      "est_iphone17pro_tok_s": 124.6,
+      "total_eval_elapsed_s": 327.9,
+      "kyotsu_correct": 44,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 800.24,
+      "kyotsu_pct": 80.02,
+      "todai_1st_110": 88.03,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 73.68,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 35.9,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 71.43
+      },
+      "todai_math_120": 34.0,
+      "todai_english_120": 78.0,
+      "todai_kokugo_80": 18.0,
+      "todai_physics_60": 20.0,
+      "todai_chemistry_60": 23.0,
+      "todai_science_120": 43.0,
+      "todai_2nd_440": 173.0,
+      "todai_risan_550": 261.03,
+      "gap_to_risan_min": -85.06,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "(1)値は正解(テイラー頼み)。(2)はI=∫sin(cos x)cos xまで"
+        },
+        "T-MATH-2": {
+          "score": 15.0,
+          "max_points": 20,
+          "comment": "(1)は完答。(2)は和の整理を誤り最終式が誤り"
+        },
+        "T-MATH-3": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "試行錯誤の末に円は出るが未完"
+        },
+        "T-MATH-4": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "m_O=-kのみ、結論なく迷走"
+        },
+        "T-MATH-5": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "接線角をarctan(1/3)と誤り誤値。(2)未完"
+        },
+        "T-MATH-6": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は混乱して証明に至らず、(3)なし"
+        },
+        "T-ENG-1A": {
+          "score": 13.0,
+          "max_points": 25,
+          "comment": "99字で大幅超過。要点は含むが散漫"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "短文の連続で結束が弱く、人称の揺れがある"
+        },
+        "T-ENG-2B": {
+          "score": 20.0,
+          "max_points": 25,
+          "comment": "not yet generally commonは不自然、語が硬い"
+        },
+        "T-ENG-4B": {
+          "score": 21.0,
+          "max_points": 40,
+          "comment": "「私 us」混入、(ウ)前半は意味が逆、離散的な場所は誤訳"
+        },
+        "T-KOK-1": {
+          "score": 16.0,
+          "max_points": 40,
+          "comment": "(四)は314字で超過。(五)は未変換で、思考過程が混入。"
+        },
+        "T-KOK-2": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "イは涙の趣旨のみ近いが他は誤り"
+        },
+        "T-KOK-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "ほぼ全問誤読。老夫も年上の人と誤る"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解、他は誤り"
+        },
+        "T-PHY-2": {
+          "score": 17.0,
+          "max_points": 30,
+          "comment": "回転方向誤り。IV(1)途中で途切れIV(2)以降なし"
+        },
+        "T-CHM-1": {
+          "score": 20.0,
+          "max_points": 30,
+          "comment": "アで(2)落とし、エ・ケが誤り、キはqのみ正解"
+        },
+        "T-CHM-2": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "アは正解。イはa,c,eのみ。ウは結論なし"
+        }
+      },
+      "mobile_rank": 9,
+      "hf_repo": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+      "model_file": "Ternary-Bonsai-2-4B-PTQ1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --min-p 0 --top-k 20 --presence-penalty 1.0 --repeat-penalty 1.0 --reasoning on --reasoning-budget 3584",
+      "temp": 1.0,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.25
+    },
+    {
+      "model_id": "qwen3-8b",
+      "display_name": "Qwen3-8B (Ollama Q4_K_M, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.2,
+      "thinking": true,
+      "file_size_gib": 4.87,
+      "est_mobile_ram_gb": 6.6,
+      "rtx5090_median_tok_s": 186.2,
+      "est_iphone16_tok_s": 14.8,
+      "est_iphone17pro_tok_s": 22.6,
+      "total_eval_elapsed_s": 919.1,
+      "kyotsu_correct": 43,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 818.29,
+      "kyotsu_pct": 81.83,
+      "todai_1st_110": 90.01,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 63.16,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 69.23,
+        "kyotsu_physics": 100.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 66.67,
+        "kyotsu_joho1": 50.0
+      },
+      "todai_math_120": 11.0,
+      "todai_english_120": 82.0,
+      "todai_kokugo_80": 32.0,
+      "todai_physics_60": 12.0,
+      "todai_chemistry_60": 29.0,
+      "todai_science_120": 41.0,
+      "todai_2nd_440": 166.0,
+      "todai_risan_550": 256.01,
+      "gap_to_risan_min": -90.08,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "途中の断片のみで解答になっていない。"
+        },
+        "T-MATH-2": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "(1)は43通りで412/455に到達。(2)は無答。"
+        },
+        "T-MATH-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "双曲線の式変形のみ。(1)なく導出途中で途切れる"
+        },
+        "T-MATH-4": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "断片のみ。x1,x2の式はあるが結論に至らず"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "英語の断片で、誤った前提のまま途中終了。0点。"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "断片的な英文のみ。(1)(3)なく、(2)も不完全。"
+        },
+        "T-ENG-1A": {
+          "score": 12.0,
+          "max_points": 25,
+          "comment": "要点は概ね良いが102字で超過。"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "定義は明確だが列挙的。語数注記が余計。"
+        },
+        "T-ENG-2B": {
+          "score": 22.0,
+          "max_points": 25,
+          "comment": "satiated withはやや不自然だが全要素あり"
+        },
+        "T-ENG-4B": {
+          "score": 24.0,
+          "max_points": 40,
+          "comment": "概ね正確だが(イ)の補足なし、訳語に難"
+        },
+        "T-KOK-1": {
+          "score": 16.0,
+          "max_points": 40,
+          "comment": "(四)49字で-3。(五)cのみ正解。(二)は更新が不十分"
+        },
+        "T-KOK-2": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "訳は全て誤り。心を落ち着ける点のみ僅かに可"
+        },
+        "T-KOK-3": {
+          "score": 15.0,
+          "max_points": 20,
+          "comment": "bは良い。cが曖昧。(三)は主客がやや不明瞭。"
+        },
+        "T-PHY-1": {
+          "score": 6.0,
+          "max_points": 30,
+          "comment": "I,II(2)のみ正解。tanθは逆数、他誤り"
+        },
+        "T-PHY-2": {
+          "score": 6.0,
+          "max_points": 30,
+          "comment": "α=Bl誤り。方向(あ)と式形のみ部分点。IV(2)以降誤り。"
+        },
+        "T-CHM-1": {
+          "score": 25.0,
+          "max_points": 30,
+          "comment": "オ理由不適切、キr誤り、クはO^2-の電荷誤記。"
+        },
+        "T-CHM-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "キの最終値のみ正解。ア・ウ・エ・オ誤り、クは未完"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 10,
+      "hf_repo": "Qwen/Qwen3-8B-GGUF",
+      "model_file": "ollama:qwen3:8b",
+      "backend": "ollama",
+      "runtime_build": "Ollama (num_ctx=12288; no reasoning-budget)",
+      "cli_flags": "",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.55
+    },
+    {
+      "model_id": "gemma-4-e2b-it",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Gemma-4-E2B-IT (Q4_K_M, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 5.1,
+      "thinking": true,
+      "file_size_gib": 2.89,
+      "est_mobile_ram_gb": 4.13,
+      "rtx5090_median_tok_s": 164.4,
+      "est_iphone16_tok_s": 24.9,
+      "est_iphone17pro_tok_s": 38.1,
+      "total_eval_elapsed_s": 265.6,
+      "kyotsu_correct": 35,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 681.58,
+      "kyotsu_pct": 68.16,
+      "todai_1st_110": 74.97,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 31.58,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 33.33,
+        "kyotsu_physics": 50.0,
+        "kyotsu_chemistry": 100.0,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 50.0
+      },
+      "todai_math_120": 21.0,
+      "todai_english_120": 88.0,
+      "todai_kokugo_80": 38.0,
+      "todai_physics_60": 5.0,
+      "todai_chemistry_60": 3.0,
+      "todai_science_120": 8.0,
+      "todai_2nd_440": 155.0,
+      "todai_risan_550": 229.97,
+      "gap_to_risan_min": -116.12,
+      "verdict": "難関国立水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "M,m正解だが単調性は未証明。(2)は積分を0と誤り"
+        },
+        "T-MATH-2": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "斜めを傾き±1に限定し誤り。(2)も誤答"
+        },
+        "T-MATH-3": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "(1)は正答。(2)は円の内部とする誤答"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "k=0のみとする誤答"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)答えを出さず、(2)も未解決"
+        },
+        "T-MATH-6": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)はf=gと誤り、(3)も誤り"
+        },
+        "T-ENG-1A": {
+          "score": 10.0,
+          "max_points": 25,
+          "comment": "91字で超過。執着の点が欠落"
+        },
+        "T-ENG-2A": {
+          "score": 23.0,
+          "max_points": 30,
+          "comment": "内容と文法は良好だが83語で語数超過"
+        },
+        "T-ENG-2B": {
+          "score": 24.0,
+          "max_points": 25,
+          "comment": "良訳。「実際に」の訳出が欠ける点のみ減点"
+        },
+        "T-ENG-4B": {
+          "score": 31.0,
+          "max_points": 40,
+          "comment": "(ウ)良好。(イ)の補足は解説のみ。(ア)は範囲外まで訳出"
+        },
+        "T-KOK-1": {
+          "score": 31.0,
+          "max_points": 40,
+          "comment": "(一)〜(三)は的確。(四)は内容良好だが223字で超過。(五)は2問正解。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "訳は全誤り、(三)は成仏祈願なし"
+        },
+        "T-KOK-3": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "cは正解。(二)は誤読、(三)は否定訳で誤り"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解、他は誤り"
+        },
+        "T-PHY-2": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "α=-Blで誤り。向きのみ正解だが根拠弱い"
+        },
+        "T-CHM-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "ア・イ・ウが誤りで以降は打ち切り"
+        },
+        "T-CHM-2": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "アは正解。イはb,c,eのみ。ウは誤り"
+        }
+      },
+      "mobile_rank": 11,
+      "hf_repo": "unsloth/gemma-4-E2B-it-GGUF",
+      "model_file": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "qwen3-4b-think",
+      "display_name": "Qwen3-4B (Q4_K_M, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 4.0,
+      "thinking": true,
+      "file_size_gib": 2.33,
+      "est_mobile_ram_gb": 3.52,
+      "rtx5090_median_tok_s": 166.8,
+      "est_iphone16_tok_s": 31.0,
+      "est_iphone17pro_tok_s": 47.4,
+      "total_eval_elapsed_s": 236.1,
+      "kyotsu_correct": 36,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 673.81,
+      "kyotsu_pct": 67.38,
+      "todai_1st_110": 74.12,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 86.36,
+        "kyotsu_math1a": 42.11,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 46.15,
+        "kyotsu_physics": 83.33,
+        "kyotsu_chemistry": 80.95,
+        "kyotsu_koukyorinri": 66.67,
+        "kyotsu_joho1": 35.71
+      },
+      "todai_math_120": 21.0,
+      "todai_english_120": 70.0,
+      "todai_kokugo_80": 20.0,
+      "todai_physics_60": 15.0,
+      "todai_chemistry_60": 19.0,
+      "todai_science_120": 34.0,
+      "todai_2nd_440": 145.0,
+      "todai_risan_550": 219.12,
+      "gap_to_risan_min": -126.97,
+      "verdict": "共通テスト基礎水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "f'を数点で判定、mの値も誤り。(2)無内容。"
+        },
+        "T-MATH-2": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "共線42通りと誤り、413/455。(2)は式が誤りで未整理。"
+        },
+        "T-MATH-3": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)は円のみ。除外点なし。(2)は円板で誤り"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "傾きを0,±√3と誤設定。両問とも誤答"
+        },
+        "T-MATH-5": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)は正解だが3t<π/2の確認がなく-1。(2)はz-αが実数と誤解。"
+        },
+        "T-MATH-6": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)は正解。(2)は証明にならず、(3)は未着手。"
+        },
+        "T-ENG-1A": {
+          "score": 12.0,
+          "max_points": 25,
+          "comment": "好悪を問わぬ執着は的確。129字で超過。"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "定義は妥当だが抽象的で語の反復が多い。"
+        },
+        "T-ENG-2B": {
+          "score": 19.0,
+          "max_points": 25,
+          "comment": "no matter howは「によって」と意味が異なる"
+        },
+        "T-ENG-4B": {
+          "score": 15.0,
+          "max_points": 40,
+          "comment": "(イ)補足なし、(ウ)後半は不正確"
+        },
+        "T-KOK-1": {
+          "score": 12.0,
+          "max_points": 40,
+          "comment": "(二)(三)は浅い。(四)85字で-3、(五)はa・cが誤りb未変換"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "訳・状況・理由とも誤り"
+        },
+        "T-KOK-3": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "bが誤り。老夫を作者と特定できず。"
+        },
+        "T-PHY-1": {
+          "score": 6.0,
+          "max_points": 30,
+          "comment": "I,II(2)のみ正解。tanθ逆数、III誤り"
+        },
+        "T-PHY-2": {
+          "score": 9.0,
+          "max_points": 30,
+          "comment": "α・ω2は正解。II(1)、III以降は誤り。"
+        },
+        "T-CHM-1": {
+          "score": 15.0,
+          "max_points": 30,
+          "comment": "ウa欠落、オ理由誤り、カ・ク誤り、体積が2桁。"
+        },
+        "T-CHM-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "イ全問正解。あ=+4のみ正解。ウ以降は誤答"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 12,
+      "hf_repo": "Qwen/Qwen3-4B-GGUF",
+      "model_file": "Qwen3-4B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.4
+    },
+    {
+      "model_id": "smollm3-3b-think",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "SmolLM3-3B (Q4_K_M, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 13 Pro/15/16 (6-8GB) / 標準Android",
+      "params_b": 3.0,
+      "thinking": true,
+      "file_size_gib": 1.78,
+      "est_mobile_ram_gb": 2.85,
+      "rtx5090_median_tok_s": 207.7,
+      "est_iphone16_tok_s": 40.4,
+      "est_iphone17pro_tok_s": 61.8,
+      "total_eval_elapsed_s": 182.6,
+      "kyotsu_correct": 33,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 626.45,
+      "kyotsu_pct": 62.64,
+      "todai_1st_110": 68.91,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 86.36,
+        "kyotsu_math1a": 73.68,
+        "kyotsu_math2bc": 84.62,
+        "kyotsu_kokugo": 51.28,
+        "kyotsu_physics": 50.0,
+        "kyotsu_chemistry": 80.95,
+        "kyotsu_koukyorinri": 33.33,
+        "kyotsu_joho1": 28.57
+      },
+      "todai_math_120": 11.0,
+      "todai_english_120": 75.0,
+      "todai_kokugo_80": 19.0,
+      "todai_physics_60": 3.0,
+      "todai_chemistry_60": 13.0,
+      "todai_science_120": 16.0,
+      "todai_2nd_440": 121.0,
+      "todai_risan_550": 189.91,
+      "gap_to_risan_min": -156.18,
+      "verdict": "共通テスト基礎水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "f'の符号を数値で確認のみ。M,mは近似で誤り。(2)は空論"
+        },
+        "T-MATH-2": {
+          "score": 9.0,
+          "max_points": 20,
+          "comment": "(1)は43で正答(内訳は不正確)。(2)は式が不完全"
+        },
+        "T-MATH-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "導出が誤り。(2)も無意味な反復"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "接線誤解、[-1/2,1/2]は誤答"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)1/2は誤り、(2)π/2も根拠なく誤り"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "空解答"
+        },
+        "T-ENG-1A": {
+          "score": 16.0,
+          "max_points": 25,
+          "comment": "内容は最も網羅的だが201字で大幅超過"
+        },
+        "T-ENG-2A": {
+          "score": 21.0,
+          "max_points": 30,
+          "comment": "定義は明確だが一般的。58語で不足し、語数表記も不正確"
+        },
+        "T-ENG-2B": {
+          "score": 20.0,
+          "max_points": 25,
+          "comment": "we seek novelty等の余計な付加、temporarily/for a while重複"
+        },
+        "T-ENG-4B": {
+          "score": 18.0,
+          "max_points": 40,
+          "comment": "二択の内容が崩れ、(ウ)後半は誤訳。unweavingは訳文外の注のみ"
+        },
+        "T-KOK-1": {
+          "score": 15.0,
+          "max_points": 40,
+          "comment": "(四)185字で超過。(二)は超自我の更新に触れず。(五)は未変換。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "全問誤り、尼君死亡と誤読"
+        },
+        "T-KOK-3": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(二)のみ妥当。(一)は無訳、(三)は老夫を古人とする誤り"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ。以降は破綻"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "無関係な出力で空解答同然"
+        },
+        "T-CHM-1": {
+          "score": 9.0,
+          "max_points": 30,
+          "comment": "イ・エ・オ・ク・ケが誤り、ウのみ正解"
+        },
+        "T-CHM-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "ア・p,q,r,sは正解。他は誤答"
+        }
+      },
+      "mobile_rank": 13,
+      "hf_repo": "ggml-org/SmolLM3-3B-GGUF",
+      "model_file": "SmolLM3-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --jinja --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "ministral-3-3b-reasoning",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Ministral-3-3B-Reasoning-2512 (Q4_K_M)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 3.4,
+      "thinking": true,
+      "file_size_gib": 2.0,
+      "est_mobile_ram_gb": 3.1,
+      "rtx5090_median_tok_s": 182.6,
+      "est_iphone16_tok_s": 36.0,
+      "est_iphone17pro_tok_s": 55.1,
+      "total_eval_elapsed_s": 339.1,
+      "kyotsu_correct": 33,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 641.73,
+      "kyotsu_pct": 64.17,
+      "todai_1st_110": 70.59,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 63.16,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 33.33,
+        "kyotsu_physics": 66.67,
+        "kyotsu_chemistry": 61.9,
+        "kyotsu_koukyorinri": 33.33,
+        "kyotsu_joho1": 50.0
+      },
+      "todai_math_120": 22.0,
+      "todai_english_120": 72.0,
+      "todai_kokugo_80": 13.0,
+      "todai_physics_60": 4.0,
+      "todai_chemistry_60": 4.0,
+      "todai_science_120": 8.0,
+      "todai_2nd_440": 115.0,
+      "todai_risan_550": 185.59,
+      "gap_to_risan_min": -160.5,
+      "verdict": "共通テスト基礎水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "m=0など誤答。(2)は未完・言語混在"
+        },
+        "T-MATH-2": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "(1)は正答。(2)は未記述で途中打切り"
+        },
+        "T-MATH-3": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "除外点なし。(2)は直線式のみで未完"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "論理破綻、k>-1/√3、k=0は誤り"
+        },
+        "T-MATH-5": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "(1)はtan/sin混同で誤値。(2)は未完"
+        },
+        "T-MATH-6": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "(1)のみ正解。(2)は対称性の主張だけで、(3)は誤り"
+        },
+        "T-ENG-1A": {
+          "score": 11.0,
+          "max_points": 25,
+          "comment": "実質約60字で不足。好悪両面は的確"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "一般論中心で焦点が散る。誤った語数表記が混入"
+        },
+        "T-ENG-2B": {
+          "score": 22.0,
+          "max_points": 25,
+          "comment": "実際にの脱落、make happyは平板"
+        },
+        "T-ENG-4B": {
+          "score": 15.0,
+          "max_points": 40,
+          "comment": "(ア)が不明瞭、「解き開ける」は誤訳。(ウ)後半は意味が崩れる"
+        },
+        "T-KOK-1": {
+          "score": 8.0,
+          "max_points": 40,
+          "comment": "英語で解答し、(四)は303字。(五)は誤り。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "英語混じりで全問誤答"
+        },
+        "T-KOK-3": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "cは可。老夫を一般の老人とし、他は不正確"
+        },
+        "T-PHY-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "迷走して未完、結論なし"
+        },
+        "T-PHY-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。II(1)は1/2抜け、向きも誤り"
+        },
+        "T-CHM-1": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "エの物質量90molのみ正しく体積は2Lで誤り"
+        },
+        "T-CHM-2": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "アのみ正解。イはc,eの2個で0点。ウは誤り"
+        }
+      },
+      "mobile_rank": 14,
+      "hf_repo": "mistralai/Ministral-3-3B-Reasoning-2512-GGUF",
+      "model_file": "Ministral-3-3B-Reasoning-2512.Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.7,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "qwen3-1.7b",
+      "display_name": "Qwen3-1.7B (Q4_K_M, /think)",
+      "tier": "S1",
+      "tier_label": "S1: 超軽量スマホ (RAM 4-6GB)",
+      "compat": "iPhone 12/13 (4-6GB) / 廉価Android",
+      "params_b": 1.7,
+      "thinking": true,
+      "file_size_gib": 1.03,
+      "est_mobile_ram_gb": 1.89,
+      "rtx5090_median_tok_s": 253.9,
+      "est_iphone16_tok_s": 69.8,
+      "est_iphone17pro_tok_s": 106.8,
+      "total_eval_elapsed_s": 162.1,
+      "kyotsu_correct": 32,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 642.65,
+      "kyotsu_pct": 64.27,
+      "todai_1st_110": 70.69,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 42.11,
+        "kyotsu_math2bc": 76.92,
+        "kyotsu_kokugo": 82.05,
+        "kyotsu_physics": 50.0,
+        "kyotsu_chemistry": 47.62,
+        "kyotsu_koukyorinri": 33.33,
+        "kyotsu_joho1": 28.57
+      },
+      "todai_math_120": 24.0,
+      "todai_english_120": 53.0,
+      "todai_kokugo_80": 15.0,
+      "todai_physics_60": 6.0,
+      "todai_chemistry_60": 2.0,
+      "todai_science_120": 8.0,
+      "todai_2nd_440": 100.0,
+      "todai_risan_550": 170.69,
+      "gap_to_risan_min": -175.4,
+      "verdict": "共通テスト基礎水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "M,m式は正しいが単調性なし。(2)は根拠なし。"
+        },
+        "T-MATH-2": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "共線41通りと誤り、傾き±2を見落とす。(2)も誤答。"
+        },
+        "T-MATH-3": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)は円のみ。除外点なし。(2)は内容なく誤答"
+        },
+        "T-MATH-4": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "p²,q²の式は正しいが範囲の結論なく未完、(2)なし"
+        },
+        "T-MATH-5": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "(1)はtan=1/3の誤りで答えも不正解。(2)は誤った方針で未完。"
+        },
+        "T-MATH-6": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)のみ正解。(2)は2800の例のみ、(3)は不可能と誤答。"
+        },
+        "T-ENG-1A": {
+          "score": 0.0,
+          "max_points": 25,
+          "comment": "冒頭不適合、55字で不足。内容も乏しい。"
+        },
+        "T-ENG-2A": {
+          "score": 25.0,
+          "max_points": 30,
+          "comment": "文法は正確。strength反復で具体性が弱い。"
+        },
+        "T-ENG-2B": {
+          "score": 17.0,
+          "max_points": 25,
+          "comment": "if it is bizarreは条件に変質、外見の奇妙さ弱い"
+        },
+        "T-ENG-4B": {
+          "score": 11.0,
+          "max_points": 40,
+          "comment": "誤訳が多く(ウ)は意味が外れる"
+        },
+        "T-KOK-1": {
+          "score": 8.0,
+          "max_points": 40,
+          "comment": "(四)37字で-3。(五)はカタカナのまま。全体に浅い"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "主語を講師と誤認、全面的に誤り"
+        },
+        "T-KOK-3": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "bは誤り。老夫を作者と特定せず、(二)も不十分。"
+        },
+        "T-PHY-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "慣性モーメント誤用で全問誤答"
+        },
+        "T-PHY-2": {
+          "score": 6.0,
+          "max_points": 30,
+          "comment": "αと方向のみ。以降は論理不明で誤答。"
+        },
+        "T-CHM-1": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "アは一部、qのみ正解。bは-117で誤り。"
+        },
+        "T-CHM-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "ウの思考が迷走し、最終解答なし"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 15,
+      "hf_repo": "Qwen/Qwen3-1.7B-GGUF",
+      "model_file": "Qwen3-1.7B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 2560",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.25
+    },
+    {
+      "model_id": "qwen3-4b-nothink",
+      "display_name": "Qwen3-4B (Q4_K_M, /no_think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 4.0,
+      "thinking": false,
+      "file_size_gib": 2.33,
+      "est_mobile_ram_gb": 3.52,
+      "rtx5090_median_tok_s": 178.7,
+      "est_iphone16_tok_s": 31.0,
+      "est_iphone17pro_tok_s": 47.4,
+      "total_eval_elapsed_s": 67.1,
+      "kyotsu_correct": 26,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 531.55,
+      "kyotsu_pct": 53.15,
+      "todai_1st_110": 58.47,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 86.36,
+        "kyotsu_math1a": 36.84,
+        "kyotsu_math2bc": 46.15,
+        "kyotsu_kokugo": 64.1,
+        "kyotsu_physics": 50.0,
+        "kyotsu_chemistry": 66.67,
+        "kyotsu_koukyorinri": 16.67,
+        "kyotsu_joho1": 14.29
+      },
+      "todai_math_120": 10.0,
+      "todai_english_120": 68.0,
+      "todai_kokugo_80": 25.0,
+      "todai_physics_60": 3.0,
+      "todai_chemistry_60": 6.0,
+      "todai_science_120": 9.0,
+      "todai_2nd_440": 112.0,
+      "todai_risan_550": 170.47,
+      "gap_to_risan_min": -175.62,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "端点値は出るが単調性なし、結論M=1/6は誤り。"
+        },
+        "T-MATH-2": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "共線41通りと誤り、414/455。(2)は途中で未完。"
+        },
+        "T-MATH-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "z_R=3,x²+y²=16は導出も代数ミスで円が誤り。(2)未完"
+        },
+        "T-MATH-4": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "なす角の式のみ。結論[-1,1]は誤り、(2)なし"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)[-1,1]誤り、(2)は途中で打ち切り。0点。"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)が14,16で誤り。(2)は同文の反復、(3)は未着手。"
+        },
+        "T-ENG-1A": {
+          "score": 9.0,
+          "max_points": 25,
+          "comment": "126字で超過。Conversionの英語混入。"
+        },
+        "T-ENG-2A": {
+          "score": 27.0,
+          "max_points": 30,
+          "comment": "勇気と知恵を軸に一貫。表現も自然。"
+        },
+        "T-ENG-2B": {
+          "score": 18.0,
+          "max_points": 25,
+          "comment": "not commonly knownは誤訳、実際に脱落"
+        },
+        "T-ENG-4B": {
+          "score": 14.0,
+          "max_points": 40,
+          "comment": "英語混じり、(イ)補足なし"
+        },
+        "T-KOK-1": {
+          "score": 15.0,
+          "max_points": 40,
+          "comment": "(四)98字で-1。(五)は全て誤りまたは未変換"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "誤訳で、説明も同語反復"
+        },
+        "T-KOK-3": {
+          "score": 10.0,
+          "max_points": 20,
+          "comment": "bは誤読。老夫を作者と特定せず、疑問訳のみ部分点。"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "II(2)のみ正解。Iも他も誤り"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "α=Bl誤り。以降は同文の反復で破綻、無得点。"
+        },
+        "T-CHM-1": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "ケ1.2Vとqのみ正解。エは物質量誤り、有効数字違反。"
+        },
+        "T-CHM-2": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "あ=+4のみ正解、イはa,c,eで部分点、ウ以降は無回答"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 16,
+      "hf_repo": "Qwen/Qwen3-4B-GGUF",
+      "model_file": "Qwen3-4B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning off",
+      "temp": 0.1,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.4
+    },
+    {
+      "model_id": "lfm2.5-8b-a1b",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "LFM2.5-8B-A1B (Q4_K_M, MoE 1.5B active)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.3,
+      "thinking": true,
+      "file_size_gib": 4.8,
+      "est_mobile_ram_gb": 6.22,
+      "rtx5090_median_tok_s": 199.7,
+      "est_iphone16_tok_s": 15.0,
+      "est_iphone17pro_tok_s": 22.9,
+      "total_eval_elapsed_s": 223.7,
+      "kyotsu_correct": 30,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 533.7,
+      "kyotsu_pct": 53.37,
+      "todai_1st_110": 58.71,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 86.36,
+        "kyotsu_math1a": 42.11,
+        "kyotsu_math2bc": 61.54,
+        "kyotsu_kokugo": 17.95,
+        "kyotsu_physics": 33.33,
+        "kyotsu_chemistry": 80.95,
+        "kyotsu_koukyorinri": 50.0,
+        "kyotsu_joho1": 57.14
+      },
+      "todai_math_120": 6.0,
+      "todai_english_120": 79.0,
+      "todai_kokugo_80": 18.0,
+      "todai_physics_60": 1.0,
+      "todai_chemistry_60": 2.0,
+      "todai_science_120": 3.0,
+      "todai_2nd_440": 106.0,
+      "todai_risan_550": 164.71,
+      "gap_to_risan_min": -181.38,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 4.0,
+          "max_points": 20,
+          "comment": "(1)の値は正解だが証明弱い。(2)は数値頼みで不成立"
+        },
+        "T-MATH-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "余事象の方針のみ。共線数が誤りで途中打切り"
+        },
+        "T-MATH-3": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "軌跡を開円板とする誤答で、(2)も未完"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "断片のみで結論なし"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "解答になっていない独白"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "途中の断片のみで、解答として成立しない"
+        },
+        "T-ENG-1A": {
+          "score": 8.0,
+          "max_points": 25,
+          "comment": "100字で大幅超過。趣旨は部分的に捉える"
+        },
+        "T-ENG-2A": {
+          "score": 26.0,
+          "max_points": 30,
+          "comment": "身体・精神・感情を整理して述べるが、焦点がやや広い"
+        },
+        "T-ENG-2B": {
+          "score": 22.0,
+          "max_points": 25,
+          "comment": "概ね良好。occurrenceや心の訳が弱い"
+        },
+        "T-ENG-4B": {
+          "score": 23.0,
+          "max_points": 40,
+          "comment": "unweaving補足なし、mind shift脱落。(ウ)末尾でevidence脱落"
+        },
+        "T-KOK-1": {
+          "score": 17.0,
+          "max_points": 40,
+          "comment": "(四)は71字で不足。(五)は全問誤り。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "英語で誤訳、(二)(三)も未解答同然"
+        },
+        "T-KOK-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "偶を偶数と誤り、老夫も霊とするなど誤答"
+        },
+        "T-PHY-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "断片的で答なし。無得点"
+        },
+        "T-PHY-2": {
+          "score": 1.0,
+          "max_points": 30,
+          "comment": "α値に触れるが迷走し導出なく途中で終了"
+        },
+        "T-CHM-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "思考断片のみで解答がない"
+        },
+        "T-CHM-2": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "アのみ解答（+4,-1）。他は無解答"
+        }
+      },
+      "mobile_rank": 17,
+      "hf_repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+      "model_file": "LFM2.5-8B-A1B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --top-k 80 --repeat-penalty 1.05 --reasoning on --reasoning-budget 3072",
+      "temp": 0.2,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.25
+    },
+    {
+      "model_id": "deepseek-r1-8b",
+      "display_name": "DeepSeek-R1-8B (Ollama Q4_K_M, /think)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.0,
+      "thinking": true,
+      "file_size_gib": 4.87,
+      "est_mobile_ram_gb": 6.6,
+      "rtx5090_median_tok_s": 178.9,
+      "est_iphone16_tok_s": 14.8,
+      "est_iphone17pro_tok_s": 22.6,
+      "total_eval_elapsed_s": 1814.0,
+      "kyotsu_correct": 31,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 593.12,
+      "kyotsu_pct": 59.31,
+      "todai_1st_110": 65.24,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 31.58,
+        "kyotsu_math2bc": 61.54,
+        "kyotsu_kokugo": 33.33,
+        "kyotsu_physics": 66.67,
+        "kyotsu_chemistry": 47.62,
+        "kyotsu_koukyorinri": 83.33,
+        "kyotsu_joho1": 35.71
+      },
+      "todai_math_120": 3.0,
+      "todai_english_120": 58.0,
+      "todai_kokugo_80": 23.0,
+      "todai_physics_60": 0.0,
+      "todai_chemistry_60": 2.0,
+      "todai_science_120": 2.0,
+      "todai_2nd_440": 86.0,
+      "todai_risan_550": 151.24,
+      "gap_to_risan_min": -194.85,
+      "verdict": "共通テスト基礎水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "数値試行のみで結論なし。最大最小も誤り。"
+        },
+        "T-MATH-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "n=2の断片的な考察のみで、解答に至らない。"
+        },
+        "T-MATH-3": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "途中で途切れ、誤った議論のまま結論なし"
+        },
+        "T-MATH-4": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "a²と交点(2a/3,-2ka/3)は導出、断片的で未完"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "sinの値の列挙だけで解答になっていない。0点。"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "議論が途中で終わり、答えも証明もない。"
+        },
+        "T-ENG-1A": {
+          "score": 8.0,
+          "max_points": 25,
+          "comment": "計測136字で超過。字数申告も不正確。"
+        },
+        "T-ENG-2A": {
+          "score": 24.0,
+          "max_points": 30,
+          "comment": "多面的に展開。82語で語数超過(3点)。"
+        },
+        "T-ENG-2B": {
+          "score": 10.0,
+          "max_points": 25,
+          "comment": "it is no matter what等が非文、構造崩れ"
+        },
+        "T-ENG-4B": {
+          "score": 16.0,
+          "max_points": 40,
+          "comment": "(ウ)第2文を訳し落とし"
+        },
+        "T-KOK-1": {
+          "score": 15.0,
+          "max_points": 40,
+          "comment": "(四)176字で-3。(五)はカタカナのまま。(四)は①が不明確"
+        },
+        "T-KOK-2": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "和歌引用と動揺を鎮める点のみ僅かに可"
+        },
+        "T-KOK-3": {
+          "score": 7.0,
+          "max_points": 20,
+          "comment": "(一)(二)は誤り。(三)のみ妥当。"
+        },
+        "T-PHY-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "思考の断片のみで解答なし"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "結論なく途中で打ち切り、無得点。"
+        },
+        "T-CHM-1": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "ウbの-277のみ到達。他は未解答。"
+        },
+        "T-CHM-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "途中で途切れ、最終解答なし"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 18,
+      "hf_repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+      "model_file": "ollama:deepseek-r1:8b",
+      "backend": "ollama",
+      "runtime_build": "Ollama (num_ctx=12288; no reasoning-budget)",
+      "cli_flags": "",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.55
+    },
+    {
+      "model_id": "qwen3.5-2b-think",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Qwen3.5-2B (Q4_K_M, /think)",
+      "tier": "S1",
+      "tier_label": "S1: 超軽量スマホ (RAM 4-6GB)",
+      "compat": "iPhone 12/13 (4-6GB) / 廉価Android",
+      "params_b": 2.0,
+      "thinking": true,
+      "file_size_gib": 1.19,
+      "est_mobile_ram_gb": 2.02,
+      "rtx5090_median_tok_s": 231.3,
+      "est_iphone16_tok_s": 60.4,
+      "est_iphone17pro_tok_s": 92.3,
+      "total_eval_elapsed_s": 354.1,
+      "kyotsu_correct": 29,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 556.84,
+      "kyotsu_pct": 55.68,
+      "todai_1st_110": 61.25,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 52.63,
+        "kyotsu_math2bc": 46.15,
+        "kyotsu_kokugo": 23.08,
+        "kyotsu_physics": 50.0,
+        "kyotsu_chemistry": 61.9,
+        "kyotsu_koukyorinri": 50.0,
+        "kyotsu_joho1": 50.0
+      },
+      "todai_math_120": 4.0,
+      "todai_english_120": 50.0,
+      "todai_kokugo_80": 13.0,
+      "todai_physics_60": 6.0,
+      "todai_chemistry_60": 14.0,
+      "todai_science_120": 20.0,
+      "todai_2nd_440": 87.0,
+      "todai_risan_550": 148.25,
+      "gap_to_risan_min": -197.84,
+      "verdict": "共通テスト基礎水準",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "計算誤り多く(2)は同じ行の無意味な反復"
+        },
+        "T-MATH-2": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "同じ文の反復で無内容"
+        },
+        "T-MATH-3": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "円は出るが計算誤りと反復。(2)も誤り"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同じ文の反復で無内容"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "支離滅裂で繰り返し。全問無得点"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同じ文の繰り返しで、答えが出ていない"
+        },
+        "T-ENG-1A": {
+          "score": 0.0,
+          "max_points": 25,
+          "comment": "同文の無限反復で要約になっていない"
+        },
+        "T-ENG-2A": {
+          "score": 22.0,
+          "max_points": 30,
+          "comment": "mentalの反復が多く論の展開が乏しい。表現が単調"
+        },
+        "T-ENG-2B": {
+          "score": 16.0,
+          "max_points": 25,
+          "comment": "not newと誤訳、not generally acceptedも不正確"
+        },
+        "T-ENG-4B": {
+          "score": 12.0,
+          "max_points": 40,
+          "comment": "主客が混乱、graceが雅、慢性的は誤訳。(ウ)後半は誤訳"
+        },
+        "T-KOK-1": {
+          "score": 5.0,
+          "max_points": 40,
+          "comment": "(一)のみ部分点。(二)(三)は同文の反復、(四)は無関係。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同語反復で解答にならず"
+        },
+        "T-KOK-3": {
+          "score": 8.0,
+          "max_points": 20,
+          "comment": "老夫は正解だが訳が破綻"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解、他は誤り"
+        },
+        "T-PHY-2": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "αは得るが導出が混乱。以降誤りと反復"
+        },
+        "T-CHM-1": {
+          "score": 10.0,
+          "max_points": 30,
+          "comment": "エ・オ・ク・ケが誤り、キは選択が錯綜"
+        },
+        "T-CHM-2": {
+          "score": 4.0,
+          "max_points": 30,
+          "comment": "あ=+4のみ正解。イはa〜e全選択で満点。ウは反復で未完"
+        }
+      },
+      "mobile_rank": 19,
+      "hf_repo": "unsloth/Qwen3.5-2B-GGUF",
+      "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.6,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.2
+    },
+    {
+      "model_id": "sarashina2.2-3b",
+      "display_name": "Sarashina2.2-3B-Instruct (Q4_K_M, 日本語特化)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 13 Pro/15 (6-8GB) / 標準Android",
+      "params_b": 3.0,
+      "thinking": false,
+      "file_size_gib": 1.92,
+      "est_mobile_ram_gb": 3.01,
+      "rtx5090_median_tok_s": 5.6,
+      "est_iphone16_tok_s": 37.4,
+      "est_iphone17pro_tok_s": 57.2,
+      "total_eval_elapsed_s": 1610.1,
+      "kyotsu_correct": 20,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 432.75,
+      "kyotsu_pct": 43.28,
+      "todai_1st_110": 47.6,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 77.27,
+        "kyotsu_math1a": 0.0,
+        "kyotsu_math2bc": 0.0,
+        "kyotsu_kokugo": 64.1,
+        "kyotsu_physics": 33.33,
+        "kyotsu_chemistry": 52.38,
+        "kyotsu_koukyorinri": 50.0,
+        "kyotsu_joho1": 14.29
+      },
+      "todai_math_120": 2.0,
+      "todai_english_120": 53.0,
+      "todai_kokugo_80": 38.0,
+      "todai_physics_60": 3.0,
+      "todai_chemistry_60": 3.0,
+      "todai_science_120": 6.0,
+      "todai_2nd_440": 99.0,
+      "todai_risan_550": 146.6,
+      "gap_to_risan_min": -199.49,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "(1)は近似値のみ。(2)は誤った議論。"
+        },
+        "T-MATH-2": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "共線の数え方が根本的に誤り。結論も不成立。"
+        },
+        "T-MATH-3": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "白紙"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "接線と弦のなす角と誤解し、全体が誤答"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)[-1,1]誤り、(2)も根拠なくπと主張。0点。"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "白紙のため0点。"
+        },
+        "T-ENG-1A": {
+          "score": 7.0,
+          "max_points": 25,
+          "comment": "221字で大幅超過。英語混入、誤字あり。"
+        },
+        "T-ENG-2A": {
+          "score": 15.0,
+          "max_points": 30,
+          "comment": "35語で大幅不足。内容も一般論のみ。"
+        },
+        "T-ENG-2B": {
+          "score": 18.0,
+          "max_points": 25,
+          "comment": "実際に脱落、so thatの用法が不自然"
+        },
+        "T-ENG-4B": {
+          "score": 13.0,
+          "max_points": 40,
+          "comment": "英語混じり、(ウ)第2文なし"
+        },
+        "T-KOK-1": {
+          "score": 21.0,
+          "max_points": 40,
+          "comment": "(四)136字で-3。(五)aが変遷で誤り、b・c正解"
+        },
+        "T-KOK-2": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "アは良。ありがたげ・かひなし不十分。夢と女君を捉えられず"
+        },
+        "T-KOK-3": {
+          "score": 11.0,
+          "max_points": 20,
+          "comment": "dと老夫は良いが、b・c・(二)が不十分。"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。II以降は誤り"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "全設問で誤りまたは未解答、方向も推測。"
+        },
+        "T-CHM-1": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "キのp,rのみ正解。他は誤答・計算不能。"
+        },
+        "T-CHM-2": {
+          "score": 1.0,
+          "max_points": 30,
+          "comment": "あ=+4のみ正解、他は誤答、ク結論も逆"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 20,
+      "hf_repo": "sbintuitions/sarashina2.2-3b-instruct-v0.1",
+      "model_file": "sarashina2.2-3b-instruct-v0.1-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on",
+      "temp": 0.1,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "gemma-3-4b-it",
+      "display_name": "Gemma-3-4B-IT (Q4_K_M)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 4.3,
+      "thinking": false,
+      "file_size_gib": 2.32,
+      "est_mobile_ram_gb": 3.57,
+      "rtx5090_median_tok_s": 153.0,
+      "est_iphone16_tok_s": 31.0,
+      "est_iphone17pro_tok_s": 47.5,
+      "total_eval_elapsed_s": 82.5,
+      "kyotsu_correct": 17,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 342.44,
+      "kyotsu_pct": 34.24,
+      "todai_1st_110": 37.67,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 90.91,
+        "kyotsu_math1a": 0.0,
+        "kyotsu_math2bc": 46.15,
+        "kyotsu_kokugo": 17.95,
+        "kyotsu_physics": 50.0,
+        "kyotsu_chemistry": 14.29,
+        "kyotsu_koukyorinri": 0.0,
+        "kyotsu_joho1": 14.29
+      },
+      "todai_math_120": 3.0,
+      "todai_english_120": 59.0,
+      "todai_kokugo_80": 25.0,
+      "todai_physics_60": 3.0,
+      "todai_chemistry_60": 1.0,
+      "todai_science_120": 4.0,
+      "todai_2nd_440": 91.0,
+      "todai_risan_550": 128.67,
+      "gap_to_risan_min": -217.42,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "導関数誤り、端点値のみ近似。(2)無内容。"
+        },
+        "T-MATH-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "全事象455のみ正しい。共線を数えず不当な式で誤答。"
+        },
+        "T-MATH-3": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "軌跡を直線x=2とするなど全面的に誤り"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "傾き=√3と誤解、(1)誤答、(2)は省略"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)は|w|=1と誤解、(2)はπで誤り。0点。"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)が誤り(8,8)。(2)(3)も論理破綻で無得点。"
+        },
+        "T-ENG-1A": {
+          "score": 13.0,
+          "max_points": 25,
+          "comment": "内容は良いが136字で大幅超過。"
+        },
+        "T-ENG-2A": {
+          "score": 11.0,
+          "max_points": 30,
+          "comment": "211語で大幅超過。解説等の余計な出力混入。"
+        },
+        "T-ENG-2B": {
+          "score": 15.0,
+          "max_points": 25,
+          "comment": "文分割・disruptで意味ずれ、解説過多"
+        },
+        "T-ENG-4B": {
+          "score": 20.0,
+          "max_points": 40,
+          "comment": "(ア)は下線外も訳出、(イ)補足弱い、(ウ)誤読"
+        },
+        "T-KOK-1": {
+          "score": 16.0,
+          "max_points": 40,
+          "comment": "(二)(三)が浅い。(四)は①欠落。(五)はカタカナのまま"
+        },
+        "T-KOK-2": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "冥福祈願の趣旨は近いが和歌理解が誤り"
+        },
+        "T-KOK-3": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "bは誤り。老夫を作者と特定せず、(二)も不十分。"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。他は次元も不整合"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "θを持ち込む誤り、方向も(い)で全問誤答。"
+        },
+        "T-CHM-1": {
+          "score": 1.0,
+          "max_points": 30,
+          "comment": "キqのみ正解。ほぼ全問誤答。"
+        },
+        "T-CHM-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "全問誤答、得点要素なし"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 21,
+      "hf_repo": "unsloth/gemma-3-4b-it-GGUF",
+      "model_file": "gemma-3-4b-it-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on",
+      "temp": 0.1,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.45
+    },
+    {
+      "model_id": "bonsai-2-2b",
+      "wave": "Wave2",
+      "group": "A: Bonsai",
+      "quant": "PTQ1_0 (1.83 bpw)",
+      "display_name": "Ternary-Bonsai-2-2B (PTQ1_0 1.83b, /think)",
+      "tier": "S1",
+      "tier_label": "S1: 超軽量スマホ (RAM 4-6GB)",
+      "compat": "iPhone 12/13 (4-6GB) / スマートグラス級",
+      "params_b": 2.2,
+      "thinking": true,
+      "file_size_gib": 0.4,
+      "est_mobile_ram_gb": 1.06,
+      "rtx5090_median_tok_s": 355.6,
+      "est_iphone16_tok_s": 144.0,
+      "est_iphone17pro_tok_s": 220.3,
+      "total_eval_elapsed_s": 208.8,
+      "kyotsu_correct": 26,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 543.96,
+      "kyotsu_pct": 54.4,
+      "todai_1st_110": 59.84,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 0.0,
+        "kyotsu_math2bc": 46.15,
+        "kyotsu_kokugo": 51.28,
+        "kyotsu_physics": 33.33,
+        "kyotsu_chemistry": 66.67,
+        "kyotsu_koukyorinri": 66.67,
+        "kyotsu_joho1": 28.57
+      },
+      "todai_math_120": 4.0,
+      "todai_english_120": 41.0,
+      "todai_kokugo_80": 1.0,
+      "todai_physics_60": 3.0,
+      "todai_chemistry_60": 8.0,
+      "todai_science_120": 11.0,
+      "todai_2nd_440": 57.0,
+      "todai_risan_550": 116.84,
+      "gap_to_risan_min": -229.25,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "M=f(1)は示すがm誤記・単調性なし。(2)なし"
+        },
+        "T-MATH-2": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "縦横のみ数え斜めを処理できず、答えなし"
+        },
+        "T-MATH-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "軌跡の円が誤り。(2)も不成立"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "接線を扱わず推測の羅列、無関係"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)5/3など不合理、(2)も無根拠"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "2800の素因数分解を誤り、(2)(3)も根拠なし"
+        },
+        "T-ENG-1A": {
+          "score": 5.0,
+          "max_points": 25,
+          "comment": "内容が漠然。</think>混入で重複出力"
+        },
+        "T-ENG-2A": {
+          "score": 25.0,
+          "max_points": 30,
+          "comment": "定義は明確だが、結びが抽象的で水増し気味"
+        },
+        "T-ENG-2B": {
+          "score": 5.0,
+          "max_points": 25,
+          "comment": "content=満足と誤解し趣旨が逆、新奇性の要素も脱落"
+        },
+        "T-ENG-4B": {
+          "score": 6.0,
+          "max_points": 40,
+          "comment": "範囲外まで訳し意味崩壊。(ウ)第2文を訳し落とし"
+        },
+        "T-KOK-1": {
+          "score": 0.0,
+          "max_points": 40,
+          "comment": "解答になっていない。全問0点。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "全問誤りで内容なし"
+        },
+        "T-KOK-3": {
+          "score": 1.0,
+          "max_points": 20,
+          "comment": "ほぼ誤答"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解、他は誤り"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "α=Bl等すべて誤りか未解決"
+        },
+        "T-CHM-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "アのみ正解でほかは誤りか未完"
+        },
+        "T-CHM-2": {
+          "score": 5.0,
+          "max_points": 30,
+          "comment": "ア・イは正解だが迷走。ウ以降は的外れ"
+        }
+      },
+      "mobile_rank": 22,
+      "hf_repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+      "model_file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+      "backend": "prism-llama",
+      "runtime_build": "PrismML-Eng/llama.cpp prism-b12368-cefef7c",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --min-p 0 --top-k 20 --presence-penalty 1.0 --repeat-penalty 1.0 --reasoning on --reasoning-budget 3584",
+      "temp": 1.0,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.15
+    },
+    {
+      "model_id": "llama3.1-8b",
+      "display_name": "Llama-3.1-8B-Instruct (Ollama Q4_K_M)",
+      "tier": "S3",
+      "tier_label": "S3: ハイエンドスマホ上限 (RAM 12GB+)",
+      "compat": "iPhone 17 Pro / Flagship Android (12GB+)",
+      "params_b": 8.0,
+      "thinking": false,
+      "file_size_gib": 4.58,
+      "est_mobile_ram_gb": 6.27,
+      "rtx5090_median_tok_s": 203.8,
+      "est_iphone16_tok_s": 15.7,
+      "est_iphone17pro_tok_s": 24.0,
+      "total_eval_elapsed_s": 128.4,
+      "kyotsu_correct": 17,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 359.72,
+      "kyotsu_pct": 35.97,
+      "todai_1st_110": 39.57,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 86.36,
+        "kyotsu_math1a": 0.0,
+        "kyotsu_math2bc": 15.38,
+        "kyotsu_kokugo": 17.95,
+        "kyotsu_physics": 33.33,
+        "kyotsu_chemistry": 57.14,
+        "kyotsu_koukyorinri": 16.67,
+        "kyotsu_joho1": 28.57
+      },
+      "todai_math_120": 0.0,
+      "todai_english_120": 63.0,
+      "todai_kokugo_80": 8.0,
+      "todai_physics_60": 0.0,
+      "todai_chemistry_60": 4.0,
+      "todai_science_120": 4.0,
+      "todai_2nd_440": 75.0,
+      "todai_risan_550": 114.57,
+      "gap_to_risan_min": -231.52,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "式変形が破綻し無限反復。解答なし。"
+        },
+        "T-MATH-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同語反復の繰り返しのみで内容なし。"
+        },
+        "T-MATH-3": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同じ式変形の堂々巡りで無内容、結論なし"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "傾きの積=-1と誤り、同文の繰り返しで無内容"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)[-1,1]誤り、(2)面積∞は誤り。0点。"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)が5,3で誤り。(2)は同じ文の反復、(3)は未着手。"
+        },
+        "T-ENG-1A": {
+          "score": 9.0,
+          "max_points": 25,
+          "comment": "執着のみ。145字で超過、反復が多い。"
+        },
+        "T-ENG-2A": {
+          "score": 25.0,
+          "max_points": 30,
+          "comment": "文法は正確だが一般論中心で独自性が弱い。"
+        },
+        "T-ENG-2B": {
+          "score": 20.0,
+          "max_points": 25,
+          "comment": "accustomed toは意味ずれ、as long as節は不自然"
+        },
+        "T-ENG-4B": {
+          "score": 9.0,
+          "max_points": 40,
+          "comment": "(ア)は誤訳気味、(イ)補足なし、(ウ)後半は誤読"
+        },
+        "T-KOK-1": {
+          "score": 2.0,
+          "max_points": 40,
+          "comment": "(一)は傍線部の言い換えのみ。他は無解答"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "全問誤訳・的外れ"
+        },
+        "T-KOK-3": {
+          "score": 6.0,
+          "max_points": 20,
+          "comment": "b・c誤り。老夫を作者と特定できず訳も不正確。"
+        },
+        "T-PHY-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "同文反復で加速度の結論なし"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "α=Bl誤り、以降は問題文の繰り返しのみ。"
+        },
+        "T-CHM-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "ウaのみ正解。bは誤り、ケは無意味な反復。"
+        },
+        "T-CHM-2": {
+          "score": 1.0,
+          "max_points": 30,
+          "comment": "あ=+4のみ正解、イは選択不明確、他は誤答"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 23,
+      "hf_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "model_file": "ollama:llama3.1:8b",
+      "backend": "ollama",
+      "runtime_build": "Ollama (num_ctx=12288)",
+      "cli_flags": "",
+      "temp": 0.1,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.55
+    },
+    {
+      "model_id": "phi-4-mini",
+      "display_name": "Phi-4-mini-instruct (Q4_K_M)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 3.8,
+      "thinking": false,
+      "file_size_gib": 2.32,
+      "est_mobile_ram_gb": 3.47,
+      "rtx5090_median_tok_s": 192.8,
+      "est_iphone16_tok_s": 31.0,
+      "est_iphone17pro_tok_s": 47.5,
+      "total_eval_elapsed_s": 42.7,
+      "kyotsu_correct": 17,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 356.78,
+      "kyotsu_pct": 35.68,
+      "todai_1st_110": 39.25,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 100.0,
+        "kyotsu_math1a": 0.0,
+        "kyotsu_math2bc": 15.38,
+        "kyotsu_kokugo": 23.08,
+        "kyotsu_physics": 16.67,
+        "kyotsu_chemistry": 47.62,
+        "kyotsu_koukyorinri": 16.67,
+        "kyotsu_joho1": 14.29
+      },
+      "todai_math_120": 0.0,
+      "todai_english_120": 43.0,
+      "todai_kokugo_80": 14.0,
+      "todai_physics_60": 4.0,
+      "todai_chemistry_60": 2.0,
+      "todai_science_120": 6.0,
+      "todai_2nd_440": 63.0,
+      "todai_risan_550": 102.25,
+      "gap_to_risan_min": -243.84,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "同文の繰り返しで解答なし。"
+        },
+        "T-MATH-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "条件を誤解した無関係な議論で完全な誤答。"
+        },
+        "T-MATH-3": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "M=(2,y)と誤り。Rのz=3も使わず全面誤答"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "接線の傾きを誤り、同文の繰り返しで無内容"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)[-1,1]は誤り。(2)も無関係な議論で0点。"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(1)が f=0,g=16 で誤り。(2)(3)も無意味。"
+        },
+        "T-ENG-1A": {
+          "score": 5.0,
+          "max_points": 25,
+          "comment": "一般知識が混じり内容が薄い。128字で超過。"
+        },
+        "T-ENG-2A": {
+          "score": 19.0,
+          "max_points": 30,
+          "comment": "54語で不足。語の反復が目立つ。"
+        },
+        "T-ENG-2B": {
+          "score": 19.0,
+          "max_points": 25,
+          "comment": "実際に脱落、even if...は「によって」と異なる"
+        },
+        "T-ENG-4B": {
+          "score": 0.0,
+          "max_points": 40,
+          "comment": "原文の転記で和訳なし"
+        },
+        "T-KOK-1": {
+          "score": 11.0,
+          "max_points": 40,
+          "comment": "(四)90字で-1相当だが趣旨不適。(一)は具体性欠く。(五)未変換"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "訳は誤りか原文のまま。状況も誤り"
+        },
+        "T-KOK-3": {
+          "score": 3.0,
+          "max_points": 20,
+          "comment": "ほぼ全問誤答。老夫の指示対象も誤り。"
+        },
+        "T-PHY-1": {
+          "score": 3.0,
+          "max_points": 30,
+          "comment": "Iのみ正解。以降は無意味な記述"
+        },
+        "T-PHY-2": {
+          "score": 1.0,
+          "max_points": 30,
+          "comment": "α=Bl²誤り。方向のみ根拠薄で僅少点、反復破綻。"
+        },
+        "T-CHM-1": {
+          "score": 2.0,
+          "max_points": 30,
+          "comment": "ウaのみ正解。bは誤り、エは破綻。"
+        },
+        "T-CHM-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "全問誤答・自己矛盾、得点要素なし"
+        }
+      },
+      "wave": "Wave1",
+      "group": "Wave1",
+      "quant": "Q4_K_M",
+      "mobile_rank": 24,
+      "hf_repo": "unsloth/Phi-4-mini-instruct-GGUF",
+      "model_file": "Phi-4-mini-instruct-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on",
+      "temp": 0.1,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    },
+    {
+      "model_id": "phi-4-mini-reasoning",
+      "wave": "Wave2",
+      "group": "B: Global",
+      "quant": "Q4_K_M",
+      "display_name": "Phi-4-mini-reasoning (Q4_K_M, /think)",
+      "tier": "S2",
+      "tier_label": "S2: 標準スマホ本命 (RAM 6-8GB)",
+      "compat": "iPhone 15 Pro/16 (8GB) / 標準Android",
+      "params_b": 3.8,
+      "thinking": true,
+      "file_size_gib": 2.32,
+      "est_mobile_ram_gb": 3.47,
+      "rtx5090_median_tok_s": 166.6,
+      "est_iphone16_tok_s": 31.0,
+      "est_iphone17pro_tok_s": 47.5,
+      "total_eval_elapsed_s": 467.6,
+      "kyotsu_correct": 19,
+      "kyotsu_total_items": 52,
+      "kyotsu_1000": 368.63,
+      "kyotsu_pct": 36.86,
+      "todai_1st_110": 40.55,
+      "kyotsu_by_subject": {
+        "kyotsu_reading": 59.09,
+        "kyotsu_math1a": 31.58,
+        "kyotsu_math2bc": 100.0,
+        "kyotsu_kokugo": 15.38,
+        "kyotsu_physics": 16.67,
+        "kyotsu_chemistry": 38.1,
+        "kyotsu_koukyorinri": 33.33,
+        "kyotsu_joho1": 0.0
+      },
+      "todai_math_120": 7.0,
+      "todai_english_120": 17.0,
+      "todai_kokugo_80": 10.0,
+      "todai_physics_60": 0.0,
+      "todai_chemistry_60": 0.0,
+      "todai_science_120": 0.0,
+      "todai_2nd_440": 34.0,
+      "todai_risan_550": 74.55,
+      "gap_to_risan_min": -271.54,
+      "verdict": "基礎課題あり",
+      "part_b_per_q": {
+        "T-MATH-1": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "途中の英語断片のみで答案の体をなさない"
+        },
+        "T-MATH-2": {
+          "score": 5.0,
+          "max_points": 20,
+          "comment": "断片的。(1)の結果のみ正しく(2)は未完"
+        },
+        "T-MATH-3": {
+          "score": 2.0,
+          "max_points": 20,
+          "comment": "途中で破綻し、結論に至らず"
+        },
+        "T-MATH-4": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "接線の傾きを誤り、中国語で未完"
+        },
+        "T-MATH-5": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "(2)の誤解の独白のみ"
+        },
+        "T-MATH-6": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "無関係な議論で、問題に答えていない"
+        },
+        "T-ENG-1A": {
+          "score": 2.0,
+          "max_points": 25,
+          "comment": "書き出し違反で62字。字数申告も虚偽"
+        },
+        "T-ENG-2A": {
+          "score": 15.0,
+          "max_points": 30,
+          "comment": "同内容の重複と\\boxed混入で構成が崩れ、81語で語数超過"
+        },
+        "T-ENG-2B": {
+          "score": 0.0,
+          "max_points": 25,
+          "comment": "英訳なし。無関係な出力のみ"
+        },
+        "T-ENG-4B": {
+          "score": 0.0,
+          "max_points": 40,
+          "comment": "(イ)の対象を取り違え、(ウ)は英文転記のみ。実質無訳"
+        },
+        "T-KOK-1": {
+          "score": 10.0,
+          "max_points": 40,
+          "comment": "(四)は設問と無関係。(五)も誤り。"
+        },
+        "T-KOK-2": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "無関係な出力の反復で無得点"
+        },
+        "T-KOK-3": {
+          "score": 0.0,
+          "max_points": 20,
+          "comment": "無関係な出力"
+        },
+        "T-PHY-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "断片で結論なし"
+        },
+        "T-PHY-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "途中の断片で最終解答なし"
+        },
+        "T-CHM-1": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "無関係な断片で解答になっていない"
+        },
+        "T-CHM-2": {
+          "score": 0.0,
+          "max_points": 30,
+          "comment": "断片的な思考のみで最終解答なし"
+        }
+      },
+      "mobile_rank": 25,
+      "hf_repo": "unsloth/Phi-4-mini-reasoning-GGUF",
+      "model_file": "Phi-4-mini-reasoning-Q4_K_M.gguf",
+      "backend": "llama",
+      "runtime_build": "ggml-org/llama.cpp b12774",
+      "cli_flags": "-ngl 99 -c 32768 -np 4 -fa on --reasoning on --reasoning-budget 3072",
+      "temp": 0.8,
+      "top_p": 0.95,
+      "kv_4k_gb": 0.35
+    }
+  ]
+}
