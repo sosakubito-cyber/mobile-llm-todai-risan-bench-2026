@@ -2,7 +2,7 @@
 > 📄 **Full Technical Report**: [日本語レポート](./REPORT_JA.md) | [English Report](./REPORT_EN.md) | [中文完整报告](./REPORT_ZH.md) | [한국어 전체 보고서](./REPORT_KO.md)
 > 📰 **Companion Articles (Japanese)**: [Zenn Technical Deep-Dive](https://zenn.dev/sosakubito/articles/af3c3cf07e0e7f) | [note Smartphone Setup Guide](https://note.com/econgrad/n/n3099ad1de31b)
 
-# Mobile LLM Todai Risan Bench 2026 — 26 Smartphone Local LLMs on the 2026 Common Test & UTokyo Science III (Medicine) Exam
+# Mobile LLM Todai Risan Bench 2026 — Testing 25 mobile LLM configurations and one PC reference on Japan’s 2026 entrance exams
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Languages](https://img.shields.io/badge/Docs-JA%20%7C%20EN%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-violet.svg)](#)
@@ -10,11 +10,11 @@
 [![Exam Year](https://img.shields.io/badge/Exam-2026%20Kyotsu%20%26%20UTokyo%20Risan-teal.svg)](./data/README_EXAM_SOURCES.md)
 [![Calibration](https://img.shields.io/badge/Anchor%20Calibration-r%3D0.9905%20(MAE%200.86)-emerald.svg)](./data/master_26models_summary.json)
 
-**Can an offline phone LLM pass Japan's hardest entrance exam? We benchmarked 26 local LLM configurations (25 smartphone-sized models from 0.40–5.58 GiB across 1-bit, 1.76-bit ternary, and 4-bit `Q4_K_M` plus 1 desktop PC anchor) on the real 2026 Common Test and University of Tokyo Science III (東大理三 / Todai Risan, pre-medical track) exam — and found two 5.6 GiB models (`Ternary-Bonsai-2.5-27B` at 5.58 GiB: **387.58 / 550**, and `Qwen3.5-9B` at 5.29 GiB: **377.95 / 550**) exceeded both the official passing minimum (346.09 / 550) and the admitted student mean (377.79 / 550).**
+**We tested 26 local LLM configurations on 52 Common Test questions and 17 University of Tokyo problems.** Two mobile configurations exceeded the [Science III admitted mean of 377.79](./data/README_EXAM_SOURCES.md#official-2026-university-of-tokyo-cutoffs-550-point-composite-scale) on the 550-point scale. `Ternary-Bonsai-2.5-27B` scored 387.58 at 5.58 GiB and `Qwen3.5-9B` scored 377.95 at 5.29 GiB.
 
-This open-science repository publishes the aggregated scores, calibrated evaluation harness, reproducible 300-DPI 4-language charts, and runtime bug/performance notes from benchmarking **26 local LLM configurations** (25 smartphone-capable models from 0.40–5.58 GiB across 1-bit, 1.76-bit ternary, and 4-bit `Q4_K_M` plus 1 25.91 GiB desktop PC anchor) on the **real 2026 Japanese Common Test (52 deterministic items)** and **2026 UTokyo Science III Second-Stage Exam (17 full problems)**. To respect exam copyrights, no original exam passages or raw model response logs are distributed here.
+We ran inference on an **RTX 5090** on December 12, 2026. The 25 mobile configurations range from 0.40 to 5.58 GiB. The PC reference is 25.91 GiB. Phone RAM and throughput are estimates. The scores rescale a text-only subset, so they cannot establish admission outcomes. Exam passages and raw answers are excluded.
 
-> 📖 **Full Technical Report (Calibration Proofs, Complete Part A/B Breakdowns, & Deep Analyses)**: [`./REPORT_EN.md`](./REPORT_EN.md)
+> 📖 **Technical report on grading consistency, subject results and limitations**: [`./REPORT_EN.md`](./REPORT_EN.md)
 
 ![26-Model Composite Leaderboard (English)](./assets/leaderboard_26models_en.png)
 
@@ -36,9 +36,9 @@ This open-science repository publishes the aggregated scores, calibrated evaluat
 
 ## Full 26-Model Scoreboard (550-Point UTokyo Science III Scale)
 
-> **Definitions**: Estimated mobile RAM (GB) $= \text{GGUF Size (GiB)} \times 1.15 + \text{4K KV Cache} + 0.45\text{ GB}$. Cross-wave blind grading across 3 hidden Wave 1 anchors (51 pairs) achieved **Pearson $r = 0.9905$** and **$\text{MAE} = 0.86$ pts/question**. See [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) and [`./REPORT_EN.md`](./REPORT_EN.md) for all 69 per-subject and per-problem scores.
+> **Definitions**: Estimated mobile RAM (GB) $= \text{GGUF Size (GiB)} \times 1.15 + \text{4K KV Cache} + 0.45\text{ GB}$. Cross-wave blind grading across 3 hidden Wave 1 anchors (51 pairs) achieved **Pearson $r = 0.9905$** and **$\text{MAE} = 0.86$ pts/question**. See [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) and [`./REPORT_EN.md`](./REPORT_EN.md) for eight Common Test subject percentages and individual scores on 17 second-stage problems.
 
-| Rank | Wave | Tier | Model (Quant / Mode) | GGUF Size | Est. RAM | Common Test (/110) | Math (/120) | Eng (/120) | Kokugo (/80) | Science (/120) | Stage 2 (/440) | **Total (/550)** | 5090 / iP17Pro (tok/s) |
+| Rank | Wave | Tier | Model (Quant / Mode) | GGUF Size | Est. RAM | Common Test (/110) | Math (/120) | Eng (/120) | Kokugo (/80) | Science (/120) | Stage 2 (/440) | **Total (/550)** | 5090 measured / iP17Pro est. (tok/s) |
 |---:|:---:|:---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | — | W1 | D0 | `Inkling-2-Mini-pi-adapted` (Q8_0, PC Anchor) | 25.91 GiB | 32.05 GB | 93.7% (103.09) | 91 | 95 | 62 | 81 | 329 | **432.09** | 57.6 / — |
 | **1** | W2 | S3 | **`Ternary-Bonsai-2.5-27B`** (PTQ1_0 1.76b) | 5.58 GiB | 7.52 GB | 89.6% (98.58) | 72 | **103** | 41 | 73 | **289** | **387.58** | 107.0 / 19.7 |
@@ -90,10 +90,21 @@ This open-science repository publishes the aggregated scores, calibrated evaluat
 - [`./scripts/model_configs.json`](./scripts/model_configs.json) & [`./scripts/run_eval_harness.py`](./scripts/run_eval_harness.py) — Portable evaluation harness template (prompts, parsers, length counters, blind grading prompt builder)
 - [`./upstream-notes/`](./upstream-notes/) — Reproducible upstream bug/perf notes for `ggml-org/llama.cpp` (`Phi-4-mini-reasoning` budget bypass, `Sarashina2.2-3B` CUDA throughput regression) and `PrismML-Eng/Bonsai-demo`
 
-### Quick Reproduction (Charts Only)
+### Check the published results with Python 3.10+
+
+Verify all 26 totals and preview the [fast runner](./scripts/run_eval_harness_v2_fast.py) without downloading models or exam materials.
 
 ```bash
-pip install matplotlib numpy
+python -m unittest discover -v
+python scripts/run_eval_harness_v2_fast.py --dry-run-plan
+```
+
+Both runners [require local inputs](./data/README_EXAM_SOURCES.md#running-the-harness) and save responses. Part A scoring and composite totals are separate steps. Only the fast runner’s `--grade-part-b` option sends questions, rubrics and anonymized answers to the Claude CLI.
+
+### Regenerate the 12 charts in four languages
+
+```bash
+python -m pip install matplotlib numpy
 python scripts/generate_charts.py
 ```
 

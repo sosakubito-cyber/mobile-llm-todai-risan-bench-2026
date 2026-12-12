@@ -1,0 +1,4 @@
+[tool.mypy]
+files = ["scripts", "test_benchmark.py"]
+strict = true
+explicit_package_bases = true

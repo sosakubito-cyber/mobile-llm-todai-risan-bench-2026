@@ -2,7 +2,29 @@
 
 To respect copyright and prevent unauthorized redistribution of copyrighted reading passages and exam booklets, **this repository does not contain any raw exam questions, passage excerpts, model prompt payloads, or raw exam PDFs**.
 
-Researchers reproducing the full inference runs can obtain the original public examination materials from the official Japanese institutions below, then prepare a local non-committed `private_exams/exam_suite.json` and `private_exams/rubrics.json`.
+The published CSV and JSON contain eight Part A subject percentages and 17 individual Part B scores per configuration. The exact Part A selection, original responses and frozen rubrics are not distributed. You can verify the published totals offline with `python -m unittest discover -v`.
+
+## Running the harness
+
+From the repository root, run `python scripts/run_eval_harness_v2_fast.py --dry-run-plan` to preview model groups and server arguments. Without weights, sizes and memory use are rough estimates. The default configuration lists 23 GGUF entries and three Ollama entries. The fast runner can use a local `<model-id>-Q4_K_M.gguf` for each Ollama entry.
+
+For a local inference run, put the GGUF specified by [model_configs.json](../scripts/model_configs.json) in `models/`, install the corresponding llama-server binary, and prepare `private_exams/exam_suite.json`. This synthetic example uses one question per part.
+
+```json
+{
+  "part_a": [{"id": "A1", "prompt": "What is 2 + 2?"}],
+  "part_b": [{"id": "B1", "prompt": "Explain why 3 is odd.", "max_points": 2}]
+}
+```
+
+```bash
+python scripts/run_eval_harness.py --models qwen3.5-4b-think
+python scripts/run_eval_harness_v2_fast.py --models qwen3.5-4b-think
+```
+
+The portable runner finishes Part A before Part B. The fast runner schedules both together. Both save answers to `runs/<model-id>.json` under their respective output directories (`results/` and `results_v2/`). Neither command generates the published scoreboard. Use [`extract_part_a_answer`](../scripts/run_eval_harness.py) with your own answer types and key for Part A.
+
+Only the fast runner supports `--grade-part-b`. It requires a local `private_exams/rubrics.json` with a `part_b_rubrics` object keyed by question ID. This option sends questions, rubrics and anonymized answers to the Claude CLI, which may incur charges. Leave it off for local-only inference.
 
 ---
 
@@ -58,6 +80,8 @@ Only items that are completely self-contained in text, formulas, and Markdown ta
 | **Total (Part B)** | **17 items** | **440** | **Composite Score = Part A (/110) + Part B (/440) = /550** |
 
 ### Official 2026 University of Tokyo Cutoffs (550-Point Composite Scale)
+
+The [University of Tokyo results published March 10, 2026](https://cdn.pr.u-tokyo.ac.jp/content/400281996.pdf) give the comparison values below, rounded to two decimal places. The first column describes students who cleared the first stage. The second describes successful applicants' composite scores.
 
 | Benchmark | Stage 1 (/1,000) | Composite (/550) |
 |---|---:|---:|

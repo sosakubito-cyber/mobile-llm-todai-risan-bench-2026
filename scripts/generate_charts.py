@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Generate publication-grade 300-DPI 16:9 benchmark charts (JA/EN/ZH/KO) from data/master_26models_summary.json."""
 
 from __future__ import annotations
 
 import json
+from decimal import Decimal
 from pathlib import Path
+from typing import TypedDict
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.font_manager as fm
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
-
+from matplotlib.axes import Axes
+from matplotlib.lines import Line2D
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_JSON = ROOT_DIR / "data" / "master_26models_summary.json"
@@ -66,83 +69,103 @@ TIER_COLORS = {
 }
 
 
+class QuestionScore(TypedDict):
+    score: float
+    max_points: int
+
+
+class Row(TypedDict):
+    model_id: str
+    display_name: str
+    mobile_rank: int | None
+    tier: str
+    file_size_gib: float
+    kyotsu_pct: float
+    kyotsu_correct: int
+    kyotsu_total_items: int
+    todai_math_120: float
+    todai_english_120: float
+    todai_physics_60: float
+    todai_chemistry_60: float
+    todai_risan_550: float
+    part_b_per_q: dict[str, QuestionScore]
+
+
+class Summary(TypedDict):
+    master_26_scoreboard_ranked: list[Row]
+
+
+class ChartText(TypedDict, total=False):
+    title: str
+    title_fs: float
+    subtitle: str
+    subtitle_fs: float
+    xlabel: str
+    ylabel: str
+    cbar: str
+    legend: list[str]
+    footer: str
+    pc_note: str
+    right_footer: str
+
+
 def configure_fonts(lang: str) -> str:
     """Select the cleanest available sans-serif font for the requested language with DejaVu Sans fallback."""
     available = {f.name for f in fm.fontManager.ttflist}
-    chosen_list: list[str] = []
-    for cand in FONT_CANDIDATES_BY_LANG.get(lang, FONT_CANDIDATES_BY_LANG["en"]):
-        if cand in available and cand not in chosen_list:
-            chosen_list.append(cand)
-    for fallback in ("DejaVu Sans", "Arial Unicode MS"):
-        if fallback in available and fallback not in chosen_list:
-            chosen_list.append(fallback)
-    if chosen_list:
+    candidates = [*FONT_CANDIDATES_BY_LANG.get(lang, FONT_CANDIDATES_BY_LANG["en"]), "DejaVu Sans", "Arial Unicode MS"]
+    fonts = [font for font in dict.fromkeys(candidates) if font in available]
+    if fonts:
         plt.rcParams["font.family"] = "sans-serif"
-        plt.rcParams["font.sans-serif"] = chosen_list
+        plt.rcParams["font.sans-serif"] = fonts
     plt.rcParams["axes.unicode_minus"] = False
     plt.rcParams["figure.facecolor"] = "#FFFFFF"
     plt.rcParams["axes.facecolor"] = "#FAFAFC"
     plt.rcParams["savefig.facecolor"] = "#FFFFFF"
     plt.rcParams["axes.edgecolor"] = "#CBD5E1"
     plt.rcParams["axes.linewidth"] = 0.8
-    return chosen_list[0] if chosen_list else "default"
+    return fonts[0] if fonts else "default"
 
 
-def is_bonsai(row: dict) -> bool:
+def is_bonsai(row: Row) -> bool:
     return "bonsai" in row["model_id"].lower()
 
 
-def clean_short_name(row: dict, lang: str) -> str:
-    """Short readable label without redundant suffix noise."""
+SHORT_NAMES = {
+    "bonsai-2.5-27b": "Ternary-Bonsai-2.5-27B (1.76b)",
+    "bonsai-2-9b": "Ternary-Bonsai-2-9B (1.78b)",
+    "qwen3-swallow-8b-rl": "Qwen3-Swallow-8B-RL-v0.2 (Q4_K_M)",
+    "bonsai-1bit-27b": "Bonsai-27B (Q1_0 1-bit, 1.13b)",
+    "llm-jp-4.1-8b-thinking": "LLM-jp-4.1-8B-Thinking (Q4_K_M)",
+    "bonsai-2-4b": "Ternary-Bonsai-2-4B (1.81b)",
+    "ministral-3-3b-reasoning": "Ministral-3-3B-Reasoning (Q4_K_M)",
+    "lfm2.5-8b-a1b": "LFM2.5-8B-A1B (MoE 1.5B act.)",
+    "deepseek-r1-8b": "DeepSeek-R1-8B (Ollama Q4_K_M)",
+    "bonsai-2-2b": "Ternary-Bonsai-2-2B (1.83b)",
+    "llama3.1-8b": "Llama-3.1-8B-Instruct (Ollama)",
+    "phi-4-mini-reasoning": "Phi-4-mini-reasoning (Q4_K_M)",
+}
+PC_LABELS = {"ja": "PC基準", "zh": "PC基准", "ko": "PC 기준"}
+JA_LABELS = {"ja": "日本語特化", "zh": "日语特化", "ko": "일본어 특화"}
+
+
+def clean_short_name(row: Row, lang: str) -> str:
+    """Reuse published names except where the legend needs a shorter or localized label."""
     mid = row["model_id"]
-    mapping_base = {
-        "inkling-2-mini-q8": "Inkling-2-Mini-pi-adapted (Q8_0, PC)",
-        "bonsai-2.5-27b": "Ternary-Bonsai-2.5-27B (1.76b)",
-        "qwen3.5-9b-think": "Qwen3.5-9B (Q4_K_M, /think)",
-        "qwen3.5-4b-think": "Qwen3.5-4B (Q4_K_M, /think)",
-        "gemma-4-e4b-it": "Gemma-4-E4B-IT (Q4_K_M, /think)",
-        "bonsai-2-9b": "Ternary-Bonsai-2-9B (1.78b)",
-        "qwen3-swallow-8b-rl": "Qwen3-Swallow-8B-RL-v0.2 (Q4_K_M)",
-        "bonsai-1bit-27b": "Bonsai-27B (Q1_0 1-bit, 1.13b)",
-        "llm-jp-4.1-8b-thinking": "LLM-jp-4.1-8B-Thinking (Q4_K_M)",
-        "bonsai-2-4b": "Ternary-Bonsai-2-4B (1.81b)",
-        "qwen3-8b": "Qwen3-8B (Ollama Q4_K_M, /think)",
-        "gemma-4-e2b-it": "Gemma-4-E2B-IT (Q4_K_M, /think)",
-        "qwen3-4b-think": "Qwen3-4B (Q4_K_M, /think)",
-        "smollm3-3b-think": "SmolLM3-3B (Q4_K_M, /think)",
-        "ministral-3-3b-reasoning": "Ministral-3-3B-Reasoning (Q4_K_M)",
-        "qwen3-1.7b": "Qwen3-1.7B (Q4_K_M, /think)",
-        "qwen3-4b-nothink": "Qwen3-4B (Q4_K_M, /no_think)",
-        "lfm2.5-8b-a1b": "LFM2.5-8B-A1B (MoE 1.5B act.)",
-        "deepseek-r1-8b": "DeepSeek-R1-8B (Ollama Q4_K_M)",
-        "qwen3.5-2b-think": "Qwen3.5-2B (Q4_K_M, /think)",
-        "sarashina2.2-3b": "Sarashina2.2-3B-Instruct (Q4_K_M)",
-        "gemma-3-4b-it": "Gemma-3-4B-IT (Q4_K_M)",
-        "bonsai-2-2b": "Ternary-Bonsai-2-2B (1.83b)",
-        "llama3.1-8b": "Llama-3.1-8B-Instruct (Ollama)",
-        "phi-4-mini": "Phi-4-mini-instruct (Q4_K_M)",
-        "phi-4-mini-reasoning": "Phi-4-mini-reasoning (Q4_K_M)",
-    }
-    overrides = {
-        "ja": {
-            "inkling-2-mini-q8": "Inkling-2-Mini-pi-adapted (Q8_0, PC基準)",
-            "sarashina2.2-3b": "Sarashina2.2-3B-Instruct (日本語特化)",
-        },
-        "zh": {
-            "inkling-2-mini-q8": "Inkling-2-Mini-pi-adapted (Q8_0, PC基准)",
-            "sarashina2.2-3b": "Sarashina2.2-3B-Instruct (日语特化)",
-        },
-        "ko": {
-            "inkling-2-mini-q8": "Inkling-2-Mini-pi-adapted (Q8_0, PC 기준)",
-            "sarashina2.2-3b": "Sarashina2.2-3B-Instruct (일본어 특화)",
-        },
-    }
-    merged = dict(mapping_base)
-    merged.update(overrides.get(lang, {}))
-    return merged.get(mid, row["display_name"])
+    if mid == "inkling-2-mini-q8":
+        return f"Inkling-2-Mini-pi-adapted (Q8_0, {PC_LABELS.get(lang, 'PC')})"
+    if mid == "sarashina2.2-3b":
+        return f"Sarashina2.2-3B-Instruct ({JA_LABELS.get(lang, 'Q4_K_M')})"
+    return SHORT_NAMES.get(mid, row["display_name"])
 
 
-def plot_leaderboard(data: dict, lang: str, out_path: Path) -> None:
+def plot_legend(ax: Axes, handles: list[mpatches.Patch] | list[Line2D]) -> None:
+    ax.legend(
+        handles=handles, loc="lower right", frameon=True, facecolor="#FFFFFF",
+        edgecolor="#CBD5E1", framealpha=0.96, fontsize=8.6,
+    )
+
+
+def plot_leaderboard(data: Summary, lang: str, out_path: Path) -> None:
     rows = data["master_26_scoreboard_ranked"]
     # Plot descending from top to bottom
     rows_plot = list(reversed(rows))
@@ -193,7 +216,7 @@ def plot_leaderboard(data: dict, lang: str, out_path: Path) -> None:
         col = "#92400E" if is_bonsai(r) else "#1E293B"
         ax.text(
             sc + 4.5, idx, tag, va="center", ha="left", fontsize=8.1, fontweight=fw, color=col, zorder=6,
-            bbox=dict(boxstyle="square,pad=0.06", facecolor="#FAFAFC", edgecolor="none", alpha=0.88),
+            bbox={"boxstyle": "square,pad=0.06", "facecolor": "#FAFAFC", "edgecolor": "none", "alpha": 0.88},
         )
 
     ref_labels = {
@@ -239,8 +262,8 @@ def plot_leaderboard(data: dict, lang: str, out_path: Path) -> None:
             fontsize=8.0 if lang == "ko" else 8.2,
             fontweight="bold",
             color=col,
-            arrowprops=dict(arrowstyle="-", color=col, lw=0.9, shrinkA=0, shrinkB=0),
-            bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor=col, alpha=0.96, lw=0.9),
+            arrowprops={"arrowstyle": "-", "color": col, "lw": 0.9, "shrinkA": 0, "shrinkB": 0},
+            bbox={"boxstyle": "round,pad=0.22", "facecolor": "#FFFFFF", "edgecolor": col, "alpha": 0.96, "lw": 0.9},
             annotation_clip=False,
         )
 
@@ -249,7 +272,7 @@ def plot_leaderboard(data: dict, lang: str, out_path: Path) -> None:
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    copy_map = {
+    copy_map: dict[str, ChartText] = {
         "ja": {
             "xlabel": "2026年度 東大理三 総合換算点（/ 550 点：共通テスト110点換算 + 東大二次440点）",
             "title": "スマートフォン動作ローカルLLM 26構成：2026年度 共通テスト・東大理三 総合ベンチマーク",
@@ -329,21 +352,13 @@ def plot_leaderboard(data: dict, lang: str, out_path: Path) -> None:
         mpatches.Patch(color=TIER_COLORS["S1"], label=cfg["legend"][3]),
         mpatches.Patch(facecolor="#FFFFFF", edgecolor="#F59E0B", linewidth=1.8, label=cfg["legend"][4]),
     ]
-    ax.legend(
-        handles=legend_handles,
-        loc="lower right",
-        frameon=True,
-        facecolor="#FFFFFF",
-        edgecolor="#CBD5E1",
-        framealpha=0.96,
-        fontsize=8.6,
-    )
+    plot_legend(ax, legend_handles)
     fig.text(0.965, 0.015, cfg["footer"], ha="right", fontsize=8.0, color="#64748B")
     fig.savefig(out_path, dpi=300)
     plt.close(fig)
 
 
-def compute_pareto_frontier(mobile_rows: list[dict]) -> list[dict]:
+def compute_pareto_frontier(mobile_rows: list[Row]) -> list[Row]:
     """Return Pareto-optimal points maximizing score for a given file size."""
     sorted_rows = sorted(mobile_rows, key=lambda r: (r["file_size_gib"], -r["todai_risan_550"]))
     frontier = []
@@ -355,7 +370,7 @@ def compute_pareto_frontier(mobile_rows: list[dict]) -> list[dict]:
     return frontier
 
 
-def plot_pareto(data: dict, lang: str, out_path: Path) -> None:
+def plot_pareto(data: Summary, lang: str, out_path: Path) -> None:
     all_rows = data["master_26_scoreboard_ranked"]
     mobile_rows = [r for r in all_rows if r["tier"] != "D0"]
     pc_anchor = next(r for r in all_rows if r["tier"] == "D0")
@@ -451,73 +466,29 @@ def plot_pareto(data: dict, lang: str, out_path: Path) -> None:
 
     # Carefully placed non-overlapping annotations for key models
     annotations = {
-        "bonsai-2.5-27b": (
-            "Ternary-Bonsai-2.5-27B\n5.58 GiB -> 387.6",
-            (4.78, 405.5), "center", "#92400E", True,
-        ),
-        "qwen3.5-9b-think": (
-            "Qwen3.5-9B (Q4_K_M)\n5.29 GiB -> 378.0",
-            (4.25, 362.5), "right", "#312E81", True,
-        ),
-        "qwen3.5-4b-think": (
-            "Qwen3.5-4B (Q4_K_M)\n2.55 GiB -> 297.8",
-            (2.85, 326.0), "center", "#0F766E", True,
-        ),
-        "bonsai-2-9b": (
-            "Ternary-Bonsai-2-9B\n1.86 GiB -> 291.8",
-            (1.68, 326.0), "center", "#92400E", True,
-        ),
-        "bonsai-2-4b": (
-            "Ternary-Bonsai-2-4B\n0.88 GiB -> 261.0",
-            (0.95, 224.0), "center", "#92400E", True,
-        ),
-        "bonsai-1bit-27b": (
-            "Bonsai-27B 1-bit\n3.54 GiB -> 267.8",
-            (3.52, 232.0), "center", "#3730A3", False,
-        ),
-        "qwen3-swallow-8b-rl": (
-            "Qwen3-Swallow-8B-RL\n4.68 GiB -> 281.7",
-            (4.32, 319.0), "center", "#312E81", False,
-        ),
-        "llm-jp-4.1-8b-thinking": (
-            "LLM-jp-4.1-8B-Thinking\n5.12 GiB -> 265.1",
-            (5.32, 224.0), "center", "#312E81", False,
-        ),
-        "gemma-4-e4b-it": (
-            "Gemma-4-E4B-IT\n4.64 GiB -> 295.1",
-            (3.75, 291.0), "right", "#312E81", False,
-        ),
-        "qwen3-8b": (
-            "Qwen3-8B (Ollama)\n4.87 GiB -> 256.0",
-            (5.96, 260.0), "right", "#475569", False,
-        ),
-        "bonsai-2-2b": (
-            "Bonsai-2-2B\n0.40 GiB -> 116.8",
-            (0.55, 83.0), "center", "#92400E", False,
-        ),
-        "qwen3-1.7b": (
-            "Qwen3-1.7B\n1.03 GiB -> 170.7",
-            (0.85, 140.0), "right", "#92400E", False,
-        ),
-        "smollm3-3b-think": (
-            "SmolLM3-3B\n1.78 GiB -> 189.9",
-            (1.38, 188.0), "right", "#0F766E", False,
-        ),
-        "gemma-4-e2b-it": (
-            "Gemma-4-E2B\n2.89 GiB -> 230.0",
-            (2.89, 200.0), "center", "#0F766E", False,
-        ),
-        "phi-4-mini-reasoning": (
-            "Phi-4-mini-reasoning\n2.32 GiB -> 74.6",
-            (2.90, 74.6), "left", "#64748B", False,
-        ),
+        "bonsai-2.5-27b": ("Ternary-Bonsai-2.5-27B", (4.78, 405.5), "center", "#92400E", True),
+        "qwen3.5-9b-think": ("Qwen3.5-9B (Q4_K_M)", (4.25, 362.5), "right", "#312E81", True),
+        "qwen3.5-4b-think": ("Qwen3.5-4B (Q4_K_M)", (2.85, 326.0), "center", "#0F766E", True),
+        "bonsai-2-9b": ("Ternary-Bonsai-2-9B", (1.68, 326.0), "center", "#92400E", True),
+        "bonsai-2-4b": ("Ternary-Bonsai-2-4B", (0.95, 224.0), "center", "#92400E", True),
+        "bonsai-1bit-27b": ("Bonsai-27B 1-bit", (3.52, 232.0), "center", "#3730A3", False),
+        "qwen3-swallow-8b-rl": ("Qwen3-Swallow-8B-RL", (4.32, 319.0), "center", "#312E81", False),
+        "llm-jp-4.1-8b-thinking": ("LLM-jp-4.1-8B-Thinking", (5.32, 224.0), "center", "#312E81", False),
+        "gemma-4-e4b-it": ("Gemma-4-E4B-IT", (3.75, 291.0), "right", "#312E81", False),
+        "qwen3-8b": ("Qwen3-8B (Ollama)", (5.96, 260.0), "right", "#475569", False),
+        "bonsai-2-2b": ("Bonsai-2-2B", (0.55, 83.0), "center", "#92400E", False),
+        "qwen3-1.7b": ("Qwen3-1.7B", (0.85, 140.0), "right", "#92400E", False),
+        "smollm3-3b-think": ("SmolLM3-3B", (1.38, 188.0), "right", "#0F766E", False),
+        "gemma-4-e2b-it": ("Gemma-4-E2B", (2.89, 200.0), "center", "#0F766E", False),
+        "phi-4-mini-reasoning": ("Phi-4-mini-reasoning", (2.90, 74.6), "left", "#64748B", False),
     }
 
     by_id = {r["model_id"]: r for r in mobile_rows}
-    for mid, (txt, (tx, ty), ha, col, bold) in annotations.items():
+    for mid, (label, (tx, ty), ha, col, bold) in annotations.items():
         r = by_id[mid]
+        score = Decimal(str(r["todai_risan_550"]))
         ax.annotate(
-            txt,
+            f"{label}\n{r['file_size_gib']:.2f} GiB -> {score:.1f}",
             xy=(r["file_size_gib"], r["todai_risan_550"]),
             xytext=(tx, ty),
             ha=ha,
@@ -525,8 +496,8 @@ def plot_pareto(data: dict, lang: str, out_path: Path) -> None:
             fontsize=8.0 if bold else 7.4,
             fontweight="bold" if bold else "normal",
             color=col,
-            arrowprops=dict(arrowstyle="->", color=col, lw=0.9, alpha=0.82, shrinkA=2, shrinkB=5),
-            bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor=col if bold else "#CBD5E1", alpha=0.94, lw=0.9 if bold else 0.7),
+            arrowprops={"arrowstyle": "->", "color": col, "lw": 0.9, "alpha": 0.82, "shrinkA": 2, "shrinkB": 5},
+            bbox={"boxstyle": "round,pad=0.22", "facecolor": "#FFFFFF", "edgecolor": col if bold else "#CBD5E1", "alpha": 0.94, "lw": 0.9 if bold else 0.7},
             zorder=6,
         )
 
@@ -535,7 +506,7 @@ def plot_pareto(data: dict, lang: str, out_path: Path) -> None:
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    copy_map = {
+    copy_map: dict[str, ChartText] = {
         "ja": {
             "xlabel": "GGUF モデルファイル容量 (GiB) — モバイル端末実用域 (0.3–6.0 GiB)",
             "ylabel": "2026年度 東大理三 総合換算点 (/ 550点)",
@@ -618,69 +589,34 @@ def plot_pareto(data: dict, lang: str, out_path: Path) -> None:
         fontsize=cfg["subtitle_fs"], color="#475569",
     )
     legend_handles = [
-        plt.Line2D([0], [0], color="#F59E0B", lw=2.6, label=cfg["legend"][0]),
-        plt.Line2D([0], [0], marker="D", color="w", markerfacecolor="#4338CA", markeredgecolor="#F59E0B", markeredgewidth=2, markersize=9, label=cfg["legend"][1]),
-        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=TIER_COLORS["S3"], markersize=8.5, label=cfg["legend"][2]),
-        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=TIER_COLORS["S2"], markersize=8.5, label=cfg["legend"][3]),
-        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=TIER_COLORS["S1"], markersize=8.5, label=cfg["legend"][4]),
+        Line2D([0], [0], color="#F59E0B", lw=2.6, label=cfg["legend"][0]),
+        Line2D([0], [0], marker="D", color="w", markerfacecolor="#4338CA", markeredgecolor="#F59E0B", markeredgewidth=2, markersize=9, label=cfg["legend"][1]),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=TIER_COLORS["S3"], markersize=8.5, label=cfg["legend"][2]),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=TIER_COLORS["S2"], markersize=8.5, label=cfg["legend"][3]),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=TIER_COLORS["S1"], markersize=8.5, label=cfg["legend"][4]),
     ]
-    ax.legend(
-        handles=legend_handles,
-        loc="lower right",
-        frameon=True,
-        facecolor="#FFFFFF",
-        edgecolor="#CBD5E1",
-        framealpha=0.96,
-        fontsize=8.6,
-    )
+    plot_legend(ax, legend_handles)
     fig.text(0.075, 0.018, cfg["pc_note"], fontsize=8.4, fontweight="bold", color="#334155")
     fig.text(0.965, 0.018, cfg["right_footer"], ha="right", fontsize=8.0, color="#64748B")
     fig.savefig(out_path, dpi=300)
     plt.close(fig)
 
 
-def plot_subject_heatmap(data: dict, lang: str, out_path: Path) -> None:
-    rep_ids = [
-        "inkling-2-mini-q8",
-        "bonsai-2.5-27b",
-        "qwen3.5-9b-think",
-        "qwen3.5-4b-think",
-        "gemma-4-e4b-it",
-        "bonsai-2-9b",
-        "qwen3-swallow-8b-rl",
-        "llm-jp-4.1-8b-thinking",
-        "sarashina2.2-3b",
-    ]
+def plot_subject_heatmap(data: Summary, lang: str, out_path: Path) -> None:
+    labels = {
+        "inkling-2-mini-q8": f"Inkling-2-Mini 26B [{PC_LABELS.get(lang, 'PC Anchor')}",
+        "bonsai-2.5-27b": "Ternary-Bonsai-2.5-27B [1.76b",
+        "qwen3.5-9b-think": "Qwen3.5-9B [Q4_K_M",
+        "qwen3.5-4b-think": "Qwen3.5-4B [Q4_K_M",
+        "gemma-4-e4b-it": "Gemma-4-E4B-IT [Q4_K_M",
+        "bonsai-2-9b": "Ternary-Bonsai-2-9B [1.78b",
+        "qwen3-swallow-8b-rl": "Qwen3-Swallow-8B-RL [Q4_K_M",
+        "llm-jp-4.1-8b-thinking": "LLM-jp-4.1-8B-Thinking [Q4_K_M",
+        "sarashina2.2-3b": f"Sarashina2.2-3B-Instruct [{JA_LABELS.get(lang, 'JA Spec.')}",
+    }
     by_id = {r["model_id"]: r for r in data["master_26_scoreboard_ranked"]}
-    rows = [by_id[mid] for mid in rep_ids]
-
-    row_labels_base = {
-        "inkling-2-mini-q8": "Inkling-2-Mini 26B [PC Anchor / 25.91G]",
-        "bonsai-2.5-27b": "Ternary-Bonsai-2.5-27B [1.76b / 5.58G]",
-        "qwen3.5-9b-think": "Qwen3.5-9B [Q4_K_M / 5.29G]",
-        "qwen3.5-4b-think": "Qwen3.5-4B [Q4_K_M / 2.55G]",
-        "gemma-4-e4b-it": "Gemma-4-E4B-IT [Q4_K_M / 4.64G]",
-        "bonsai-2-9b": "Ternary-Bonsai-2-9B [1.78b / 1.86G]",
-        "qwen3-swallow-8b-rl": "Qwen3-Swallow-8B-RL [Q4_K_M / 4.68G]",
-        "llm-jp-4.1-8b-thinking": "LLM-jp-4.1-8B-Thinking [Q4_K_M / 5.12G]",
-        "sarashina2.2-3b": "Sarashina2.2-3B-Instruct [JA Spec. / 1.92G]",
-    }
-    row_overrides = {
-        "ja": {
-            "inkling-2-mini-q8": "Inkling-2-Mini 26B [PC基準 / 25.91G]",
-            "sarashina2.2-3b": "Sarashina2.2-3B-Instruct [日本語特化 / 1.92G]",
-        },
-        "zh": {
-            "inkling-2-mini-q8": "Inkling-2-Mini 26B [PC基准 / 25.91G]",
-            "sarashina2.2-3b": "Sarashina2.2-3B-Instruct [日语特化 / 1.92G]",
-        },
-        "ko": {
-            "inkling-2-mini-q8": "Inkling-2-Mini 26B [PC 기준 / 25.91G]",
-            "sarashina2.2-3b": "Sarashina2.2-3B-Instruct [일본어 특화 / 1.92G]",
-        },
-    }
-    row_labels = dict(row_labels_base)
-    row_labels.update(row_overrides.get(lang, {}))
+    rows = [by_id[mid] for mid in labels]
+    ylabels = [f"{label} / {row['file_size_gib']:.2f}G]" for label, row in zip(labels.values(), rows, strict=True)]
 
     col_labels_map = {
         "ja": [
@@ -733,22 +669,21 @@ def plot_subject_heatmap(data: dict, lang: str, out_path: Path) -> None:
     pct_matrix = np.zeros((len(rows), len(col_labels)))
     text_matrix = [[""] * len(col_labels) for _ in range(len(rows))]
 
-    for i, r in enumerate(rows):
-        pb = r["part_b_per_q"]
-        gendai = pb["T-KOK-1"]["score"]
-        kobun = pb["T-KOK-2"]["score"]
-        kanbun = pb["T-KOK-3"]["score"]
+    def cell(score: float, points: int) -> tuple[float, str]:
+        pct = score / points * 100
+        return pct, f"{pct:.1f}%\n({score:.0f}/{points})"
 
+    for i, r in enumerate(rows):
+        japanese = [r["part_b_per_q"][f"T-KOK-{n}"] for n in (1, 2, 3)]
+        total = r["todai_risan_550"]
         vals = [
-            (r["kyotsu_pct"], f"{r['kyotsu_pct']:.1f}%\n({r['kyotsu_correct']}/52)"),
-            (r["todai_math_120"] / 120.0 * 100.0, f"{r['todai_math_120']/120*100:.1f}%\n({r['todai_math_120']:.0f}/120)"),
-            (r["todai_english_120"] / 120.0 * 100.0, f"{r['todai_english_120']/120*100:.1f}%\n({r['todai_english_120']:.0f}/120)"),
-            (gendai / 40.0 * 100.0, f"{gendai/40*100:.1f}%\n({gendai:.0f}/40)"),
-            (kobun / 20.0 * 100.0, f"{kobun/20*100:.1f}%\n({kobun:.0f}/20)"),
-            (kanbun / 20.0 * 100.0, f"{kanbun/20*100:.1f}%\n({kanbun:.0f}/20)"),
-            (r["todai_physics_60"] / 60.0 * 100.0, f"{r['todai_physics_60']/60*100:.1f}%\n({r['todai_physics_60']:.0f}/60)"),
-            (r["todai_chemistry_60"] / 60.0 * 100.0, f"{r['todai_chemistry_60']/60*100:.1f}%\n({r['todai_chemistry_60']:.0f}/60)"),
-            (r["todai_risan_550"] / 550.0 * 100.0, f"{r['todai_risan_550']:.2f}\n({r['todai_risan_550']/550*100:.1f}%)"),
+            (r["kyotsu_pct"], f"{r['kyotsu_pct']:.1f}%\n({r['kyotsu_correct']}/{r['kyotsu_total_items']})"),
+            cell(r["todai_math_120"], 120),
+            cell(r["todai_english_120"], 120),
+            *(cell(q["score"], q["max_points"]) for q in japanese),
+            cell(r["todai_physics_60"], 60),
+            cell(r["todai_chemistry_60"], 60),
+            (total / 550 * 100, f"{total:.2f}\n({total/550*100:.1f}%)"),
         ]
         for j, (pct, txt) in enumerate(vals):
             pct_matrix[i, j] = pct
@@ -774,7 +709,6 @@ def plot_subject_heatmap(data: dict, lang: str, out_path: Path) -> None:
     ax.set_xticklabels(col_labels, fontsize=9.1, fontweight="bold", color="#0F172A")
     ax.xaxis.tick_top()
 
-    ylabels = [row_labels[r["model_id"]] for r in rows]
     ax.set_yticks(np.arange(len(rows)))
     ax.set_yticklabels(ylabels, fontsize=9.2, color="#0F172A")
     for idx, tick in enumerate(ax.get_yticklabels()):
@@ -788,7 +722,7 @@ def plot_subject_heatmap(data: dict, lang: str, out_path: Path) -> None:
             fw = "bold" if (j == 8 or val >= 80 or (j == 4 and val >= 20)) else "normal"
             ax.text(j, i, text_matrix[i][j], ha="center", va="center", fontsize=8.8, fontweight=fw, color=txt_color)
 
-    copy_map = {
+    copy_map: dict[str, ChartText] = {
         "ja": {
             "cbar": "得点率 (%)",
             "title": "代表9モデルの科目別プロファイル：共通テスト・東大二次（数学・英語・現代文・古文・漢文・物理・化学）",

@@ -1,7 +1,7 @@
 > 🌐 **Language / 言語 / 语言 / 언어**: [日本語](./README.md) | [English](./README_EN.md) | [简体中文](./README_ZH.md) | [한국어](./README_KO.md)
 > 📄 **Full Technical Report**: [日本語レポート](./REPORT_JA.md) | [English Report](./REPORT_EN.md) | [中文完整报告](./REPORT_ZH.md) | [한국어 전체 보고서](./REPORT_KO.md)
 
-# Mobile LLM Todai Risan Bench 2026 — 스마트폰 구동 로컬 LLM 26개 구성의 2026학년도 대학입학공통테스트·도쿄대학 이과3류(의학부) 벤치마크
+# Mobile LLM Todai Risan Bench 2026 — 스마트폰용 LLM 25개 구성과 PC 1개 구성으로 2026학년도 일본 대학 입시 평가
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Languages](https://img.shields.io/badge/Docs-JA%20%7C%20EN%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-violet.svg)](#)
@@ -9,11 +9,11 @@
 [![Exam Year](https://img.shields.io/badge/Exam-2026%20Kyotsu%20%26%20UTokyo%20Risan-teal.svg)](./data/README_EXAM_SOURCES.md)
 [![Calibration](https://img.shields.io/badge/Anchor%20Calibration-r%3D0.9905%20(MAE%200.86)-emerald.svg)](./data/master_26models_summary.json)
 
-**12GB RAM 스마트폰에 탑재되어 완전 오프라인으로 동작하는 로컬 LLM 2종(`Ternary-Bonsai-2.5-27B` 5.58 GiB 및 `Qwen3.5-9B` 5.29 GiB)이 2026학년도(레이와 8학년도) 일본 대학입학공통테스트와 도쿄대학 이과3류(의학부) 전기 본고사 550점 환산 벤치마크에서 공식 합격 최저점 (346.09)과 합격자 평균점 (377.79)을 모두 돌파하였다.**
+**로컬 LLM 26개 구성으로 2026학년도 대학입학공통테스트 52문항과 도쿄대 본고사 17대문항을 풀어 봤습니다.** 스마트폰용 모델 중 `Ternary-Bonsai-2.5-27B`(5.58 GiB, 387.58점)와 `Qwen3.5-9B`(5.29 GiB, 377.95점)가 550점 환산 기준 [이과3류 합격자 평균 377.79점](./data/README_EXAM_SOURCES.md#official-2026-university-of-tokyo-cutoffs-550-point-composite-scale)을 넘었습니다.
 
-본 오픈사이언스 저장소는 스마트폰 구동 가능 25개 구성(GGUF 용량 0.40–5.58 GiB, 파라미터 1.7B–27.4B, 1-bit·삼진 양자화 (1.76-bit Ternary)·4-bit `Q4_K_M`)과 데스크톱 PC 비교 앵커 1개 구성(25.91 GiB `Q8_0`) 등 총 26개 구성을 **2026학년도 실제 공개 시험(대학입학공통테스트 8과목 52문항 + 도쿄대 전기 본고사 5과목 17대문항)**으로 동일 척도 채점한 집계 데이터, 4개 언어 12종 300-DPI 재현 차트 스크립트, 그리고 런타임 공학 분석 노트를 공개한다. 저작권 보호를 위해 시험 문제 본문과 모델 원시 응답 로그는 배포하지 않으며, 집계 수치·평가 하네스·공식 출처 안내만 제공한다.
+2026년 12월 12일 추론에는 **RTX 5090**을 사용했습니다. 스마트폰용 25개 구성의 모델 크기는 0.40–5.58 GiB이고 PC 비교 모델은 25.91 GiB입니다. 스마트폰 메모리 사용량과 속도는 추정치입니다. 그림이나 음성 없이 풀 수 있는 문항을 골라 환산했으므로 실제 합격 여부를 판단할 수 없습니다. 시험 지문과 모델의 원본 응답은 공개하지 않습니다.
 
-> 📖 **한국어 전체 기술 보고서(교차 웨이브 블라인드 교정 검증, Part A/B 전체 26개 모델 과목별·문항별 상세표, 심층 분석)**: [`./REPORT_KO.md`](./REPORT_KO.md)
+> 📖 **한국어 기술 보고서(채점 일관성, 과목별 결과, 실험의 한계)**: [`./REPORT_KO.md`](./REPORT_KO.md)
 
 ![전체 26개 구성 도쿄대학 이과3류 종합 벤치마크](./assets/leaderboard_26models_ko.png)
 
@@ -33,9 +33,9 @@
 
 ## 전체 26개 구성 종합 스코어보드 (도쿄대학 이과3류 550점 환산 기준)
 
-> **산출 정의**: 추정 스마트폰 RAM(GB) $= \text{GGUF 용량(GiB)} \times 1.15 + \text{4K 컨텍스트 KV 캐시} + 0.45\text{ GB}$. Wave 1과 Wave 2 간 3개 비공개 앵커(총 51쌍)를 활용한 익명 블라인드 동시 채점 교정은 **Pearson $r = 0.9905$**, 문항당 **$\text{MAE} = 0.86$점**을 기록하였다. 전체 69문항 과목별·문항별 상세 점수는 [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) 및 [`./REPORT_KO.md`](./REPORT_KO.md)를 참고할 수 있다.
+> **산출 정의**: 추정 스마트폰 RAM(GB) $= \text{GGUF 용량(GiB)} \times 1.15 + \text{4K 컨텍스트 KV 캐시} + 0.45\text{ GB}$. Wave 1과 Wave 2 간 3개 비공개 앵커(총 51쌍)를 활용한 익명 블라인드 동시 채점 교정은 **Pearson $r = 0.9905$**, 문항당 **$\text{MAE} = 0.86$점**을 기록하였다. 공통테스트 8과목의 득점률과 본고사 17대문항별 점수는 [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) 및 [`./REPORT_KO.md`](./REPORT_KO.md)를 참고할 수 있다.
 
-| 순위 | Wave | Tier | 모델명 (양자화 / 모드) | GGUF 용량 | 추정 RAM | 공통테스트 (/110) | 수학 (/120) | 영어 (/120) | 국어 (/80) | 과학 (/120) | 본고사 (/440) | **종합 (/550)** | 5090 / iP17Pro (tok/s) |
+| 순위 | Wave | Tier | 모델명 (양자화 / 모드) | GGUF 용량 | 추정 RAM | 공통테스트 (/110) | 수학 (/120) | 영어 (/120) | 국어 (/80) | 과학 (/120) | 본고사 (/440) | **종합 (/550)** | 5090 실측 / iP17Pro 추정 (tok/s) |
 |---:|:---:|:---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | — | W1 | D0 | `Inkling-2-Mini-pi-adapted` (Q8_0, PC 기준) | 25.91 GiB | 32.05 GB | 93.7% (103.09) | 91 | 95 | 62 | 81 | 329 | **432.09** | 57.6 / — |
 | **1** | W2 | S3 | **`Ternary-Bonsai-2.5-27B`** (PTQ1_0 1.76b) | 5.58 GiB | 7.52 GB | 89.6% (98.58) | 72 | **103** | 41 | 73 | **289** | **387.58** | 107.0 / 19.7 |
@@ -87,10 +87,21 @@
 - [`./scripts/model_configs.json`](./scripts/model_configs.json) 및 [`./scripts/run_eval_harness.py`](./scripts/run_eval_harness.py) — 이식 가능한 평가 하네스 템플릿(프롬프트, 결정론적 답안 추출기, 분량 계측기, 블라인드 채점 프롬프트 생성기)
 - [`./upstream-notes/`](./upstream-notes/) — `ggml-org/llama.cpp`(`Phi-4-mini-reasoning` 예산 우회, `Sarashina2.2-3B` CUDA 처리량 저하) 및 `PrismML-Eng/Bonsai-demo` 관련 업스트림 재현 리포트
 
-### 빠른 재현 (4개 언어 12종 차트 재생성)
+### 공개 점수 검산하기(Python 3.10 이상)
+
+모델과 시험 문제 없이도 전체 26개 구성의 총점을 확인하고 [고속 버전](./scripts/run_eval_harness_v2_fast.py)의 실행 계획을 볼 수 있습니다.
 
 ```bash
-pip install matplotlib numpy
+python -m unittest discover -v
+python scripts/run_eval_harness_v2_fast.py --dry-run-plan
+```
+
+두 버전 모두 [로컬 입력 파일](./data/README_EXAM_SOURCES.md#running-the-harness)이 필요하며 응답을 저장합니다. 공통테스트 채점과 총점 계산은 별도 작업입니다. 고속 버전에서 `--grade-part-b`를 지정할 때만 문제와 채점 기준, 익명 답안을 Claude CLI에 전달합니다.
+
+### 4개 언어의 차트 12개 다시 생성하기
+
+```bash
+python -m pip install matplotlib numpy
 python scripts/generate_charts.py
 ```
 

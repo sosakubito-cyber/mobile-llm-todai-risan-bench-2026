@@ -1,30 +1,10 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Portable Evaluation Harness Template for 2026 Kyotsu Test & UTokyo Science III Benchmark.
-
-This script reproduces the exact inference client, deterministic Part A parser,
-automated length verifier for Part B constrained questions, and blind shuffled
-rubric-grading protocol used across all 26 models, without redistributing any
-copyrighted exam texts or containing machine-specific local paths.
-
-Usage example:
-  python scripts/run_eval_harness.py \
-      --exam-json ./private_exams/exam_suite.json \
-      --rubrics-json ./private_exams/rubrics.json \
-      --models-dir ./models \
-      --configs-json ./scripts/model_configs.json \
-      --llama-server llama-server \
-      --prism-server ./bin/prism-llama-server \
-      --output-dir ./results
-"""
+"""Portable GGUF runner and shared benchmark protocol. See data/README_EXAM_SOURCES.md."""
 
 from __future__ import annotations
 
 import argparse
-import concurrent.futures
 import json
-import math
 import os
 import random
 import re
@@ -34,8 +14,12 @@ import sys
 import time
 import unicodedata
 import urllib.request
+from collections.abc import Iterable, Iterator
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from http.client import HTTPException
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, NamedTuple, TypedDict
 
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
@@ -51,103 +35,112 @@ SYS_PART_B = (
     "字数制限・語数制限・書き出し指定・有効数字指定がある場合は厳密に遵守せよ。"
 )
 
-CIRCLED_MAP = {
-    "⓪": "0", "①": "1", "②": "2", "③": "3", "④": "4",
-    "⑤": "5", "⑥": "6", "⑦": "7", "⑧": "8", "⑨": "9",
-}
+class ModelOptions(TypedDict, total=False):
+    sys_prefix_key: str
+    sys_suffix_key: str
+    reasoning_budget: int | None
+
+
+class ModelSpec(ModelOptions):
+    id: str
+    display_name: str
+    backend: Literal["llama", "prism-llama", "ollama"]
+    model_file: str
+    params_b: float
+    thinking: bool
+    server_args: list[str]
+    workers: int
+    temp: float
+    top_p: float
+    kv_4k_gb: float
+
+
+class Job(NamedTuple):
+    part: Literal["a", "b"]
+    item: dict[str, Any]
+    system: str
+    max_tokens: int
+    budget: int | None = None
+
+
+def make_job(part: Literal["a", "b"], item: dict[str, Any], thinking: bool, budget: int | None = None) -> Job:
+    if part == "a":
+        return Job(part, item, SYS_PART_A, 4608 if thinking else 1024, budget)
+    return Job(part, item, SYS_PART_B, 6144 if thinking else 2048)
+
+
+class ResponseError(TypedDict, total=False):
+    error: str
+
+
+class Answer(ResponseError):
+    content: str
+    reasoning_len: int
+    finish_reason: str
+    tok_s: float
+    pred_tokens: int
+    elapsed_s: float
+    retried: bool
+
+
+THINK_BLOCK = re.compile(
+    r"<think>(.*?)(?:</think>|\Z)|\[THINK\](.*?)(?:\[/THINK\]|\Z)|<\|thought\|>(.*?)(?:<thought\|>|\Z)",
+    re.DOTALL,
+)
 
 
 def strip_special_tokens(text: str) -> str:
-    """Remove inline thinking blocks and residual chat-template end tokens."""
-    if not text:
-        return ""
-    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
-    text = re.sub(r"\[THINK\].*?\[/THINK\]", "", text, flags=re.S)
-    text = re.sub(r"<\|thought\|>.*?<thought\|>", "", text, flags=re.S)
-    for tok in ("</s>", "<|eot_id|>", "<|end|>", "<end_of_turn>"):
-        text = text.replace(tok, "")
+    """Discard complete and truncated reasoning blocks before grading."""
+    text = THINK_BLOCK.sub("", text or "")
+    for token in ("</s>", "<|eot_id|>", "<|end|>", "<end_of_turn>"):
+        text = text.replace(token, "")
     return text.strip()
 
 
 def extract_inline_thinking(raw_content: str, existing_reasoning: str) -> tuple[str, str]:
-    """Handle models (e.g. Phi-4-mini-reasoning) emitting <think> or [THINK] inline."""
     reasoning = existing_reasoning or ""
-    clean_source = raw_content or ""
-    m_th = re.search(r"<think>(.*?)</think>", clean_source, flags=re.S)
-    if m_th and not reasoning:
-        reasoning = m_th.group(1)
-    m_mi = re.search(r"\[THINK\](.*?)\[/THINK\]", clean_source, flags=re.S)
-    if m_mi and not reasoning:
-        reasoning = m_mi.group(1)
-    clean = strip_special_tokens(clean_source)
-    if "<think>" in clean and "</think>" not in clean:
-        reasoning = reasoning or clean.split("<think>", 1)[1]
-        clean = clean.split("<think>", 1)[0].strip()
-    if "[THINK]" in clean and "[/THINK]" not in clean:
-        reasoning = reasoning or clean.split("[THINK]", 1)[1]
-        clean = clean.split("[THINK]", 1)[0].strip()
-    return clean, reasoning
+    if not reasoning and (block := THINK_BLOCK.search(raw_content or "")):
+        reasoning = next(group for group in block.groups() if group is not None)
+    return strip_special_tokens(raw_content), reasoning
 
 
 def normalize_text(s: str) -> str:
-    """Normalize Japanese full-width digits, symbols, and circled numerals for Part A."""
-    s = unicodedata.normalize("NFKC", s or "")
-    for k, v in CIRCLED_MAP.items():
-        s = s.replace(k, v)
-    s = s.replace("−", "-").replace("ー", "-").replace("–", "-").replace("—", "-")
-    s = s.replace("、", ",").replace("，", ",").replace("：", ":").replace("／", "/")
-    return s
+    """NFKC already handles circled numerals and full-width digits and symbols."""
+    return unicodedata.normalize("NFKC", s or "").translate(str.maketrans("−ー–—、", "----,"))
 
 
 def extract_part_a_answer(text: str, ans_type: str, gold: str) -> str:
-    """Deterministically extract final Part A answer from model output."""
-    s = normalize_text(text)
-    s_clean = re.sub(r"[*`\[\]]", "", s)
-    s_clean = re.sub(r"\\boxed\{([^}]*)\}", r"\1", s_clean)
-    s_clean = re.sub(r"\\frac\{(-?\d+)\}\{(\d+)\}", r"\1/\2", s_clean)
-    s_clean = s_clean.replace("$", "")
-
-    matches = list(re.finditer(r"(?:最終解答|最終回答|解答|答え|Answer)\s*[:：=]\s*([^\n]+)", s_clean, re.I))
-    cand_zone = matches[-1].group(1).strip() if matches else "\n".join(s_clean.strip().splitlines()[-3:])
-
-    if ans_type == "choice":
-        m = re.search(r"(?<![0-9.])([0-9])(?![0-9.])", cand_zone)
-        if m:
-            return m.group(1)
-        m2 = re.findall(r"(?<![0-9.])([0-9])(?![0-9.])", s_clean)
-        return m2[-1] if m2 else ""
-
-    if ans_type == "number":
-        m = re.search(r"-?\d+", cand_zone)
-        if m:
-            return m.group(0)
-        m2 = re.findall(r"-?\d+", s_clean)
-        return m2[-1] if m2 else ""
-
-    if ans_type == "hex4":
-        m = re.search(r"\b([0-9A-Fa-f]{4})\b", cand_zone)
-        if m:
-            return m.group(1).upper()
-        toks = re.findall(r"\b([0-9A-Fa-f])\b", cand_zone)
-        if len(toks) >= 4:
-            return "".join(toks[:4]).upper()
-        m2 = re.findall(r"\b([0-9A-Fa-f]{4})\b", s_clean)
-        return m2[-1].upper() if m2 else ""
+    """Use the last explicit answer, even if blank. Only unlabeled replies need a fallback."""
+    clean = normalize_text(strip_special_tokens(text))
+    clean = re.sub(r"[*$`\[\]]", "", clean)
+    clean = re.sub(r"\\frac\{(-?\d+)\}\{(\d+)\}", r"\1/\2", clean)
+    clean = re.sub(r"\\boxed\{([^}]*)\}", r"\1", clean)
+    parts = re.split(r"(?:最終解答|最終回答|解答|答え|Answer)\s*[:=]", clean, flags=re.IGNORECASE)
+    labeled = len(parts) > 1
+    zone = parts[-1].strip().partition("\n")[0].strip() if labeled else "\n".join(clean.strip().splitlines()[-3:])
 
     if ans_type == "tuple":
-        n_expected = len(gold.split(","))
-        toks = re.findall(r"-?\d+/\d+|-?\d+", cand_zone)
-        if len(toks) == n_expected:
-            return ",".join(toks)
-        if len(toks) > n_expected:
-            return ",".join(toks[:n_expected])
-        tail = "\n".join(s_clean.strip().splitlines()[-5:])
-        toks2 = re.findall(r"-?\d+/\d+|-?\d+", tail)
-        if len(toks2) >= n_expected:
-            return ",".join(toks2[-n_expected:])
-        return ",".join(toks)
+        size = len(gold.split(","))
+        pattern = r"-?\d+(?:/\d+)?"
+        values = re.findall(pattern, zone)
+        if not labeled and len(values) < size:
+            tail = re.findall(pattern, "\n".join(clean.strip().splitlines()[-5:]))
+            if len(tail) >= size:
+                return ",".join(tail[-size:])
+        return ",".join(values[:size])
 
-    return cand_zone
+    patterns = {"choice": r"(?<![0-9.])[0-9](?![0-9.])", "number": r"-?\d+", "hex4": r"\b[0-9A-Fa-f]{4}\b"}
+    if ans_type not in patterns:
+        return zone
+    pattern = patterns[ans_type]
+    if match := re.search(pattern, zone):
+        return match.group().upper()
+    if ans_type == "hex4":
+        digits = re.findall(r"\b[0-9A-Fa-f]\b", zone)
+        if len(digits) >= 4:
+            return "".join(digits[:4]).upper()
+    fallback = [] if labeled else re.findall(pattern, clean)
+    return fallback[-1].upper() if fallback else ""
 
 
 def compute_length_meta(qid: str, text: str) -> str:
@@ -178,7 +171,7 @@ def compute_length_meta(qid: str, text: str) -> str:
         m = re.search(
             r"(?:[(（]四[)）]|問4|設問四|四[.:：\s])(.*?)(?:[(（]五[)）]|問5|設問五|\n\s*a\s*[:：=]|$)",
             clean,
-            re.S,
+            re.DOTALL,
         )
         if m:
             seg = re.sub(r"（\d+\s*字）|\(\d+\s*字\)", "", m.group(1)).strip()
@@ -187,137 +180,14 @@ def compute_length_meta(qid: str, text: str) -> str:
     return ""
 
 
-def format_sys_prompt(spec: dict[str, Any], templates: dict[str, str], base_sys: str) -> str:
-    parts = []
+def format_sys_prompt(spec: ModelSpec, templates: dict[str, str], base_sys: str) -> str:
+    parts: list[str] = []
     if spec.get("sys_prefix_key"):
         parts.append(templates[spec["sys_prefix_key"]])
     parts.append(base_sys)
     if spec.get("sys_suffix_key"):
         parts.append(templates[spec["sys_suffix_key"]])
     return "\n\n".join(parts)
-
-
-def start_llama_server(
-    server_bin: str, model_path: Path, spec: dict[str, Any], port: int, log_dir: Path
-) -> tuple[subprocess.Popen[bytes], Any]:
-    cmd = [server_bin, "-m", str(model_path), "--host", "127.0.0.1", "--port", str(port)] + spec["server_args"]
-    log_dir.mkdir(parents=True, exist_ok=True)
-    log_path = log_dir / f"llama_{spec['id']}.log"
-    log_f = open(log_path, "wb")
-    kwargs: dict[str, Any] = {"stdout": log_f, "stderr": subprocess.STDOUT}
-    if CREATE_NO_WINDOW:
-        kwargs["creationflags"] = CREATE_NO_WINDOW
-    proc = subprocess.Popen(cmd, **kwargs)
-    for _ in range(240):
-        if proc.poll() is not None:
-            log_f.close()
-            tail = log_path.read_text(encoding="utf-8", errors="ignore")[-600:]
-            raise RuntimeError(f"llama-server exited early for {spec['id']} (rc={proc.returncode}): {tail}")
-        try:
-            h = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=2).read())
-            if h.get("status") == "ok":
-                return proc, log_f
-        except Exception:
-            pass
-        time.sleep(0.5)
-    proc.terminate()
-    log_f.close()
-    raise RuntimeError(f"llama-server health timeout for {spec['id']}")
-
-
-def stop_llama_server(proc: subprocess.Popen[bytes] | None, log_f: Any | None) -> None:
-    if proc is not None:
-        try:
-            proc.terminate()
-            proc.wait(timeout=10)
-        except Exception:
-            try:
-                proc.kill()
-                proc.wait(timeout=5)
-            except Exception:
-                pass
-    if log_f is not None:
-        try:
-            log_f.close()
-        except Exception:
-            pass
-    time.sleep(1.5)
-
-
-def query_llama_one(
-    spec: dict[str, Any], templates: dict[str, str], base_sys: str, user_prompt: str, max_tokens: int, port: int
-) -> dict[str, Any]:
-    sys_prompt = format_sys_prompt(spec, templates, base_sys)
-    payload = {
-        "model": spec["id"],
-        "messages": [
-            {"role": "system", "content": sys_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-        "max_tokens": max_tokens,
-        "temperature": spec["temp"],
-        "top_p": spec["top_p"],
-    }
-    req = urllib.request.Request(
-        f"http://127.0.0.1:{port}/v1/chat/completions",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-    )
-    t0 = time.time()
-    with urllib.request.urlopen(req, timeout=420) as r:
-        resp = json.loads(r.read().decode("utf-8"))
-    dt = time.time() - t0
-    choice = resp["choices"][0]
-    msg = choice["message"]
-    raw_content = msg.get("content") or ""
-    reasoning = msg.get("reasoning_content") or ""
-    finish = choice.get("finish_reason") or ""
-    timings = resp.get("timings") or {}
-    tps = float(timings.get("predicted_per_second") or 0.0)
-    pred_n = int(timings.get("predicted_n") or 0)
-
-    clean, reasoning = extract_inline_thinking(raw_content, reasoning)
-    retried = False
-    if not clean and reasoning:
-        retried = True
-        retry_payload = {
-            "model": spec["id"],
-            "messages": [
-                {"role": "system", "content": sys_prompt},
-                {"role": "user", "content": user_prompt + "\n\n【重要】思考を省略し、結論と最終解答のみを簡潔に出力せよ。"},
-                {"role": "assistant", "content": reasoning[-1800:]},
-                {"role": "user", "content": "上記の考察を踏まえて、最終解答のみを直ちに出力せよ。"},
-            ],
-            "max_tokens": 1536,
-            "temperature": 0.2,
-            "top_p": 0.95,
-        }
-        try:
-            req2 = urllib.request.Request(
-                f"http://127.0.0.1:{port}/v1/chat/completions",
-                data=json.dumps(retry_payload).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
-            )
-            with urllib.request.urlopen(req2, timeout=240) as r2:
-                resp2 = json.loads(r2.read().decode("utf-8"))
-            raw2 = resp2["choices"][0]["message"].get("content") or ""
-            clean2, _ = extract_inline_thinking(raw2, "")
-            if clean2:
-                clean = clean2
-                finish = "retry_" + (resp2["choices"][0].get("finish_reason") or "")
-        except Exception:
-            pass
-    if not clean and reasoning:
-        clean = reasoning[-1500:].strip()
-    return {
-        "content": clean,
-        "reasoning_len": len(reasoning),
-        "finish_reason": finish,
-        "tok_s": round(tps, 2),
-        "pred_tokens": pred_n,
-        "elapsed_s": round(dt, 2),
-        "retried": retried,
-    }
 
 
 def build_blind_grading_prompt(
@@ -331,10 +201,8 @@ def build_blind_grading_prompt(
     Returns (prompt_text, {CAND_01: model_id, ...}).
     """
     qid = item["id"]
-    mids = sorted(candidate_runs.keys())
-    rng = random.Random(seed + sum(ord(c) for c in qid))
-    shuffled = list(mids)
-    rng.shuffle(shuffled)
+    shuffled = sorted(candidate_runs)
+    random.Random(seed + sum(map(ord, qid))).shuffle(shuffled)
     cid_to_mid = {f"CAND_{i + 1:02d}": mid for i, mid in enumerate(shuffled)}
     n_cands = len(cid_to_mid)
 
@@ -374,122 +242,245 @@ def build_blind_grading_prompt(
 
 
 def pearson_corr(x: list[float], y: list[float]) -> float:
-    if len(x) < 2:
-        return 1.0
-    mx, my = statistics.mean(x), statistics.mean(y)
-    num = sum((a - mx) * (b - my) for a, b in zip(x, y))
-    den = math.sqrt(sum((a - mx) ** 2 for a in x) * sum((b - my) ** 2 for b in y))
-    return round(num / den, 4) if den > 0 else 1.0
+    """Undefined correlations raise StatisticsError, never perfect agreement."""
+    return round(statistics.correlation(x, y), 4)
+
+
+@contextmanager
+def llama_server(
+    server_bin: str, model_path: Path, model_id: str, server_args: list[str], port: int,
+    log_dir: Path, *, fast: bool = False,
+) -> Iterator[float]:
+    """Each worker owns its process from launch through shutdown, including failed starts."""
+    cmd = [server_bin, "-m", str(model_path), "--host", "127.0.0.1", "--port", str(port), *server_args]
+    log_dir.mkdir(parents=True, exist_ok=True)
+    log_path = log_dir / f"llama_{model_id}.log"
+    attempts, delay = (360, 0.25) if fast else (240, 0.5)
+    started = time.perf_counter()
+    with log_path.open("wb") as log:
+        proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, creationflags=CREATE_NO_WINDOW)
+        try:
+            for _ in range(attempts):
+                if proc.poll() is not None:
+                    tail = log_path.read_text(encoding="utf-8", errors="ignore")[-800:]
+                    raise RuntimeError(f"llama-server exited early for {model_id} (rc={proc.returncode}): {tail}")
+                try:
+                    with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=2) as response:
+                        if json.load(response).get("status") == "ok":
+                            break
+                except (OSError, HTTPException, ValueError):
+                    # The server returns 503 while loading weights.
+                    pass
+                time.sleep(delay)
+            else:
+                raise RuntimeError(f"llama-server health timeout for {model_id}")
+            yield round(time.perf_counter() - started, 2)
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
+
+
+REQUEST_ERRORS = (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError)
+
+
+def query_llama_one(
+    spec: ModelSpec, templates: dict[str, str], base_sys: str, user_prompt: str,
+    max_tokens: int, port: int, reasoning_budget_override: int | None = None, *, cache_prompt: bool = False,
+) -> Answer:
+    system = {"role": "system", "content": format_sys_prompt(spec, templates, base_sys)}
+
+    def request(messages: list[dict[str, str]], timeout: int, **options: Any) -> dict[str, Any]:
+        payload = {"model": spec["id"], "messages": [system, *messages], **options}
+        if cache_prompt:
+            payload["cache_prompt"] = True
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/v1/chat/completions", data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            result: dict[str, Any] = json.load(response)
+        return result
+
+    options: dict[str, Any] = {"max_tokens": max_tokens, "temperature": spec["temp"], "top_p": spec["top_p"]}
+    if reasoning_budget_override is not None and spec["thinking"]:
+        options["reasoning_budget_tokens"] = reasoning_budget_override
+    started = time.perf_counter()
+    response = request([{"role": "user", "content": user_prompt}], 420, **options)
+    elapsed = time.perf_counter() - started
+    choice = response["choices"][0]
+    message = choice["message"]
+    clean, reasoning = extract_inline_thinking(message.get("content") or "", message.get("reasoning_content") or "")
+    finish = choice.get("finish_reason") or ""
+    timings = response.get("timings") or {}
+    retried = not clean and bool(reasoning)
+    if retried:
+        messages = [
+            {"role": "user", "content": user_prompt + "\n\n【重要】思考を省略し、結論と最終解答のみを簡潔に出力せよ。"},
+            {"role": "assistant", "content": reasoning[-1800:]},
+            {"role": "user", "content": "上記の考察を踏まえて、最終解答のみを直ちに出力せよ。"},
+        ]
+        try:
+            retry = request(messages, 240, max_tokens=1536, temperature=0.2, top_p=0.95)["choices"][0]
+            if cache_prompt:
+                elapsed = time.perf_counter() - started
+            clean = strip_special_tokens(retry["message"].get("content") or "")
+            if clean:
+                finish = "retry_" + (retry.get("finish_reason") or "")
+        except REQUEST_ERRORS:
+            finish = "retry_error"
+    return {
+        "content": clean,
+        "reasoning_len": len(reasoning),
+        "finish_reason": finish,
+        "tok_s": round(float(timings.get("predicted_per_second") or 0), 2),
+        "pred_tokens": int(timings.get("predicted_n") or 0),
+        "elapsed_s": round(elapsed, 2),
+        "retried": retried,
+    }
+
+
+def run_questions(
+    spec: ModelSpec, templates: dict[str, str], batches: Iterable[Iterable[Job]],
+    port: int, workers: int, *, cache_prompt: bool = False,
+) -> tuple[dict[str, Answer], dict[str, Answer]]:
+    def evaluate(job: Job) -> tuple[Job, Answer]:
+        for attempt in (1, 2):
+            try:
+                return job, query_llama_one(
+                    spec, templates, job.system, job.item["prompt"], job.max_tokens,
+                    port, job.budget, cache_prompt=cache_prompt,
+                )
+            except REQUEST_ERRORS as exc:
+                error = str(exc)
+                if attempt == 1:
+                    time.sleep(2)
+        return job, {
+            "content": "", "error": error, "tok_s": 0.0, "pred_tokens": 0,
+            "elapsed_s": 0.0, "reasoning_len": 0, "finish_reason": "error", "retried": False,
+        }
+
+    answers: dict[str, dict[str, Answer]] = {"a": {}, "b": {}}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for batch in batches:
+            for job, answer in pool.map(evaluate, batch):
+                answers[job.part][job.item["id"]] = answer
+    return answers["a"], answers["b"]
+
+
+def save_run(
+    output_dir: Path, spec: ModelSpec, size: float, part_a: dict[str, Answer],
+    part_b: dict[str, Answer], elapsed: float, **extra: Any,
+) -> dict[str, Any]:
+    answers = [*part_a.values(), *part_b.values()]
+    speeds = [a["tok_s"] for a in answers if a["tok_s"] > 0]
+    result = {
+        "model_id": spec["id"],
+        "display_name": spec["display_name"],
+        "file_size_gib": round(size, 2),
+        "est_mobile_ram_gb": round(size * 1.15 + spec["kv_4k_gb"] + 0.45, 2),
+        "desktop_median_tok_s": round(statistics.median(speeds), 1) if speeds else 0.0,
+        "est_iphone16_tok_s": round(100.0 * 0.72 / max(size, 0.5), 1),
+        "est_iphone17pro_tok_s": round(153.0 * 0.72 / max(size, 0.5), 1),
+        "total_elapsed_s": round(elapsed, 1),
+        **extra,
+        "part_a": part_a,
+        "part_b": part_b,
+    }
+    runs_dir = output_dir / "runs"
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    (runs_dir / f"{spec['id']}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    failed = sum(a["finish_reason"] in ("error", "retry_error") for a in answers)
+    if failed:
+        message = f"{spec['id']}: {failed}/{len(answers)} requests failed. See the saved run for details."
+        if failed == len(answers):
+            raise RuntimeError(message)
+        print(f"[WARN] {message}", file=sys.stderr)
+    return result
 
 
 def evaluate_model(
-    spec: dict[str, Any],
-    templates: dict[str, str],
-    suite: dict[str, Any],
-    models_dir: Path,
-    server_bin: str,
-    port: int,
-    output_dir: Path,
+    spec: ModelSpec, templates: dict[str, str], suite: dict[str, Any], models_dir: Path,
+    server_bin: str, port: int, output_dir: Path,
 ) -> dict[str, Any]:
-    model_path = models_dir / spec["model_file"]
-    if not model_path.exists():
-        raise FileNotFoundError(f"Model file not found: {model_path}")
-
-    fsize = model_path.stat().st_size
-    fsize_gib = fsize / (1024**3)
-    est_mobile_ram_gb = round(fsize_gib * 1.15 + spec["kv_4k_gb"] + 0.45, 2)
-
-    proc = log_f = None
-    t_start = time.time()
-    try:
-        proc, log_f = start_llama_server(server_bin, model_path, spec, port, output_dir / "logs")
-        max_a = 4608 if spec["thinking"] else 1024
-        max_b = 6144 if spec["thinking"] else 2048
-        res_a: dict[str, Any] = {}
-        res_b: dict[str, Any] = {}
-
-        def eval_item(item: dict[str, Any], sys_p: str, mt: int) -> tuple[str, dict[str, Any]]:
-            for attempt in range(2):
-                try:
-                    return item["id"], query_llama_one(spec, templates, sys_p, item["prompt"], mt, port)
-                except Exception as exc:
-                    if attempt == 1:
-                        return item["id"], {
-                            "content": "", "error": str(exc), "tok_s": 0.0,
-                            "pred_tokens": 0, "elapsed_s": 0.0, "reasoning_len": 0,
-                            "finish_reason": "error", "retried": False,
-                        }
-                    time.sleep(2.0)
-            raise RuntimeError("unreachable")
-
-        with concurrent.futures.ThreadPoolExecutor(max_workers=spec["workers"]) as ex:
-            for fut in concurrent.futures.as_completed([ex.submit(eval_item, it, SYS_PART_A, max_a) for it in suite["part_a"]]):
-                qid, ans = fut.result()
-                res_a[qid] = ans
-
-        with concurrent.futures.ThreadPoolExecutor(max_workers=spec["workers"]) as ex:
-            for fut in concurrent.futures.as_completed([ex.submit(eval_item, it, SYS_PART_B, max_b) for it in suite["part_b"]]):
-                qid, ans = fut.result()
-                res_b[qid] = ans
-
-        all_tps = [v["tok_s"] for v in list(res_a.values()) + list(res_b.values()) if v.get("tok_s", 0) > 0]
-        med_tps = round(statistics.median(all_tps), 1) if all_tps else 0.0
-        out_obj = {
-            "model_id": spec["id"],
-            "display_name": spec["display_name"],
-            "file_size_gib": round(fsize_gib, 2),
-            "est_mobile_ram_gb": est_mobile_ram_gb,
-            "desktop_median_tok_s": med_tps,
-            "est_iphone16_tok_s": round((100.0 * 0.72) / max(fsize_gib, 0.5), 1),
-            "est_iphone17pro_tok_s": round((153.0 * 0.72) / max(fsize_gib, 0.5), 1),
-            "total_elapsed_s": round(time.time() - t_start, 1),
-            "part_a": res_a,
-            "part_b": res_b,
-        }
-        runs_dir = output_dir / "runs"
-        runs_dir.mkdir(parents=True, exist_ok=True)
-        (runs_dir / f"{spec['id']}.json").write_text(json.dumps(out_obj, ensure_ascii=False, indent=2), encoding="utf-8")
-        return out_obj
-    finally:
-        stop_llama_server(proc, log_f)
+    path = models_dir / spec["model_file"]
+    size = path.stat().st_size / 1024**3
+    thinking = spec["thinking"]
+    batches = [
+        (make_job("a", item, thinking) for item in suite["part_a"]),
+        (make_job("b", item, thinking) for item in suite["part_b"]),
+    ]
+    started = time.perf_counter()
+    with llama_server(server_bin, path, spec["id"], spec["server_args"], port, output_dir / "logs"):
+        part_a, part_b = run_questions(spec, templates, batches, port, spec["workers"])
+        return save_run(output_dir, spec, size, part_a, part_b, time.perf_counter() - started)
 
 
-def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="Portable benchmark harness for 2026 Kyotsu Test & UTokyo Science III.")
+def argument_parser(*, fast: bool = False) -> argparse.ArgumentParser:
+    mode = "Accelerated v2" if fast else "Portable"
+    ap = argparse.ArgumentParser(description=f"{mode} benchmark harness for 2026 Kyotsu Test & UTokyo Science III.")
     ap.add_argument("--exam-json", default="./private_exams/exam_suite.json", help="Path to local exam_suite.json")
-    ap.add_argument("--rubrics-json", default="./private_exams/rubrics.json", help="Path to local rubrics.json")
+    ap.add_argument("--rubrics-json", default="./private_exams/rubrics.json", help="Path to local rubrics.json" if fast else argparse.SUPPRESS)
     ap.add_argument("--models-dir", default="./models", help="Directory containing downloaded GGUF weights")
     ap.add_argument("--configs-json", default="./scripts/model_configs.json", help="Path to model_configs.json")
     ap.add_argument("--llama-server", default=os.environ.get("LLAMA_SERVER", "llama-server"), help="Path to stock llama-server binary")
     ap.add_argument("--prism-server", default=os.environ.get("PRISM_SERVER", "prism-llama-server"), help="Path to PrismML llama-server binary")
-    ap.add_argument("--output-dir", default="./results", help="Directory for inference outputs")
-    ap.add_argument("--port", type=int, default=18090, help="Local llama-server HTTP port")
-    ap.add_argument("--models", nargs="*", help="Optional subset of model IDs to run")
-    return ap.parse_args()
+    ap.add_argument("--output-dir", default="./results_v2" if fast else "./results", help="Directory for outputs & logs")
+    ap.add_argument("--port", type=int, default=18190 if fast else 18090, help="Base local llama-server port")
+    ap.add_argument("--models", nargs="+", help="Optional subset of model IDs to run")
+    return ap
+
+
+def parse_args() -> argparse.Namespace:
+    return argument_parser().parse_args()
+
+
+def load_config(args: argparse.Namespace) -> tuple[dict[str, str], list[ModelSpec]]:
+    configs = json.loads(Path(args.configs_json).read_text(encoding="utf-8"))
+    specs: list[ModelSpec] = configs["models"]
+    ids = {spec["id"] for spec in specs}
+    if not ids or len(ids) != len(specs):
+        raise ValueError("Model configuration must contain unique model IDs")
+    if args.models:
+        wanted = set(args.models)
+        unknown = wanted - ids
+        if unknown:
+            raise ValueError(f"Unknown model IDs: {', '.join(sorted(unknown))}")
+        specs = [spec for spec in specs if spec["id"] in wanted]
+    return configs["prompt_templates"], specs
+
+
+def load_suite(path: Path, limit_a: int | None = None, limit_b: int | None = None) -> dict[str, Any]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Exam suite file not found at {path}. See data/README_EXAM_SOURCES.md.")
+    suite: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    for part, limit in (("part_a", limit_a), ("part_b", limit_b)):
+        suite[part] = suite[part][:limit]
+        ids = [item["id"] for item in suite[part]]
+        if len(set(ids)) != len(ids):
+            raise ValueError(f"Duplicate question ID in {part}")
+    if not suite["part_a"] and not suite["part_b"]:
+        raise ValueError("No questions selected")
+    return suite
 
 
 def main() -> int:
     args = parse_args()
-    configs = json.loads(Path(args.configs_json).read_text(encoding="utf-8"))
-    templates = configs["prompt_templates"]
-    specs = configs["models"]
-    if args.models:
-        wanted = set(args.models)
-        specs = [s for s in specs if s["id"] in wanted]
-
-    exam_path = Path(args.exam_json)
-    if not exam_path.exists():
-        print(
-            f"[INFO] Exam suite file not found at {exam_path}. "
-            "See data/README_EXAM_SOURCES.md to obtain official 2026 DNC/UTokyo exam PDFs.",
-            file=sys.stderr,
-        )
+    try:
+        templates, specs = load_config(args)
+        suite = load_suite(Path(args.exam_json))
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
         return 1
 
-    suite = json.loads(exam_path.read_text(encoding="utf-8"))
     models_dir = Path(args.models_dir)
     output_dir = Path(args.output_dir)
 
+    completed = 0
     for spec in specs:
         if spec["backend"] == "ollama":
             print(f"[SKIP] {spec['id']} uses Ollama backend ({spec['model_file']}); run via Ollama API or switch to GGUF.")
@@ -497,8 +488,9 @@ def main() -> int:
         server_bin = args.prism_server if spec["backend"] == "prism-llama" else args.llama_server
         print(f"[RUN] {spec['display_name']} via {server_bin} ...")
         res = evaluate_model(spec, templates, suite, models_dir, server_bin, args.port, output_dir)
+        completed += 1
         print(f"[DONE] {spec['id']} in {res['total_elapsed_s']}s (median {res['desktop_median_tok_s']} tok/s)")
-    return 0
+    return 0 if completed else 1
 
 
 if __name__ == "__main__":

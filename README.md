@@ -2,7 +2,7 @@
 > 📄 **Full Technical Report**: [日本語レポート](./REPORT_JA.md) | [English Report](./REPORT_EN.md) | [中文完整报告](./REPORT_ZH.md) | [한국어 전체 보고서](./REPORT_KO.md)
 > 📰 **解説記事（Companion Articles）**: [Zenn 技術解説](https://zenn.dev/sosakubito/articles/af3c3cf07e0e7f) | [note スマホ導入ガイド](https://note.com/econgrad/n/n3099ad1de31b)
 
-# Mobile LLM Todai Risan Bench 2026 — スマホ動作ローカルLLM 26構成による2026年度共通テスト・東大理三ベンチマーク
+# Mobile LLM Todai Risan Bench 2026 — スマホ向けローカルLLM 25構成とPC 1構成で2026年度入試を検証
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Languages](https://img.shields.io/badge/Docs-JA%20%7C%20EN%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-violet.svg)](#)
@@ -10,11 +10,11 @@
 [![Exam Year](https://img.shields.io/badge/Exam-2026%20Kyotsu%20%26%20UTokyo%20Risan-teal.svg)](./data/README_EXAM_SOURCES.md)
 [![Calibration](https://img.shields.io/badge/Anchor%20Calibration-r%3D0.9905%20(MAE%200.86)-emerald.svg)](./data/master_26models_summary.json)
 
-**機内モードのスマホで動くローカルLLMは東大理三に受かるのか——この問いを検証するため、0.40〜5.58 GiBの全25スマホ構成＋PC比較アンカー1構成の計26構成を揃え、2026年度（令和8年度）大学入学共通テストと東京大学理科三類（東大理三）前期日程二次試験を実際に解かせて同一基準で採点した。検証の結果、12GB RAM搭載スマートフォンに収まるオフラインローカルLLM 2モデル（`Ternary-Bonsai-2.5-27B` 5.58 GiB・387.58点、および `Qwen3.5-9B` 5.29 GiB・377.95点）が、東大理三の公式合格最低点（346.09点）および合格者平均点（377.79点）を突破した。**
+**2026年度の共通テスト52問と東大二次17大問を26構成に解かせて検証しました。** スマホ向け25構成のうち、`Ternary-Bonsai-2.5-27B`（5.58 GiB、387.58点）と `Qwen3.5-9B`（5.29 GiB、377.95点）が、東大理三の[合格者平均377.79点](./data/README_EXAM_SOURCES.md#official-2026-university-of-tokyo-cutoffs-550-point-composite-scale)を上回りました。
 
-本リポジトリは、スマートフォン実行可能な25構成（GGUF容量 0.40〜5.58 GiB、1.7B〜27.4B、1-bit / 1.76-bit 三値量子化 / 4-bit `Q4_K_M`）とデスクトップPC比較アンカー1構成（25.91 GiB `Q8_0`）の計26構成を、2026年度実物公開試験（共通テスト8科目52問＋東大二次5科目17大問）で統一採点したオープンサイエンス評価データと再現可能な可視化コード（4言語・12図表）を公開する。著作権保護のため、試験問題本文およびモデル出力ログは同梱せず、集計データ・評価スクリプト・運用知見のみを提供する。
+2026年12月12日の推論環境は **RTX 5090** です。スマホ向けのモデル容量は0.40〜5.58 GiBで、比較用のPC構成は25.91 GiBです。スマホのRAMと速度は推定値です。図や音声を使わずに解ける問題を選んで550点満点に換算したため、得点だけで公式入試の合否は判断できません。問題本文と生の回答ログは同梱していません。
 
-> 📖 **詳細版技術レポート（採点一貫性の検証・科目別詳細・全26構成の設問別内訳）**：[`./REPORT_JA.md`](./REPORT_JA.md)
+> 📖 **技術レポート（採点の一貫性、科目別の比較、実験の制約）**：[`./REPORT_JA.md`](./REPORT_JA.md)
 
 ![全26構成 東大理三総合ベンチマーク](./assets/leaderboard_26models_ja.png)
 
@@ -34,9 +34,9 @@
 
 ## 全26構成スコアボード（東大理三 550点満点換算）
 
-> **算出定義**：推定スマホRAM（GB）$= \text{GGUF容量(GiB)} \times 1.15 + \text{4KコンテキストKVキャッシュ} + 0.45\text{ GB}$。Wave 1・Wave 2 間の隠蔽アンカー3構成によるブラインド同時較正は $r = 0.9905$、問あたり $\text{MAE} = 0.86$ 点。詳細数値と全69問の内訳は [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) および [`./REPORT_JA.md`](./REPORT_JA.md) を参照。
+> **算出定義**：推定スマホRAM（GB）$= \text{GGUF容量(GiB)} \times 1.15 + \text{4KコンテキストKVキャッシュ} + 0.45\text{ GB}$。Wave 1・Wave 2 間の隠蔽アンカー3構成によるブラインド同時較正は $r = 0.9905$、問あたり $\text{MAE} = 0.86$ 点。共通テスト8科目の得点率と二次17大問の得点は [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) および [`./REPORT_JA.md`](./REPORT_JA.md) を参照。
 
-| 順位 | Wave | Tier | モデル名 (量子化 / 設定) | GGUF容量 | 推定RAM | 共通テスト (/110) | 数学 (/120) | 英語 (/120) | 国語 (/80) | 理科 (/120) | 二次計 (/440) | **総合 (/550)** | 5090 / iP17Pro (tok/s) |
+| 順位 | Wave | Tier | モデル名 (量子化 / 設定) | GGUF容量 | 推定RAM | 共通テスト (/110) | 数学 (/120) | 英語 (/120) | 国語 (/80) | 理科 (/120) | 二次計 (/440) | **総合 (/550)** | 5090実測 / iP17Pro推定 (tok/s) |
 |---:|:---:|:---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | — | W1 | D0 | `Inkling-2-Mini-pi-adapted` (Q8_0, PC基準) | 25.91 GiB | 32.05 GB | 93.7% (103.09) | 91 | 95 | 62 | 81 | 329 | **432.09** | 57.6 / — |
 | **1** | W2 | S3 | **`Ternary-Bonsai-2.5-27B`** (PTQ1_0 1.76b) | 5.58 GiB | 7.52 GB | 89.6% (98.58) | 72 | **103** | 41 | 73 | **289** | **387.58** | 107.0 / 19.7 |
@@ -88,10 +88,21 @@
 - [`./scripts/model_configs.json`](./scripts/model_configs.json) / [`./scripts/run_eval_harness.py`](./scripts/run_eval_harness.py) — 再現用評価ハーネス（プロンプト、決定論的抽出器、字数計測器、ブラインド採点ビルダー）
 - [`./upstream-notes/`](./upstream-notes/) — `ggml-org/llama.cpp` および `PrismML-Eng/Bonsai-demo` 向け再現可能バグ・性能検証レポート
 
-### クイック再現（4言語・12図表の再生成）
+### 公開データを検算する（Python 3.10以上）
+
+モデルや問題文を用意せずに、全26構成の得点と[高速版](./scripts/run_eval_harness_v2_fast.py)の実行計画を確認できます。
 
 ```bash
-pip install matplotlib numpy
+python -m unittest discover -v
+python scripts/run_eval_harness_v2_fast.py --dry-run-plan
+```
+
+推論には[問題データと実行環境](./data/README_EXAM_SOURCES.md#running-the-harness)が必要です。両版とも回答を保存します。共通テストの正誤判定と550点の集計は別作業です。高速版で `--grade-part-b` を付けた場合だけ、問題文・採点基準・匿名化した答案を Claude CLI に渡します。
+
+### 4言語の図表12枚を再生成する
+
+```bash
+python -m pip install matplotlib numpy
 python scripts/generate_charts.py
 ```
 

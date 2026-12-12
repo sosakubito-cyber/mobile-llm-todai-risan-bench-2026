@@ -1,7 +1,7 @@
 > 🌐 **Language / 言語 / 语言 / 언어**: [日本語](./README.md) | [English](./README_EN.md) | [简体中文](./README_ZH.md) | [한국어](./README_KO.md)
 > 📄 **Full Technical Report**: [日本語レポート](./REPORT_JA.md) | [English Report](./REPORT_EN.md) | [中文完整报告](./REPORT_ZH.md) | [한국어 전체 보고서](./REPORT_KO.md)
 
-# Mobile LLM Todai Risan Bench 2026 — 26项智能手机本地LLM配置在2026年度大学入学共通测试与东京大学理科三类（医学部）基准评测
+# Mobile LLM Todai Risan Bench 2026 — 用 25 项手机端配置和 1 项 PC 配置实测 2026 年日本大学入学考试
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Languages](https://img.shields.io/badge/Docs-JA%20%7C%20EN%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-violet.svg)](#)
@@ -9,11 +9,11 @@
 [![Exam Year](https://img.shields.io/badge/Exam-2026%20Kyotsu%20%26%20UTokyo%20Risan-teal.svg)](./data/README_EXAM_SOURCES.md)
 [![Calibration](https://img.shields.io/badge/Anchor%20Calibration-r%3D0.9905%20(MAE%200.86)-emerald.svg)](./data/master_26models_summary.json)
 
-**两款可在 12GB RAM 智能手机上完全离线运行的本地 LLM（5.58 GiB 的 `Ternary-Bonsai-2.5-27B` 与 5.29 GiB 的 `Qwen3.5-9B`），在 2026 年度（令和 8 年度）日本大学入学共通测试与东京大学理科三类（医学部）前期二次考试的 550 分折算基准中，双双突破了官方录取最低分 (346.09) 与录取者平均分 (377.79)。**
+**我们用 26 项本地 LLM 配置测试了 2026 年大学入学共通测试的 52 题和东京大学二次考试的 17 道大题。** 在 550 分制下，手机端的 `Ternary-Bonsai-2.5-27B`（5.58 GiB，387.58 分）和 `Qwen3.5-9B`（5.29 GiB，377.95 分）超过了[东大理科三类录取者平均分 377.79 分](./data/README_EXAM_SOURCES.md#official-2026-university-of-tokyo-cutoffs-550-point-composite-scale)。
 
-本开源评测仓库完整公开了 **26 项本地 LLM 配置**（25 项智能手机可部署模型，GGUF 体积 0.40–5.58 GiB，参数规模 1.7B–27.4B，涵盖 1-bit、三值量化 (1.76-bit Ternary) 与 4-bit `Q4_K_M`；外加 1 项 25.91 GiB `Q8_0` 桌面 PC 参考锚点）在 **2026 年度真实公开试卷（大学入学共通测试 8 科 52 题 + 东大二次 5 科 17 大题）** 上的统一评分汇总、跨波次盲评校准数据、4 语言 12 张 300-DPI 复现图表脚本以及运行时工程笔记。为尊重考试版权，仓库不包含试卷原文与模型原始回答日志，仅提供汇总指标、评测脚手架与官方原题获取指引。
+2026 年 12 月 12 日的推理测试使用 **RTX 5090**。25 项手机端配置的模型大小为 0.40–5.58 GiB，PC 对照组为 25.91 GiB。手机内存占用和速度均为估算值。得分由无需图像或音频的题目折算而来，无法据此判断实际录取结果。仓库不含试题原文及模型原始回答。
 
-> 📖 **完整中文技术报告（跨波次校准验证、Part A/B 全 26 模型分科目与逐题得分表、深度技术剖析）**：[`./REPORT_ZH.md`](./REPORT_ZH.md)
+> 📖 **中文技术报告（评分一致性、分科结果与局限）**：[`./REPORT_ZH.md`](./REPORT_ZH.md)
 
 ![全26项配置 东京大学理科三类综合基准排行榜](./assets/leaderboard_26models_zh.png)
 
@@ -33,9 +33,9 @@
 
 ## 全 26 项配置总榜（东京大学理科三类 550 分折算制）
 
-> **指标说明**：估算手机内存 (GB) $= \text{GGUF 体积 (GiB)} \times 1.15 + \text{4K 上下文 KV 缓存} + 0.45\text{ GB}$。Wave 1 与 Wave 2 之间通过 3 项隐藏锚点模型（共 51 组配对）进行匿名同场盲评校准，达到 **Pearson $r = 0.9905$**、单题 **$\text{MAE} = 0.86$ 分**。全 69 题分科与逐题明细见 [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) 与 [`./REPORT_ZH.md`](./REPORT_ZH.md)。
+> **指标说明**：估算手机内存 (GB) $= \text{GGUF 体积 (GiB)} \times 1.15 + \text{4K 上下文 KV 缓存} + 0.45\text{ GB}$。Wave 1 与 Wave 2 之间通过 3 项隐藏锚点模型（共 51 组配对）进行匿名同场盲评校准，达到 **Pearson $r = 0.9905$**、单题 **$\text{MAE} = 0.86$ 分**。共通测试 8 科的得分率和二次考试 17 道大题的逐题得分见 [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) 与 [`./REPORT_ZH.md`](./REPORT_ZH.md)。
 
-| 排名 | 波次 | 档位 | 模型名称 (量化 / 模式) | GGUF 体积 | 估算内存 | 共通测试 (/110) | 数学 (/120) | 英语 (/120) | 国语 (/80) | 理科 (/120) | 二次总分 (/440) | **综合总分 (/550)** | 5090 / iP17Pro (tok/s) |
+| 排名 | 波次 | 档位 | 模型名称 (量化 / 模式) | GGUF 体积 | 估算内存 | 共通测试 (/110) | 数学 (/120) | 英语 (/120) | 国语 (/80) | 理科 (/120) | 二次总分 (/440) | **综合总分 (/550)** | 5090 实测 / iP17Pro 估算 (tok/s) |
 |---:|:---:|:---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | — | W1 | D0 | `Inkling-2-Mini-pi-adapted` (Q8_0, PC基准) | 25.91 GiB | 32.05 GB | 93.7% (103.09) | 91 | 95 | 62 | 81 | 329 | **432.09** | 57.6 / — |
 | **1** | W2 | S3 | **`Ternary-Bonsai-2.5-27B`** (PTQ1_0 1.76b) | 5.58 GiB | 7.52 GB | 89.6% (98.58) | 72 | **103** | 41 | 73 | **289** | **387.58** | 107.0 / 19.7 |
@@ -87,10 +87,21 @@
 - [`./scripts/model_configs.json`](./scripts/model_configs.json) 与 [`./scripts/run_eval_harness.py`](./scripts/run_eval_harness.py) — 可移植评测框架模板（提示词、确定性答案提取器、字词计数元信息、匿名盲评提示词构造器）
 - [`./upstream-notes/`](./upstream-notes/) — 面向 `ggml-org/llama.cpp`（`Phi-4-mini-reasoning` 思考预算绕过、`Sarashina2.2-3B` CUDA 吞吐骤降）与 `PrismML-Eng/Bonsai-demo` 的可复现上游技术备忘
 
-### 快速复现（仅重新生成全部 12 张多语言图表）
+### 核对公开数据（Python 3.10 及以上版本）
+
+无需下载模型或试题，即可核对 26 项配置的总分并预览[加速版](./scripts/run_eval_harness_v2_fast.py)的执行计划。
 
 ```bash
-pip install matplotlib numpy
+python -m unittest discover -v
+python scripts/run_eval_harness_v2_fast.py --dry-run-plan
+```
+
+两种版本都需要[本地输入文件](./data/README_EXAM_SOURCES.md#running-the-harness)并保存回答。共通测试判分和总分计算需要另行完成。仅在加速版中启用 `--grade-part-b` 时，才会将试题、评分标准及匿名答案传给 Claude CLI。
+
+### 重新生成 4 种语言的 12 张图表
+
+```bash
+python -m pip install matplotlib numpy
 python scripts/generate_charts.py
 ```
 
