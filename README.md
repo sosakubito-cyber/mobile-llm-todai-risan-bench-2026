@@ -1,35 +1,39 @@
+> 🌐 **Language / 言語 / 语言 / 언어**: [日本語](./README.md) | [English](./README_EN.md) | [简体中文](./README_ZH.md) | [한국어](./README_KO.md)
+> 📄 **Full Technical Report**: [日本語レポート](./REPORT_JA.md) | [English Report](./REPORT_EN.md) | [中文完整报告](./REPORT_ZH.md) | [한국어 전체 보고서](./REPORT_KO.md)
+
 # Mobile LLM Todai Risan Bench 2026 — スマホ動作ローカルLLM 26構成による2026年度共通テスト・東大理三ベンチマーク
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Languages](https://img.shields.io/badge/Docs-JA%20%7C%20EN%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-violet.svg)](#)
 [![Models](https://img.shields.io/badge/Models-26%20Configs%20(25%20Mobile%20%2B%201%20PC)-indigo.svg)](./data/scoreboard_26models.csv)
 [![Exam Year](https://img.shields.io/badge/Exam-2026%20Kyotsu%20%26%20UTokyo%20Risan-teal.svg)](./data/README_EXAM_SOURCES.md)
 [![Calibration](https://img.shields.io/badge/Anchor%20Calibration-r%3D0.9905%20(MAE%200.86)-emerald.svg)](./data/master_26models_summary.json)
 
-[日本語](#日本語版-概要) | [English](#english-overview) | [詳細レポート (日本語)](./REPORT_JA.md) | [Technical Report (English)](./REPORT_EN.md) | [Data (CSV)](./data/scoreboard_26models.csv)
-
----
-
-## 日本語版 概要
-
 **12GB RAM搭載スマートフォンに収まるオフラインローカルLLM 2モデル（`Ternary-Bonsai-2.5-27B` 5.58 GiB および `Qwen3.5-9B` 5.29 GiB）が、2026年度（令和8年度）大学入学共通テストと東京大学理科三類（東大理三）前期日程二次試験の550点換算ベンチマークにおいて、東大理三の公式合格最低点（346.09点）および合格者平均点（377.79点）を突破した。**
 
-本リポジトリは、スマートフォン実行可能な25構成（GGUF容量 0.40〜5.58 GiB、1.7B〜27.4B、1-bit / 1.76-bit Ternary / 4-bit `Q4_K_M`）とデスクトップPC比較アンカー1構成（25.91 GiB `Q8_0`）の計26構成を、2026年度実物公開試験（共通テスト8科目52問＋東大二次5科目17大問）で統一採点したオープンサイエンス評価データと可視化コードを公開する。著作権保護のため、試験問題本文およびモデル出力ログは同梱せず、集計データ・評価スクリプト・運用知見のみを提供する。
+本リポジトリは、スマートフォン実行可能な25構成（GGUF容量 0.40〜5.58 GiB、1.7B〜27.4B、1-bit / 1.76-bit 三値量子化 / 4-bit `Q4_K_M`）とデスクトップPC比較アンカー1構成（25.91 GiB `Q8_0`）の計26構成を、2026年度実物公開試験（共通テスト8科目52問＋東大二次5科目17大問）で統一採点したオープンサイエンス評価データと再現可能な可視化コード（4言語・12図表）を公開する。著作権保護のため、試験問題本文およびモデル出力ログは同梱せず、集計データ・評価スクリプト・運用知見のみを提供する。
+
+> 📖 **詳細版技術レポート（採点一貫性の検証・科目別詳細・全26構成の設問別内訳）**：[`./REPORT_JA.md`](./REPORT_JA.md)
 
 ![全26構成 東大理三総合ベンチマーク](./assets/leaderboard_26models_ja.png)
 
-### 5つの主要知見
+---
+
+## 5つの主要知見
 
 1. **スマホ容量帯での東大理三合格者平均超え**：1.76-bit三値量子化の `Ternary-Bonsai-2.5-27B`（5.58 GiB、推定RAM 7.52 GB）が **387.58 / 550点**、4-bit量子化の `Qwen3.5-9B`（5.29 GiB、推定RAM 7.03 GB）が **377.95 / 550点** を記録し、2026年度東大理三合格者平均（377.79点）を上回った。`Ternary-Bonsai-2.5-27B` は東大英語（103 / 120点）および東大漢文（20 / 20点）で25.91 GiBのPCアンカーを上回り、`Qwen3.5-9B` は共通テスト（90.9%）および東大理科（78 / 120点）でモバイル首位となった。
 2. **1GB未満の極小モデルによる8B 4-bit超え**：GGUF容量 `0.88 GiB`（推定RAM 1.72 GB）の `Ternary-Bonsai-2-4B` が **261.03 / 550点**（共通テスト 80.0%、物理・化学 100%）を記録し、容量約5.5倍の従来型 4-bit 8Bモデル `Qwen3-8B`（4.87 GiB、256.01点）を上回った。標準8GBスマホ向けの `Ternary-Bonsai-2-9B`（1.86 GiB）も **291.76 / 550点** に達し、同容量帯の3B 4-bitモデル（`SmolLM3-3B` 189.91点、`Ministral-3-3B` 185.59点）を100点以上引き離した。
-3. **1.76-bit Ternaryと1-bitの120点差および臨界サイズ**：同じ27B基盤でも `1.76-bit PTQ1_0`（387.58点）と `1.125-bit Q1_0`（267.81点）の間には **119.77点** の差が生じ、日本語漢字表記・読解精度を含む用途では1.76-bit三値量子化が実用水準を画した。一方、`0.40 GiB` の `Ternary-Bonsai-2-2B`（116.84点）は東大国語1 / 80点・共通数IA 0%にとどまり、4B以上が三値圧縮の有効下限となった。
-4. **国産8Bモデルの日英記述力と理数課題**：`Qwen3-Swallow-8B-RL-v0.2`（281.73点）はベース `Qwen3-8B` を+25.72点上回り（数IA 100%、漢文 19/20）、`LLM-jp-4.1-8B-Thinking`（265.14点）は東大英語1A字数制限要約（22/25点）で全26構成中単独1位、東大古文（4/20点）で思考系スマホ1位を記録した。
+3. **1.76-bit三値量子化と1-bitの120点差および臨界サイズ**：同じ27B基盤でも `1.76-bit PTQ1_0`（387.58点）と `1.125-bit Q1_0`（267.81点）の間には **119.77点** の差が生じ、日本語漢字表記・読解精度を含む用途では1.76-bit三値量子化が実用水準を画した。一方、`0.40 GiB` の `Ternary-Bonsai-2-2B`（116.84点）は東大国語1 / 80点・共通数IA 0%にとどまり、4B以上が三値圧縮の有効下限となった。
+4. **国産8Bモデルの日英記述力と全モデル共通の古文ボトルネック**：`Qwen3-Swallow-8B-RL-v0.2`（281.73点）はベース `Qwen3-8B` を+25.72点上回り（数IA 100%、漢文 19/20）、`LLM-jp-4.1-8B-Thinking`（265.14点）は東大英語1A字数制限要約（22/25点）で全26構成中単独1位、東大古文（4/20点）で思考系スマホ1位を記録した。なお東大国語第2問の古文（『狭衣物語』）ではスマホ25構成中22構成が 0〜2 / 20点にとどまり、全モデル共通の最大ボトルネックとなった。
 5. **モバイル運用における思考予算制御の必須性**：`--reasoning-budget` を持たないOllama実行の `Qwen3-8B`（二次8/17問で上限到達）や `DeepSeek-R1-8B`（一次26/52問・二次10/17問）、`phi3` テンプレート上で予算制御が効かなかった `Phi-4-mini-reasoning`（39/69問で未閉鎖 `<think>` 打ち切り）は大幅失点した。実機推論では `reasoning_budget` による思考上限の強制が不可欠である。
 
 ![モデル容量 vs 東大理三総合点 パレートフロンティア](./assets/pareto_size_vs_score_ja.png)
 
-### 全26構成スコアボード（東大理三 550点満点換算）
+---
 
-> **算出定義**：推定スマホRAM（GB）$= \text{GGUF容量(GiB)} \times 1.15 + \text{4KコンテキストKVキャッシュ} + 0.45\text{ GB}$。詳細数値と問題別内訳は [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) および [`./REPORT_JA.md`](./REPORT_JA.md) を参照。
+## 全26構成スコアボード（東大理三 550点満点換算）
+
+> **算出定義**：推定スマホRAM（GB）$= \text{GGUF容量(GiB)} \times 1.15 + \text{4KコンテキストKVキャッシュ} + 0.45\text{ GB}$。Wave 1・Wave 2 間の隠蔽アンカー3構成によるブラインド同時較正は $r = 0.9905$、問あたり $\text{MAE} = 0.86$ 点。詳細数値と全69問の内訳は [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) および [`./REPORT_JA.md`](./REPORT_JA.md) を参照。
 
 | 順位 | Wave | Tier | モデル名 (量子化 / 設定) | GGUF容量 | 推定RAM | 共通テスト (/110) | 数学 (/120) | 英語 (/120) | 国語 (/80) | 理科 (/120) | 二次計 (/440) | **総合 (/550)** | 5090 / iP17Pro (tok/s) |
 |---:|:---:|:---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -60,55 +64,36 @@
 | **24** | W1 | S2 | `Phi-4-mini-instruct` (Q4_K_M) | 2.32 GiB | 3.47 GB | 35.7% (39.25) | 0 | 43 | 14 | 6 | 63 | **102.25** | 192.8 / 47.5 |
 | **25** | W2 | S2 | `Phi-4-mini-reasoning` (Q4_K_M) | 2.32 GiB | 3.47 GB | 36.9% (40.55) | 7 | 17 | 10 | 0 | 34 | **74.55** | 166.6 / 47.5 |
 
-### スマホ実機導入の推奨設定（`PocketPal AI` / `llama.cpp` / `PrismML`）
+![代表9モデルの科目別プロファイル](./assets/subject_comparison_ja.png)
+
+---
+
+## スマホ実機導入の推奨設定（`PocketPal AI` / `llama.cpp` / `PrismML`）
 
 - **標準4-bit（PocketPal AI等）**：`Qwen3.5-9B-Q4_K_M.gguf`（12GB+端末）または `Qwen3.5-4B-Q4_K_M.gguf`（8GB端末）を使用。設定は `n_ctx=4096〜8192`、`n_gpu_layers` 最大、Thinking時 `temperature=0.6, top_p=0.95`、**`repeat_penalty=1.10`**（長文日本語での反復崩壊を防止）、および思考トークン上限（`--reasoning-budget 3072` 相当）を設定する。
 - **PrismML `Bonsai` 系列**：Apple Silicon / iOS では `mlx-swift` 向け `mlx-2bit` または `PrismML-Eng/llama.cpp` 向け `PTQ1_0` / `PQ2_0` を使用する。PocketPal AI等の標準 `llama.cpp`（**build `b11556` 以降必須**）では **`Q2_0`** 版を選び、必ずサンプラーで **`min_p=0`, `top_k=20`** を設定する（`min_p=0.05` のままでは出力が崩れる）。
 
 ---
 
-## English Overview
+## リポジトリ構成
 
-**Two offline smartphone-sized local LLMs (`Ternary-Bonsai-2.5-27B` at 5.58 GiB and `Qwen3.5-9B` at 5.29 GiB) exceeded both the 2026 University of Tokyo Science III (東大理三 / Todai Risan) passing minimum (346.09 / 550) and the official admitted student mean (377.79 / 550).**
+- [`./README.md`](./README.md) / [`./README_EN.md`](./README_EN.md) / [`./README_ZH.md`](./README_ZH.md) / [`./README_KO.md`](./README_KO.md) — 4言語プロジェクト概要と全26構成スコアボード
+- [`./REPORT_JA.md`](./REPORT_JA.md) / [`./REPORT_EN.md`](./REPORT_EN.md) / [`./REPORT_ZH.md`](./REPORT_ZH.md) / [`./REPORT_KO.md`](./REPORT_KO.md) — 4言語フル技術レポート
+- [`./assets/`](./assets/) — 4言語×3種類の300-DPI 16:9 PNG図表 計12枚（`leaderboard_26models_{ja,en,zh,ko}.png`、`pareto_size_vs_score_{ja,en,zh,ko}.png`、`subject_comparison_{ja,en,zh,ko}.png`）
+- [`./data/master_26models_summary.json`](./data/master_26models_summary.json) — 26構成の完全集計JSON（設問別得点、Hugging FaceリポジトリID、CLI引数、RAM・速度推定式、較正統計）
+- [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) — 全26構成および東大二次17大問のフラットCSVデータ
+- [`./data/README_EXAM_SOURCES.md`](./data/README_EXAM_SOURCES.md) — 2026年度大学入試センターおよび東京大学公式公開URLと配点換算手順
+- [`./scripts/generate_charts.py`](./scripts/generate_charts.py) — `./data/master_26models_summary.json` から全4言語12枚の図表を再生成するスクリプト
+- [`./scripts/model_configs.json`](./scripts/model_configs.json) / [`./scripts/run_eval_harness.py`](./scripts/run_eval_harness.py) — 再現用評価ハーネス（プロンプト、決定論的抽出器、字数計測器、ブラインド採点ビルダー）
+- [`./upstream-notes/`](./upstream-notes/) — `ggml-org/llama.cpp` および `PrismML-Eng/Bonsai-demo` 向け再現可能バグ・性能検証レポート
 
-This open-science repository publishes the aggregated scores, calibrated evaluation harness, reproducible 300-DPI charts, and runtime bug/performance notes from benchmarking **26 local LLM configurations** (25 smartphone-capable models from 0.40–5.58 GiB plus 1 25.91 GiB desktop PC anchor) on the **real 2026 Japanese Common Test (52 deterministic items)** and **2026 UTokyo Science III Second-Stage Exam (17 full problems)**.
-
-![26-Model Composite Leaderboard (English)](./assets/leaderboard_26models_en.png)
-
-### Key Takeaways
-
-1. **Smartphone-Footprint Models Cross the UTokyo Science III Admitted Mean**: `Ternary-Bonsai-2.5-27B` (`PTQ1_0` 1.76 bpw, 5.58 GiB, ~7.52 GB est. RAM) scored **387.58 / 550**, ranking #1 among all 25 mobile configurations and outscoring the 25.91 GiB `Q8_0` PC anchor in UTokyo English (**103 / 120**) and Kanbun (**20 / 20**). `Qwen3.5-9B` (`Q4_K_M`, 5.29 GiB, ~7.03 GB est. RAM) scored **377.95 / 550**, ranking #1 mobile on the Common Test (**90.9%**) and UTokyo Science (**78 / 120**).
-2. **Sub-1 GiB Ternary Outscores 4-bit 8B**: `Ternary-Bonsai-2-4B` (`0.88 GiB`, ~1.72 GB est. RAM) scored **261.03 / 550** (80.0% Common Test; 100% Physics & Chemistry), outscoring `Qwen3-8B` (`4.87 GiB`, 256.01). At 8GB-phone tier, `Ternary-Bonsai-2-9B` (`1.86 GiB`) scored **291.76 / 550** (+100 pts over 3B `Q4_K_M` peers).
-3. **1.76-bit Ternary vs. 1.125-bit Binary (+119.77 pts Gap)**: Within the same 27B parameter family, `Ternary-Bonsai-2.5-27B` (`PTQ1_0` 1.76 bpw, 387.58) outperformed 1-bit `Bonsai-27B` (`Q1_0` 1.125 bpw, 267.81) by **+119.77 pts**, showing 1.76-bit ternary is required for precise Japanese kanji and multi-step essays. Meanwhile `Ternary-Bonsai-2-2B` (`0.40 GiB`) scored 116.84 (1 / 80 Kokugo), marking 4B+ as the practical lower bound.
-4. **Cross-Wave Anchored Blind Calibration ($r = 0.9905, \text{MAE} = 0.86$ pts)**: Wave 2's 14 models were randomly shuffled alongside 3 hidden Wave 1 anchors per question (`CAND_01..CAND_17`) and blind-graded against Opus-audited rubrics, achieving **Pearson $r = 0.9905$** and **$\text{MAE} = 0.86$ pts/question** across 51 anchor pairs, plus independent Sonnet-vs-Opus verification ($r = 0.8809$ in Wave 2; $r = 0.9665$ in Wave 1).
-5. **Mandatory Runtime Guardrails (`min_p=0`, `--reasoning-budget`, `repeat_penalty=1.10`)**:
-   - **Bonsai**: Always use `min_p=0, top_k=20`; use `Q2_0` on stock `llama.cpp >= b11556` (due to blockwise Hadamard weight rotation) or `PTQ1_0`/`PQ2_0` on `PrismML-Eng/llama.cpp` / `mlx-swift`.
-   - **Reasoning Budget**: Unbounded thinking models without `--reasoning-budget` (Ollama `Qwen3-8B` & `DeepSeek-R1-8B`, or `Phi-4-mini-reasoning` under `phi3` template) exhaust context in `<think>` loops and fail to emit final answers.
-
-![Mobile Size vs Score Pareto Frontier (English)](./assets/pareto_size_vs_score_en.png)
-
----
-
-## Repository Contents
-
-- [`./README.md`](./README.md) — Bilingual project overview and 26-model scoreboard
-- [`./REPORT_JA.md`](./REPORT_JA.md) — Complete technical report in Japanese (日本語詳細報告)
-- [`./REPORT_EN.md`](./REPORT_EN.md) — Complete technical report in English
-- [`./assets/`](./assets/) — Six 300-DPI 16:9 PNG charts (`leaderboard_26models_{ja,en}.png`, `pareto_size_vs_score_{ja,en}.png`, `subject_comparison_{ja,en}.png`)
-- [`./data/master_26models_summary.json`](./data/master_26models_summary.json) — Sanitized full 26-model JSON with per-question scores, HF repo IDs, CLI flags, RAM/speed formulas, and calibration stats
-- [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) — Flat CSV table across all 26 models and 17 UTokyo Part B questions
-- [`./data/README_EXAM_SOURCES.md`](./data/README_EXAM_SOURCES.md) — Official public DNC & UTokyo URLs and exam weighting methodology
-- [`./scripts/generate_charts.py`](./scripts/generate_charts.py) — Reproducible chart generator reading `./data/master_26models_summary.json`
-- [`./scripts/model_configs.json`](./scripts/model_configs.json) & [`./scripts/run_eval_harness.py`](./scripts/run_eval_harness.py) — Portable evaluation harness template (prompts, parsers, length counters, blind grading prompt builder)
-- [`./upstream-notes/`](./upstream-notes/) — Reproducible upstream bug/perf notes for `ggml-org/llama.cpp` (`Phi-4-mini-reasoning` budget bypass, `Sarashina2.2-3B` CUDA throughput regression) and `PrismML-Eng/Bonsai-demo`
-
-### Quick Reproduction (Charts Only)
+### クイック再現（4言語・12図表の再生成）
 
 ```bash
 pip install matplotlib numpy
 python scripts/generate_charts.py
 ```
 
-### Copyright Notice
+### 著作権表示
 
-Code, charts, and aggregated numerical benchmark tables are released under the [MIT License](./LICENSE). No original copyrighted examination passages, diagrams, or official booklets from the 2026 Common Test (DNC) or 2026 University of Tokyo Entrance Examinations are redistributed here; obtain them directly from the official public URLs documented in [`./data/README_EXAM_SOURCES.md`](./data/README_EXAM_SOURCES.md).
+コード、図表、および集計数値テーブルは [MIT License](./LICENSE) で公開する。2026年度大学入学共通テスト（大学入試センター）および2026年度東京大学入学試験の著作権保護対象となる問題本文・図版・公式冊子PDFは一切再配布していない。原典は [`./data/README_EXAM_SOURCES.md`](./data/README_EXAM_SOURCES.md) 記載の公式URLより直接入手されたい。

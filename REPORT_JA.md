@@ -1,3 +1,6 @@
+> 🌐 **Language / 言語 / 语言 / 언어**: [日本語](./README.md) | [English](./README_EN.md) | [简体中文](./README_ZH.md) | [한국어](./README_KO.md)
+> 📄 **Full Technical Report**: [日本語レポート](./REPORT_JA.md) | [English Report](./REPORT_EN.md) | [中文完整报告](./REPORT_ZH.md) | [한국어 전체 보고서](./REPORT_KO.md)
+
 # 1.76-bit 27Bモデルと4-bit 9Bモデルがスマホ容量帯で2026年度東大理三合格者平均を突破したローカルLLM全26構成の実験報告
 
 - **実験日付**：2026年12月12日

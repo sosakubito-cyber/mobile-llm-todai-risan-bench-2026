@@ -1,3 +1,6 @@
+> 🌐 **Language / 言語 / 语言 / 언어**: [日本語](./README.md) | [English](./README_EN.md) | [简体中文](./README_ZH.md) | [한국어](./README_KO.md)
+> 📄 **Full Technical Report**: [日本語レポート](./REPORT_JA.md) | [English Report](./REPORT_EN.md) | [中文完整报告](./REPORT_ZH.md) | [한국어 전체 보고서](./REPORT_KO.md)
+
 # 1.76-bit 27B and 4-bit 9B Local LLMs Exceed the 2026 UTokyo Science III Admitted Mean Within a Smartphone Memory Footprint: A 26-Model Benchmark
 
 - **Benchmark Date**: December 12, 2026
