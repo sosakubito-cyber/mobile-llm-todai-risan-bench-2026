@@ -1,5 +1,6 @@
 > 🌐 **Language / 言語 / 语言 / 언어**: [日本語](./README.md) | [English](./README_EN.md) | [简体中文](./README_ZH.md) | [한국어](./README_KO.md)
 > 📄 **Full Technical Report**: [日本語レポート](./REPORT_JA.md) | [English Report](./REPORT_EN.md) | [中文完整报告](./REPORT_ZH.md) | [한국어 전체 보고서](./REPORT_KO.md)
+> 📰 **解説記事（Companion Articles）**: [Zenn 技術解説](https://zenn.dev/sosakubito/articles/af3c3cf07e0e7f) | [note スマホ導入ガイド](https://note.com/econgrad/n/n3099ad1de31b)
 
 # Mobile LLM Todai Risan Bench 2026 — スマホ動作ローカルLLM 26構成による2026年度共通テスト・東大理三ベンチマーク
 
@@ -79,7 +80,7 @@
 
 - [`./README.md`](./README.md) / [`./README_EN.md`](./README_EN.md) / [`./README_ZH.md`](./README_ZH.md) / [`./README_KO.md`](./README_KO.md) — 4言語プロジェクト概要と全26構成スコアボード
 - [`./REPORT_JA.md`](./REPORT_JA.md) / [`./REPORT_EN.md`](./REPORT_EN.md) / [`./REPORT_ZH.md`](./REPORT_ZH.md) / [`./REPORT_KO.md`](./REPORT_KO.md) — 4言語フル技術レポート
-- [`./assets/`](./assets/) — 4言語×3種類の300-DPI 16:9 PNG図表 計12枚（`leaderboard_26models_{ja,en,zh,ko}.png`、`pareto_size_vs_score_{ja,en,zh,ko}.png`、`subject_comparison_{ja,en,zh,ko}.png`）
+- [`./assets/`](./assets/) — 4言語×3種類の300-DPI 16:9 PNG図表 計12枚（`leaderboard_26models_{ja,en,zh,ko}.png`、`pareto_size_vs_score_{ja,en,zh,ko}.png`、`subject_comparison_{ja,en,zh,ko}.png`）および GitHub Social Preview 用カード [`social_preview_1280x640.png`](./assets/social_preview_1280x640.png)
 - [`./data/master_26models_summary.json`](./data/master_26models_summary.json) — 26構成の完全集計JSON（設問別得点、Hugging FaceリポジトリID、CLI引数、RAM・速度推定式、較正統計）
 - [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) — 全26構成および東大二次17大問のフラットCSVデータ
 - [`./data/README_EXAM_SOURCES.md`](./data/README_EXAM_SOURCES.md) — 2026年度大学入試センターおよび東京大学公式公開URLと配点換算手順
@@ -93,6 +94,22 @@
 pip install matplotlib numpy
 python scripts/generate_charts.py
 ```
+
+## よくある質問（FAQ）
+
+### Q1. スマートフォン（iPhone / Android）で一番おすすめの無料ローカルLLMは？
+RAM 12GB 以上の端末で標準アプリ（PocketPal AI）のまま動かすなら **`Qwen3.5-9B`（Q4_K_M、5.29 GiB、377.95点）** が最も扱いやすい本命です。MLX Swift や PrismML 版 `llama.cpp` が使える環境では、モバイル1位の **`Ternary-Bonsai-2.5-27B`（1.76-bit、5.58 GiB、387.58点）** が最高得点でした。
+
+### Q2. RAM 8GB や 4〜6GB のスマートフォンではどのモデルが動きますか？
+RAM 8GB 端末（iPhone 15 Pro / 16 等）では **`Qwen3.5-4B`（2.55 GiB、297.79点、共テ89.8%）** が総合1位、省メモリ理数重視なら `Ternary-Bonsai-2-9B`（1.86 GiB、291.76点）が有力です。RAM 4〜6GB 端末では **`Ternary-Bonsai-2-4B`（0.88 GiB、261.03点）** または設定不要の `Qwen3-1.7B`（1.03 GiB、170.69点）が動作します。
+
+### Q3. PocketPal AI で Bonsai や Qwen3.5 が文字化け・反復・思考暴走するときの設定は？
+Bonsai 系は標準の `min_p=0.05` で出力が崩壊するため必ず **`min_p=0, top_k=20`**（標準アプリは `llama.cpp >= b11556` と `Q2_0` 版）を指定します。Qwen3.5 の長文日本語反復には **`repeat_penalty=1.10`**、思考暴走による発熱防止には **`--reasoning-budget 3072`**（またはモバイル `max_tokens=2048〜4096`）が有効です。
+
+### Q4. 採点の一貫性と著作権への配慮はどうなっていますか？
+Wave 1 と Wave 2 の間は隠しアンカー3構成×17問（51ペア）の匿名ブラインド同時採点で較正し、**Pearson $r = 0.9905$、$\text{MAE} = 0.86$ 点/問** を確認済みです。試験問題の本文・図版は著作権保護のため一切収録していません。
+
+---
 
 ### 著作権表示
 

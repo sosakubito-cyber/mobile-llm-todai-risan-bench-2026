@@ -1,5 +1,6 @@
 > 🌐 **Language / 言語 / 语言 / 언어**: [日本語](./README.md) | [English](./README_EN.md) | [简体中文](./README_ZH.md) | [한국어](./README_KO.md)
 > 📄 **Full Technical Report**: [日本語レポート](./REPORT_JA.md) | [English Report](./REPORT_EN.md) | [中文完整报告](./REPORT_ZH.md) | [한국어 전체 보고서](./REPORT_KO.md)
+> 📰 **Companion Articles (Japanese)**: [Zenn Technical Deep-Dive](https://zenn.dev/sosakubito/articles/af3c3cf07e0e7f) | [note Smartphone Setup Guide](https://note.com/econgrad/n/n3099ad1de31b)
 
 # Mobile LLM Todai Risan Bench 2026 — 26 Smartphone Local LLMs on the 2026 Common Test & UTokyo Science III (Medicine) Exam
 
@@ -81,7 +82,7 @@ This open-science repository publishes the aggregated scores, calibrated evaluat
 
 - [`./README.md`](./README.md) / [`./README_EN.md`](./README_EN.md) / [`./README_ZH.md`](./README_ZH.md) / [`./README_KO.md`](./README_KO.md) — 4-language project overviews and 26-model scoreboards
 - [`./REPORT_JA.md`](./REPORT_JA.md) / [`./REPORT_EN.md`](./REPORT_EN.md) / [`./REPORT_ZH.md`](./REPORT_ZH.md) / [`./REPORT_KO.md`](./REPORT_KO.md) — Complete 4-language technical reports
-- [`./assets/`](./assets/) — Twelve 300-DPI 16:9 PNG charts across 4 languages (`leaderboard_26models_{ja,en,zh,ko}.png`, `pareto_size_vs_score_{ja,en,zh,ko}.png`, `subject_comparison_{ja,en,zh,ko}.png`)
+- [`./assets/`](./assets/) — Twelve 300-DPI 16:9 PNG charts across 4 languages (`leaderboard_26models_{ja,en,zh,ko}.png`, `pareto_size_vs_score_{ja,en,zh,ko}.png`, `subject_comparison_{ja,en,zh,ko}.png`) plus the GitHub Social Preview banner [`social_preview_1280x640.png`](./assets/social_preview_1280x640.png)
 - [`./data/master_26models_summary.json`](./data/master_26models_summary.json) — Sanitized full 26-model JSON with per-question scores, HF repo IDs, CLI flags, RAM/speed formulas, and calibration stats
 - [`./data/scoreboard_26models.csv`](./data/scoreboard_26models.csv) — Flat CSV table across all 26 models and 17 UTokyo Part B questions
 - [`./data/README_EXAM_SOURCES.md`](./data/README_EXAM_SOURCES.md) — Official public DNC & UTokyo URLs and exam weighting methodology
@@ -95,6 +96,22 @@ This open-science repository publishes the aggregated scores, calibrated evaluat
 pip install matplotlib numpy
 python scripts/generate_charts.py
 ```
+
+## Frequently Asked Questions (FAQ)
+
+### Q1. Which offline smartphone LLM scored highest overall?
+`Ternary-Bonsai-2.5-27B` (`PTQ1_0` 1.76-bit ternary, 5.58 GiB, ~7.52 GB est. RAM) ranked #1 mobile at **387.58 / 550** (+9.79 pts above the 2026 UTokyo Medicine admitted mean of 377.79). For stock `llama.cpp` apps such as PocketPal AI without custom builds, `Qwen3.5-9B` (`Q4_K_M`, 5.29 GiB) ranked #2 mobile at **377.95 / 550**.
+
+### Q2. What are the best models for 8 GB or 4–6 GB smartphones?
+For 8 GB phones (e.g., iPhone 15 Pro / 16), `Qwen3.5-4B` (`Q4_K_M`, 2.55 GiB) led at **297.79 / 550** (89.8% Common Test), closely followed by `Ternary-Bonsai-2-9B` (1.86 GiB, **291.76 / 550**). For 4–6 GB phones, `Ternary-Bonsai-2-4B` (0.88 GiB, **261.03 / 550**) outperformed 5.5× larger Ollama `Qwen3-8B` (4.87 GiB, 256.01).
+
+### Q3. How do I prevent garbled output, repetition loops, or runaway thinking on mobile?
+For Bonsai models, always set **`min_p=0, top_k=20`** (the default `min_p=0.05` collapses ternary sampling) and use `Q2_0` on stock `llama.cpp >= b11556` (or `PTQ1_0` / `PQ2_0` on PrismML's fork / `mlx-swift`). For `Qwen3.5` long-context Japanese, set **`repeat_penalty=1.10`**. To stop runaway `<think>` battery drain, enforce **`--reasoning-budget 3072`** or a mobile `max_tokens` cap of `2048–4096`.
+
+### Q4. How were Wave 1 and Wave 2 scores calibrated without leaking exam copyrights?
+Three hidden Wave 1 anchor models were shuffled anonymously into Wave 2 blind grading across all 17 Stage 2 problems (51 pairs), achieving **Pearson $r = 0.9905$** and **$\text{MAE} = 0.86$ pts/question**. Zero copyrighted 2026 exam passages or official booklets are redistributed.
+
+---
 
 ### Copyright Notice
 
