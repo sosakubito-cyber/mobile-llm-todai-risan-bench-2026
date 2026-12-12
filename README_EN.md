@@ -10,7 +10,7 @@
 [![Exam Year](https://img.shields.io/badge/Exam-2026%20Kyotsu%20%26%20UTokyo%20Risan-teal.svg)](./data/README_EXAM_SOURCES.md)
 [![Calibration](https://img.shields.io/badge/Anchor%20Calibration-r%3D0.9905%20(MAE%200.86)-emerald.svg)](./data/master_26models_summary.json)
 
-**Two offline smartphone-sized local LLMs (`Ternary-Bonsai-2.5-27B` at 5.58 GiB and `Qwen3.5-9B` at 5.29 GiB) exceeded both the official 2026 University of Tokyo Science III (東大理三 / Todai Risan, pre-medical track) passing minimum (346.09 / 550) and the admitted student mean (377.79 / 550).**
+**Can an offline phone LLM pass Japan's hardest entrance exam? We benchmarked 26 local LLM configurations (25 smartphone-sized models from 0.40–5.58 GiB across 1-bit, 1.76-bit ternary, and 4-bit `Q4_K_M` plus 1 desktop PC anchor) on the real 2026 Common Test and University of Tokyo Science III (東大理三 / Todai Risan, pre-medical track) exam — and found two 5.6 GiB models (`Ternary-Bonsai-2.5-27B` at 5.58 GiB: **387.58 / 550**, and `Qwen3.5-9B` at 5.29 GiB: **377.95 / 550**) exceeded both the official passing minimum (346.09 / 550) and the admitted student mean (377.79 / 550).**
 
 This open-science repository publishes the aggregated scores, calibrated evaluation harness, reproducible 300-DPI 4-language charts, and runtime bug/performance notes from benchmarking **26 local LLM configurations** (25 smartphone-capable models from 0.40–5.58 GiB across 1-bit, 1.76-bit ternary, and 4-bit `Q4_K_M` plus 1 25.91 GiB desktop PC anchor) on the **real 2026 Japanese Common Test (52 deterministic items)** and **2026 UTokyo Science III Second-Stage Exam (17 full problems)**. To respect exam copyrights, no original exam passages or raw model response logs are distributed here.
 
